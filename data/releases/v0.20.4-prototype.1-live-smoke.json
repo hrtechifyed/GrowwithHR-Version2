@@ -1,7 +1,7 @@
 {
   "releaseVersion": "0.20.4-prototype.1",
-  "checkedAt": "2026-10-27T05:09:19Z",
-  "sourceCommitSha": "f6ce2e48498d8e8eae91942ddcabd4ffc1ad00ba",
+  "checkedAt": "2026-12-03T16:08:28Z",
+  "sourceCommitSha": "21d7ed7cbe1d4d6319b7be16d8a456bdfcb17888",
   "status": "passed",
   "checks": {
     "githubPagesHomepage": {
@@ -55,9 +55,9 @@
       "storageBackend": "cloudflare-durable-object",
       "durableStorageConfigured": true,
       "sequencePolicy": "global-non-resetting-symmetric-alpha-numeric",
-      "issuedCount": 4,
-      "lastReportId": "GWHR-2026-1001-AA04",
-      "lastSuffix": "AA04"
+      "issuedCount": 14,
+      "lastReportId": "GWHR-2026-1203-AA14",
+      "lastSuffix": "AA14"
     },
     "legalRagStatus": {
       "url": "https://growwithhr.onrender.com/api/legal-rag/status",
