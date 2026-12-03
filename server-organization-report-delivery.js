@@ -2,6 +2,7 @@
 
 const crypto = require("crypto");
 const { google } = require("googleapis");
+const { isValidEmail } = require("./js/email-validation.js");
 
 const DELIVERY_ROUTE = "/api/organization-report/deliver";
 const ACTIVITY_ROUTE = "/api/organization-report/activity";
@@ -13,10 +14,6 @@ const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/anuragsinha1009/";
 
 function cleanText(value, fallback = "") {
     return String(value ?? "").trim() || fallback;
-}
-
-function isValidEmail(value) {
-    return /^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test(cleanText(value));
 }
 
 function safeHeaderValue(value) {
