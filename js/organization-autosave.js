@@ -2,6 +2,8 @@ const FORM_ID = "organizationForm";
 const SESSION_KEY = "growwithhr.workspace";
 const DRAFT_PREFIX = "growwithhr.organization.draft.v1";
 const SAVE_DELAY_MS = 500;
+const HISTORY_DRAFT_KEY = "growwithhrOrganizationDraft";
+const OWNERSHIP_SELECTOR = "select[data-function-ownership]";
 
 function readWorkspace() {
     try {
@@ -13,7 +15,15 @@ function readWorkspace() {
 
 function draftKey() {
     const workspace = readWorkspace();
-    return workspace?.reportId ? `${DRAFT_PREFIX}:${workspace.reportId}` : `${DRAFT_PREFIX}:local`;
+    if (workspace?.reportId) return `${DRAFT_PREFIX}:${workspace.reportId}`;
+    // Refresh clears workspace credentials. Keep only this history entry's draft key,
+    // so a recovered company's in-progress draft can still be loaded after refresh.
+    const previousKey = history.state?.[HISTORY_DRAFT_KEY];
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload"
+        && typeof previousKey === "string" && previousKey.startsWith(`${DRAFT_PREFIX}:`)) {
+        return previousKey;
+    }
+    return `${DRAFT_PREFIX}:local`;
 }
 
 function editableFields(form) {
@@ -32,13 +42,17 @@ function readDraft(key) {
     }
 }
 
-function writeDraft(key, fields) {
+function writeDraft(key, form, fields) {
     const values = {};
     fields.forEach((field) => {
         values[field.id] = field.value;
     });
+    const ownership = Array.from(form.querySelectorAll(OWNERSHIP_SELECTOR), (select) => ({
+        name: select.dataset.functionName,
+        value: select.value
+    }));
     const savedAt = new Date().toISOString();
-    localStorage.setItem(key, JSON.stringify({ version: 1, savedAt, values }));
+    localStorage.setItem(key, JSON.stringify({ version: 1, savedAt, values, ownership }));
     return savedAt;
 }
 
@@ -79,58 +93,58 @@ function restoreDraft(fields, draft) {
     return restored;
 }
 
-function waitUntilWorkspacePrefillFinishes(callback, attempts = 0) {
-    const notice = document.getElementById("reuseNotice");
-    const isRecovering = /recovering/i.test(notice?.textContent || "");
-    if (!isRecovering || attempts >= 40) {
-        callback();
-        return;
-    }
-    window.setTimeout(() => waitUntilWorkspacePrefillFinishes(callback, attempts + 1), 250);
-}
-
-function initAutosave() {
+export function initOrganizationAutosave(renderOwnershipRows) {
     const form = document.getElementById(FORM_ID);
     if (!form || form.dataset.autosaveReady === "true") return;
     form.dataset.autosaveReady = "true";
 
     const status = createStatus(form);
     const fields = editableFields(form);
-    let activeKey = draftKey();
-    const draft = readDraft(activeKey);
+    const activeKey = draftKey();
+    try {
+        history.replaceState({ ...history.state, [HISTORY_DRAFT_KEY]: activeKey }, "");
+    } catch (_error) {}
 
-    if (restoreDraft(fields, draft)) {
+    const draft = readDraft(activeKey);
+    const restored = restoreDraft(fields, draft);
+    // Department names must be restored before their ownership controls are created.
+    renderOwnershipRows();
+    if (Array.isArray(draft?.ownership)) {
+        const keyFor = (name) => String(name ?? "").trim().toLowerCase();
+        const savedOwnership = new Map(draft.ownership.map((item) => [keyFor(item?.name), item?.value]));
+        form.querySelectorAll(OWNERSHIP_SELECTOR).forEach((select) => {
+            const value = savedOwnership.get(keyFor(select.dataset.functionName));
+            if (Array.from(select.options).some((option) => option.value === value)) {
+                select.value = value;
+            }
+        });
+    }
+    if (restored) {
         status.textContent = `Saved progress restored${draft.savedAt ? ` from ${new Date(draft.savedAt).toLocaleString()}` : ""}.`;
     }
 
     let timer = null;
+    let dirty = false;
     const saveNow = () => {
+        if (!dirty) return;
         try {
-            const nextKey = draftKey();
-            if (nextKey !== activeKey) {
-                const current = readDraft(activeKey);
-                if (current && !readDraft(nextKey)) localStorage.setItem(nextKey, JSON.stringify(current));
-                activeKey = nextKey;
-            }
-            const savedAt = writeDraft(activeKey, fields);
+            const savedAt = writeDraft(activeKey, form, fields);
+            dirty = false;
             status.textContent = `Saved automatically · ${formatSavedTime(savedAt)}`;
         } catch (_error) {
             status.textContent = "Automatic save is temporarily unavailable in this browser.";
         }
     };
 
-    const queueSave = () => {
+    const queueSave = (event) => {
+        if (!event.target.matches?.("input[id], select[id], textarea[id], " + OWNERSHIP_SELECTOR)) return;
+        dirty = true;
         status.textContent = "Saving…";
         window.clearTimeout(timer);
         timer = window.setTimeout(saveNow, SAVE_DELAY_MS);
     };
 
-    fields.forEach((field) => {
-        field.addEventListener("input", queueSave);
-        field.addEventListener("change", queueSave);
-    });
-
+    form.addEventListener("input", queueSave);
+    form.addEventListener("change", queueSave);
     window.addEventListener("pagehide", saveNow);
 }
-
-waitUntilWorkspacePrefillFinishes(initAutosave);

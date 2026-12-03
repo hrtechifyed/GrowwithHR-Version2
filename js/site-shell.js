@@ -369,11 +369,6 @@
         import("./ui-polish.js").catch((error) => console.error("GrowWithHR UI polish failed to initialize", error));
     }
 
-    function bootstrapOrganizationAutosave() {
-        if (!document.getElementById("organizationForm")) return;
-        import("./organization-autosave.js").catch((error) => console.error("GrowWithHR organization autosave failed to initialize", error));
-    }
-
     function bootstrapCompanyIntelligence(prefix) {
         if (window.GrowWithHRCompanyIntelligence || document.querySelector("script[data-growwithhr-company-intelligence]")) return;
         const script = document.createElement("script");
@@ -436,7 +431,6 @@
         updatePageOffsets();
         bootstrapHomepageIntelligenceGraph();
         bootstrapUiPolish();
-        bootstrapOrganizationAutosave();
         bootstrapCompanyIntelligence(prefix);
         bootstrapProductMeasurement(prefix);
         window.addEventListener("resize", updatePageOffsets);

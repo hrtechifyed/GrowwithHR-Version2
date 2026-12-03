@@ -136,9 +136,11 @@
 </main>
 
 <script src="js/reset-on-refresh.js"></script>
+<script src="js/email-validation.js"></script>
 <script src="js/company-workspace-client.js"></script>
 <script src="js/executive-assessment/industry-catalog.js"></script>
 <script type="module">
+import { initOrganizationAutosave } from "./js/organization-autosave.js";
 import { analyzeOrganizationStructure } from "./js/modules/organization/organization-structure-engine.mjs";
 
 (async () => {
@@ -338,9 +340,11 @@ import { analyzeOrganizationStructure } from "./js/modules/organization/organiza
   await redeemWorkspaceHandoff();
   prefillRecoveredWorkspace();
   enhanceOrganizationExperience();
-  renderFunctionOwnershipRows();
+  initOrganizationAutosave(renderFunctionOwnershipRows);
   document.getElementById("departments")?.addEventListener("input",renderFunctionOwnershipRows);
-  await setupIndustrySuggestions();
+  void setupIndustrySuggestions();
+  const emailInput=document.getElementById("email");
+  emailInput.addEventListener("input",()=>emailInput.setCustomValidity(""));
 
   function buildFacts(){
     const employees=numberOrNull("employees");const expectedEmployees=numberOrNull("expectedEmployees");const locations=numberOrNull("locations");
@@ -370,6 +374,12 @@ import { analyzeOrganizationStructure } from "./js/modules/organization/organiza
 
   form.addEventListener("submit",async(event)=>{
     event.preventDefault();
+    const emailValidation=window.GrowWithHREmailValidation;
+    if(!emailValidation.isValidEmail(emailInput.value)){
+      emailInput.setCustomValidity(emailValidation.message);
+      emailInput.reportValidity();
+      return;
+    }
     const button=form.querySelector('button[type="submit"]');const original=button.textContent;button.disabled=true;button.textContent="Generating…";
     const data=buildFacts();
     const analysis=analyzeOrganizationStructure(data);

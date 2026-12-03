@@ -2,6 +2,7 @@
 
 const crypto = require("crypto");
 const { google } = require("googleapis");
+const { isValidEmail } = require("./js/email-validation.js");
 
 const ROUTES = new Set([
     "/api/company-workspace/create",
@@ -58,7 +59,7 @@ function assertReportId(value) {
 
 function assertEmail(value) {
     const email = cleanText(value).toLowerCase();
-    if (!/^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test(email)) {
+    if (!isValidEmail(email)) {
         throw Object.assign(new Error("A valid email address is required."), { statusCode: 400 });
     }
     return email;
