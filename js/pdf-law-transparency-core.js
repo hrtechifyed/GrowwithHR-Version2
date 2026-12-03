@@ -122,8 +122,10 @@
     }
 
     function numberValue(value) {
-        const match = clean(value).replace(/,/g, "").match(/\d+(?:\.\d+)?/);
-        return match ? Number(match[0]) : null;
+        const text = clean(value);
+        if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text)) return null;
+        const count = Number(text.replace(/,/g, ""));
+        return Number.isSafeInteger(count) ? count : null;
     }
 
     function recommendationsText(model = {}) {
@@ -236,7 +238,12 @@
     }
 
     function buildRow(item, data) {
-        const confirmedInputs = item.requiredInputs.filter((field) => confirmed(read(data, field)));
+        const confirmedInputs = item.requiredInputs.filter((field) => {
+            const value = read(data, field);
+            return ["employees", "workers", "contractors"].includes(field)
+                ? numberValue(value) !== null
+                : confirmed(value);
+        });
         const missingInputs = item.requiredInputs.filter((field) => !confirmedInputs.includes(field));
         const thresholdResult = thresholdState(item, data);
         const india = confirmed(read(data, "indiaOperations")) || Number(data.countries) >= 1;

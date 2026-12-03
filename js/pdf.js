@@ -112,6 +112,12 @@
         return Number.isFinite(parsed) ? parsed : fallback;
     }
 
+    function optionalWorkforceCount(value) {
+        const text = String(value ?? "").trim();
+        const count = Number(text);
+        return /^\d+$/.test(text) && Number.isSafeInteger(count) ? count : null;
+    }
+
     function pluralise(value, singular, plural = `${singular}s`) {
         return `${value} ${value === 1 ? singular : plural}`;
     }
@@ -232,15 +238,12 @@
             employees: asNumber(
                 report.employees ?? lead.employees ?? answers.employees
             ),
-            contractWorkers: asNumber(
-                report.contractWorkers ?? answers.contractWorkers
+            contractWorkers: optionalWorkforceCount(
+                answers.contractWorkers ?? answers.contractors ?? answers.contractorCount ??
+                report.contractWorkers ?? report.contractors ?? report.contractorCount
             ),
-            interns: asNumber(
-                report.interns ?? answers.interns
-            ),
-            apprentices: asNumber(
-                report.apprentices ?? answers.apprentices
-            ),
+            interns: optionalWorkforceCount(answers.interns ?? report.interns),
+            apprentices: optionalWorkforceCount(answers.apprentices ?? report.apprentices),
             workModel: cleanText(
                 report.workModel || answers.workModel,
                 "Not specified"

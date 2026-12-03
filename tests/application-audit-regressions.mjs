@@ -45,11 +45,13 @@ const editorialWindow = { GrowWithHRVisualReportCore: {}, GrowWithHRVisualReport
 const editorial = read('js/report-editorial-template-v1.js').replace('    function companyFacts(data) {', '    window.auditCompanyFacts = companyFacts;\n    function companyFacts(data) {');
 vm.runInNewContext(editorial, { window: editorialWindow });
 const unknown = Object.fromEntries(editorialWindow.auditCompanyFacts({}));
-assert.equal(unknown.Workers, '—');
-assert.equal(unknown.Contractors, '—');
-const zero = Object.fromEntries(editorialWindow.auditCompanyFacts({ workers: 0, contractors: 0 }));
+assert.equal(unknown.Workers, 'Unknown');
+assert.equal(unknown.Contractors, 'Unknown');
+assert.equal(unknown['Women employees'], 'Unknown');
+const zero = Object.fromEntries(editorialWindow.auditCompanyFacts({ workers: 0, contractors: 0, womenEmployees: false }));
 assert.equal(zero.Workers, '0');
 assert.equal(zero.Contractors, '0');
+assert.equal(zero['Women employees'], 'No');
 
 // A confirmed compliance workspace is not a confirmed Organization baseline.
 const reportSource = read('js/organization-structure-report.mjs').replace(/^import .*;\n/gm, '').split('function sourceLinks')[0];

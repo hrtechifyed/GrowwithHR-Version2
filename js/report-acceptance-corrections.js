@@ -146,8 +146,8 @@
             legalStructure: legalStructure(data),
             workforcePresence: clean(data.workforcePresence, "Not specified"),
             employees: String(number(data.employees || data.employeeCount || data.headcount)),
-            workers: String(number(data.workers)),
-            contractors: String(number(data.contractors || data.contractWorkers)),
+            workers: clean(data.workers, "Unknown"),
+            contractors: clean(data.contractors ?? data.contractWorkers, "Unknown"),
             industry: clean(data.customIndustry || data.industry, "Not specified"),
             primaryState: clean(data.primaryState || data.state, "Not specified"),
             workModel: clean(data.workModel, "Not specified")
@@ -837,8 +837,6 @@
             setAnswer(app, "workerCategories", ["owner-only"]);
             setAnswer(app, "workers", "0");
             setAnswer(app, "contractors", "0");
-            setAnswer(app, "esiWageEligibility", "no");
-            setAnswer(app, "bonusWageEligibility", "no");
         }
         return true;
     }

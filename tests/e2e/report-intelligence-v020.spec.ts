@@ -333,7 +333,155 @@ test.describe("v0.20 contextual report intelligence", () => {
         expect(result.staleSoftware.manufacturingOperations).toBe("no");
         expect(result.staleSoftware.workers).toBe(0);
         expect(result.staleSoftware.usesPower).toBe("no");
-        expect(result.staleSoftware.esiWageEligibility).toBe("no");
+        expect(result.staleSoftware.esiWageEligibility).toBeUndefined();
+        expect(result.staleSoftware.bonusWageEligibility).toBeUndefined();
         expect(result.agencyCategories).toContain("agency-contract-labour");
+    });
+});
+
+test.describe("Compliance workforce fact integrity", () => {
+    test.beforeEach(async ({ page }) => {
+        await page.route("**/jspdf.umd.min.js", (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+        await page.route("**/api/report-id", (route) => route.fulfill({ status: 201, json: {
+            ok: true, reportId: "GWHR-2026-1203-AA30", generatedAt: "2026-12-03T16:30:00Z"
+        }}));
+        await page.route("**/api/company-workspace/**", (route) => route.fulfill({ status: 503, json: {
+            ok: false, error: "Workspace persistence disabled for this test"
+        }}));
+        await page.route("**/api/send-advisory", () => { throw new Error("Generating a preview must not email anyone"); });
+
+        await page.addInitScript(() => {
+            const rendered: string[][] = [];
+            class CapturePdf {
+                pages = 1;
+                lines: string[] = [];
+                constructor() {
+                    rendered.push(this.lines);
+                    return new Proxy(this, {
+                        get(target, property, receiver) {
+                            return property in target ? Reflect.get(target, property, receiver) : () => receiver;
+                        }
+                    });
+                }
+                text(value: string | string[]) { this.lines.push(...[value].flat().map(String)); return this; }
+                splitTextToSize(value: unknown) { return String(value ?? "").split("\n"); }
+                addPage() { this.pages += 1; return this; }
+                deletePage() { this.pages = Math.max(1, this.pages - 1); return this; }
+                getNumberOfPages() { return this.pages; }
+                getTextWidth(value: unknown) { return Math.max(1, String(value ?? "").length * 1.8); }
+                output(type: string) {
+                    if (type === "datauristring") return "data:application/pdf;base64,JVBERi0xLjQK";
+                    return new TextEncoder().encode("%PDF-1.4\n").buffer;
+                }
+            }
+            (window as any).jspdf = { jsPDF: CapturePdf };
+            (window as any).capturedPdfText = rendered;
+        });
+        await page.goto("/compliance-intelligence.html", { waitUntil: "domcontentloaded" });
+        await page.waitForFunction(() => (window as any).GrowWithHRReportRuntimeBootstrap?.ready);
+    });
+
+    test("the live questionnaire leaves unreported contractor count and women employees unknown through the PDF", async ({ page }) => {
+        await page.getByRole("button", { name: "Start compliance review", exact: true }).click();
+        await page.locator("#companyName").fill("Juniper Kite QA Studio");
+        await page.locator("#nature").fill("We build workforce planning software.");
+        await page.locator("#industry").fill("Software");
+        await page.locator("#industryGuidedOption0").click();
+        await page.locator("#nextButton").click();
+
+        await page.locator("#foundedNotSure").check();
+        await page.locator("#entity").selectOption({ label: "Private Limited" });
+        await page.locator("#nextButton").click();
+
+        await page.locator("#employees").fill("38");
+        await page.getByRole("checkbox", { name: "Permanent employees", exact: true }).check();
+        await page.getByRole("checkbox", { name: "Independent contractors or consultants", exact: true }).check();
+        expect(await page.locator('input[name="womenEmployees"]:checked').count()).toBe(0);
+        await page.locator("#nextButton").click();
+
+        await page.getByRole("radio", { name: /^Hybrid/ }).check();
+        await page.getByRole("radio", { name: "25–50%", exact: true }).check();
+        await page.locator("#nextButton").click();
+
+        await page.getByRole("radio", { name: "2", exact: true }).check();
+        await page.locator("#primaryState").fill("Karnataka");
+        await page.locator("#operatingState2").fill("Maharashtra");
+        await page.locator("#locations").fill("2");
+        await page.locator("#nextButton").click();
+
+        await page.getByRole("radio", { name: /^Grow significantly/ }).check();
+        await page.getByRole("checkbox", { name: "Open new locations", exact: true }).check();
+        await page.locator("#nextButton").click();
+        await page.getByRole("radio", { name: /^Founder-led/ }).check();
+        await page.locator("#nextButton").click();
+        await page.getByRole("button", { name: "Continue to report details" }).click();
+        await page.locator("#leadName").fill("QA Founder");
+        await page.getByRole("textbox", { name: /Work email address/ }).fill("founder@example.com");
+        await page.getByRole("button", { name: "Generate my compliance report" }).click();
+        await expect(page.getByRole("heading", { name: /Your report glimpse is ready/ })).toBeVisible();
+
+        const outcome = await page.evaluate(() => {
+            const w = window as any;
+            const app = w.executiveAssessment;
+            const answers = { ...app.answers };
+            const report = app.writeReportData();
+            const payload = { answers, report };
+            const model = w.GrowWithHRPDF.buildAdvisoryModel(payload);
+            const assessment = w.GrowWithHRCompanyApplicability.assess(payload, model);
+            const printed = w.capturedPdfText.findLast((rows: string[]) => rows.includes("Company snapshot"));
+            const valueAfter = (label: string) => printed?.[printed.indexOf(label) + 1];
+            const contract = assessment.findings.find((x: any) => x.id === "contract-labour");
+            const maternity = assessment.findings.find((x: any) => x.id === "maternity");
+            return {
+                categories: answers.workerCategories,
+                contractWorkers: report.contractWorkers,
+                modelContractWorkers: model.contractWorkers,
+                pdfContractors: valueAfter("Contractors"),
+                pdfWomen: valueAfter("Women employees"),
+                contractStatus: contract.status,
+                contractMissing: contract.missingInputs,
+                contractorTriggerCount: contract.trigger.count,
+                maternityFacts: maternity.companyFactsUsed,
+                maternityMissing: maternity.missingInputs
+            };
+        });
+        expect(outcome.categories).toContain("independent-contractors");
+        expect(outcome.contractWorkers).toBeNull();
+        expect(outcome.modelContractWorkers).toBeNull();
+        expect(outcome.pdfContractors).toBe("Unknown");
+        expect(outcome.pdfWomen).toBe("Unknown");
+        expect(outcome.contractStatus).toBe("Needs information");
+        expect(outcome.contractMissing).toContain("contractors");
+        expect(outcome.contractorTriggerCount).toBeNull();
+        expect(outcome.maternityFacts).not.toContain("womenEmployees");
+        expect(outcome.maternityMissing).toContain("womenEmployees");
+    });
+
+    test("explicit zero and explicit No remain facts; malformed counts and Not sure do not", async ({ page }) => {
+        const result = await page.evaluate(async () => {
+            const w = window as any;
+            const base = { companyName: "QA Confirmed", employees: 38, entity: "Private Limited", primaryState: "Karnataka", indiaOperations: "yes" };
+            const explicit = { answers: { ...base, contractWorkers: "0", womenEmployees: "no" } };
+            const malformed = { answers: { ...base, contractWorkers: "about 0", womenEmployees: "not-sure" } };
+            const assess = (payload: any) => {
+                const model = w.GrowWithHRPDF.buildAdvisoryModel(payload);
+                const d = w.GrowWithHRCompanyApplicability.assess(payload, model);
+                const c = d.findings.find((x: any) => x.id === "contract-labour");
+                const m = d.findings.find((x: any) => x.id === "maternity");
+                return { count: c.trigger.count, contractConfirmed: c.companyFactsUsed.includes("contractors"),
+                    womenConfirmed: m.companyFactsUsed.includes("womenEmployees") };
+            };
+            await w.GrowWithHRPDF.buildAdvisoryPdf(explicit);
+            const printed = w.capturedPdfText.findLast((rows: string[]) => rows.includes("Company snapshot"));
+            return {
+                explicit: assess(explicit), malformed: assess(malformed),
+                pdfContractors: printed?.[printed.indexOf("Contractors") + 1],
+                pdfWomen: printed?.[printed.indexOf("Women employees") + 1]
+            };
+        });
+        expect(result.explicit).toEqual({ count: 0, contractConfirmed: true, womenConfirmed: true });
+        expect(result.malformed).toEqual({ count: null, contractConfirmed: false, womenConfirmed: false });
+        expect(result.pdfContractors).toBe("0");
+        expect(result.pdfWomen?.toLowerCase()).toBe("no");
     });
 });

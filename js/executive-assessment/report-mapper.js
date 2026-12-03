@@ -152,6 +152,12 @@
             : fallback;
     }
 
+    function optionalWorkforceCount(value) {
+        const text = String(value ?? "").trim();
+        const count = Number(text);
+        return /^\d+$/.test(text) && Number.isSafeInteger(count) ? count : null;
+    }
+
     /**
      * Returns display labels matching selected option values.
      *
@@ -578,21 +584,15 @@
                     answers.employees
                 ),
 
+            // Optional workforce counts must not become reported zeroes.
             contractWorkers:
-                normaliseNumber(
-                    answers
-                        .contractWorkers
-                ),
+                optionalWorkforceCount(answers.contractWorkers),
 
             interns:
-                normaliseNumber(
-                    answers.interns
-                ),
+                optionalWorkforceCount(answers.interns),
 
             apprentices:
-                normaliseNumber(
-                    answers.apprentices
-                ),
+                optionalWorkforceCount(answers.apprentices),
 
             workModel:
                 cleanText(

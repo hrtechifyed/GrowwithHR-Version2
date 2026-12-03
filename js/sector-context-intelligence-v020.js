@@ -372,12 +372,9 @@
         if (context.ownerOnly) {
             targets.forEach((target) => Object.assign(target, {
                 workerCategories: ["owner-only"], workers: 0, contractors: 0, contractWorkers: 0,
-                womenEmployees: "no", esiWageEligibility: "no", bonusWageEligibility: "no",
                 manufacturingOperations: "no", usesPower: "no"
             }));
         } else {
-            if (Number(context.employees || 0) < 10) targets.forEach((target) => { target.esiWageEligibility = "no"; });
-            if (Number(context.employees || 0) < 20) targets.forEach((target) => { target.bonusWageEligibility = "no"; });
             if (!context.manufacturingContext) {
                 targets.forEach((target) => Object.assign(target, { manufacturingOperations: "no", workers: 0, usesPower: "no" }));
             }
