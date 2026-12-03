@@ -416,7 +416,7 @@ test.describe("Compliance workforce fact integrity", () => {
         await page.locator("#nextButton").click();
         await page.getByRole("button", { name: "Continue to report details" }).click();
         await page.locator("#leadName").fill("QA Founder");
-        await page.getByRole("textbox", { name: /Work email address/ }).fill("founder@example.com");
+        await page.getByRole("textbox", { name: "Work email", exact: true }).fill("founder@example.com");
         await page.getByRole("button", { name: "Generate my compliance report" }).click();
         await expect(page.getByRole("heading", { name: /Your report glimpse is ready/ })).toBeVisible();
 

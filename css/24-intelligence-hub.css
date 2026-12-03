@@ -285,7 +285,8 @@ body.intelligence-hub-page .container {
     font-size: 1.35rem;
 }
 
-.hub-engine-card h3 {
+.hub-engine-card h3,
+.sample-reports-page .hub-engine-card h2 {
     margin: 8px 0 10px;
     font-size: clamp(1.55rem, 3vw, 2.05rem);
 }

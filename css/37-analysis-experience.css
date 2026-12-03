@@ -359,3 +359,40 @@
   .org-form-card--guided .org-actions{position:static}
   .analyze-company-page .analysis-product-hero{width:min(calc(100% - 28px),1180px);margin-top:18px}
 }
+
+/* Keep the first and returning-user actions ahead of mobile feature cards. */
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__actions,
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__resume-status {
+  justify-content: flex-start;
+  text-align: left;
+}
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__action-deck {
+  justify-items: start;
+  margin-top: 18px;
+}
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Give the primary action breathing room on narrow phones without hiding copy. */
+@media (max-width: 420px) {
+  .analyze-company-page .analysis-product-hero--compliance {
+    margin-top: 12px;
+    padding: 16px;
+  }
+
+  .analyze-company-page .analysis-product-hero--compliance h1 {
+    margin-block: 10px;
+    font-size: clamp(1.85rem, 8.5vw, 2.2rem);
+    line-height: 1.08;
+  }
+
+  .analyze-company-page .analysis-product-hero--compliance .analysis-product-hero__copy > p {
+    line-height: 1.5;
+  }
+
+  .analyze-company-page .analysis-product-hero--compliance .advisory-entry__action-deck {
+    margin-top: 14px;
+  }
+}

@@ -103,13 +103,13 @@ test.describe("Analyze My Company", () => {
 
     await page.locator("#generateReportButton").click();
     await expect(page.locator("#leadNameError")).toContainText("Enter your name");
-    await expect(page.locator("#leadEmailError")).toContainText("Enter at least one work email");
+    await expect(page.locator("#leadEmailError")).toHaveText("Enter your work email to continue.");
 
     await page.locator("#leadName").fill("Test User");
     const emailInput = page.locator("#leadEmail");
     await emailInput.fill("test.user@example.com");
     await emailInput.blur();
-    await expect(emailInput).toHaveValue("test.user@example.com;");
+    await expect(emailInput).toHaveValue("test.user@example.com");
 
     await page.evaluate(() => {
       const app = (window as any).executiveAssessment;

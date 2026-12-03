@@ -601,8 +601,7 @@ body[data-active-nav="analyze"] .finding {
 .sample-report-nav__links {
     display: flex;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    flex-wrap: wrap;
 }
 
 .sample-report-nav a {
@@ -615,7 +614,13 @@ body[data-active-nav="analyze"] .finding {
     text-decoration: none;
 }
 
-.sample-report-nav a:hover {
+@media (max-width: 1100px) {
+    .sample-report-nav { position: static; }
+    .sample-report-nav__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); }
+    .sample-report-nav a { min-height: 44px; display: grid; align-items: center; overflow-wrap: anywhere; }
+}
+
+.sample-report-nav a:hover, .sample-report-nav a:focus-visible {
     color: var(--brand-gold, #ffb000);
     background: rgba(255, 176, 0, 0.07);
 }

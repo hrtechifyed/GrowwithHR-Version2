@@ -234,17 +234,17 @@ body:not(.home-page){
     linear-gradient(180deg,var(--layer-navy) 0%,var(--layer-navy-strong) 100%);
 }
 
-.sample-advisory-page > .section:nth-of-type(3n+1),
+.sample-advisory-page #sampleReportMain > .section:nth-of-type(3n+1),
 .advisory-dashboard-page > .section:nth-of-type(3n+1){
   background:linear-gradient(180deg,var(--layer-charcoal) 0%,var(--layer-charcoal-strong) 100%);
 }
 
-.sample-advisory-page > .section:nth-of-type(3n+2),
+.sample-advisory-page #sampleReportMain > .section:nth-of-type(3n+2),
 .advisory-dashboard-page > .section:nth-of-type(3n+2){
   background:linear-gradient(180deg,var(--layer-navy) 0%,var(--layer-navy-strong) 100%);
 }
 
-.sample-advisory-page > .section:nth-of-type(3n),
+.sample-advisory-page #sampleReportMain > .section:nth-of-type(3n),
 .advisory-dashboard-page > .section:nth-of-type(3n){
   background:linear-gradient(180deg,var(--layer-warm) 0%,var(--layer-warm-strong) 100%);
 }

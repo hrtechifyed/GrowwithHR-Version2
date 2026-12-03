@@ -58,7 +58,7 @@ function sourceLinks(item){return list(item.sources).map((source)=>`<a class="or
 function bottleneckMapHtml(model){
     const items=list(model?.bottleneckMap);
     if(!items.length)return "";
-    return '<section class="org-panel"><span class="org-eyebrow">ORGANIZATION BOTTLENECK MAP</span><h2>Where organizational pressure appears</h2><p class="org-subtle">This map groups existing deterministic findings. It does not create a separate score.</p><div class="org-bottleneck-map">' + items.map(item=>'<article class="org-bottleneck-card"><span class="org-status is-' + esc(item.status) + '">' + esc(statusLabel(item.status)) + '</span><h4>' + esc(item.label) + '</h4><p>' + esc(item.signal) + '</p></article>').join("") + '</div></section>';
+    return '<section class="org-panel"><span class="org-eyebrow">ORGANIZATION BOTTLENECK MAP</span><h2>Where organizational pressure appears</h2><p class="org-subtle">This map groups existing deterministic findings. It does not create a separate score.</p><div class="org-bottleneck-map">' + items.map(item=>'<article class="org-bottleneck-card"><span class="org-status is-' + esc(item.status) + '">' + esc(statusLabel(item.status)) + '</span><h3>' + esc(item.label) + '</h3><p>' + esc(item.signal) + '</p></article>').join("") + '</div></section>';
 }
 function ownershipMapHtml(model){
     const items=list(model?.functionalOwnershipMap);

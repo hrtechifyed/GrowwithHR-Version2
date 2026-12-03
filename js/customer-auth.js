@@ -129,9 +129,9 @@
                     <h3 id="gwhAuthTitle">${title}</h3>
                     <p>Your website result is intentionally a short executive glimpse. Sign in or create an account using the same work email to receive the complete PDF by email.</p>
                 </div>
-                <div class="gwh-auth-tabs" role="tablist" aria-label="Report access">
-                    <button type="button" class="is-active" data-auth-mode="signin" role="tab" aria-selected="true">Sign in</button>
-                    <button type="button" data-auth-mode="signup" role="tab" aria-selected="false">Create account</button>
+                <div class="gwh-auth-tabs" role="group" aria-label="Report access">
+                    <button type="button" class="is-active" data-auth-mode="signin" aria-pressed="true">Sign in</button>
+                    <button type="button" data-auth-mode="signup" aria-pressed="false">Create account</button>
                 </div>
                 <form class="gwh-auth-form" novalidate>
                     <label>Work email<input name="email" type="email" autocomplete="email" value="${expectedEmail.replace(/"/g, "&quot;")}" ${expectedEmail ? "readonly" : ""} required></label>
@@ -142,12 +142,16 @@
                 <div class="gwh-auth-session" hidden>
                     <div><span class="gwh-auth-dot" aria-hidden="true"></span><strong data-auth-email></strong></div>
                     <button type="button" data-auth-signout>Sign out</button>
+                    <p class="gwh-auth-status" data-auth-session-status role="status" aria-live="polite"></p>
                 </div>
             </section>`;
 
         const form = container.querySelector(".gwh-auth-form");
         const status = container.querySelector(".gwh-auth-status");
         const sessionPanel = container.querySelector(".gwh-auth-session");
+        const sessionStatus = sessionPanel.querySelector("[data-auth-session-status]");
+        const signOutButton = sessionPanel.querySelector("[data-auth-signout]");
+        const modeControls = container.querySelector(".gwh-auth-tabs");
         const tabs = Array.from(container.querySelectorAll("[data-auth-mode]"));
         const submit = container.querySelector(".gwh-auth-submit");
         const password = form.querySelector('input[name="password"]');
@@ -163,7 +167,7 @@
             tabs.forEach((tab) => {
                 const active = tab.dataset.authMode === mode;
                 tab.classList.toggle("is-active", active);
-                tab.setAttribute("aria-selected", String(active));
+                tab.setAttribute("aria-pressed", String(active));
             });
             submit.textContent = mode === "signup" ? "Create account" : "Sign in";
             password.autocomplete = mode === "signup" ? "new-password" : "current-password";
@@ -174,25 +178,26 @@
             try {
                 const session = await getSession();
                 const matching = sessionMatchesEmail(session, expectedEmail || session?.user?.email);
-                if (session && matching) {
-                    form.hidden = true;
-                    container.querySelector(".gwh-auth-tabs").hidden = true;
-                    sessionPanel.hidden = false;
+                form.hidden = Boolean(session);
+                modeControls.hidden = Boolean(session);
+                sessionPanel.hidden = !session;
+                sessionStatus.textContent = "";
+                sessionStatus.classList.remove("is-error");
+                if (session) {
                     sessionPanel.querySelector("[data-auth-email]").textContent = session.user.email || "Signed in";
-                    setStatus("");
-                    await options.onAuthenticated?.(session);
-                    return session;
-                }
-                form.hidden = false;
-                container.querySelector(".gwh-auth-tabs").hidden = false;
-                sessionPanel.hidden = true;
-                if (session && expectedEmail && !sessionMatchesEmail(session, expectedEmail)) {
-                    setStatus(`You are signed in as ${session.user.email}. Sign out and use ${expectedEmail} for this report.`, true);
+                    signOutButton.textContent = matching ? "Sign out" : "Sign out and switch account";
+                    if (matching) {
+                        setStatus("");
+                        await options.onAuthenticated?.(session);
+                        return session;
+                    }
+                    sessionStatus.textContent = `This report is linked to ${expectedEmail}. Sign out, then sign in with that address.`;
                 }
                 await options.onSignedOut?.();
                 return null;
             } catch (error) {
                 setStatus(error.message || "Customer sign-in is unavailable right now.", true);
+                await options.onSignedOut?.();
                 return null;
             }
         }
@@ -226,9 +231,18 @@
                 submit.disabled = false;
             }
         });
-        sessionPanel.querySelector("[data-auth-signout]").addEventListener("click", async () => {
-            try { await signOut(); } catch (_error) {}
-            await refresh();
+        signOutButton.addEventListener("click", async () => {
+            signOutButton.disabled = true;
+            try {
+                await signOut();
+                await refresh();
+                if (!form.hidden) password.focus();
+            } catch (error) {
+                sessionStatus.textContent = error.message || "Could not sign out. Try again.";
+                sessionStatus.classList.add("is-error");
+            } finally {
+                signOutButton.disabled = false;
+            }
         });
 
         void refresh();
