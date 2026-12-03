@@ -186,8 +186,8 @@
             legalStructure: context.structure,
             workforcePresence: clean(data.workforcePresence, context.ownerOnly ? "owner-only" : "Not specified"),
             employees: String(context.employees),
-            workers: String(context.workers),
-            contractors: String(context.contractors),
+            workers: clean(data.workers ?? data.workerCount ?? data.factoryWorkers, "Unknown"),
+            contractors: clean(data.contractors ?? data.contractWorkers ?? data.contractorCount, "Unknown"),
             industry: clean(data.customIndustry || data.industry, "Not specified"),
             primaryState: clean(data.primaryState || data.state, "Not specified"),
             workModel: clean(data.workModel, "Not specified")
@@ -738,6 +738,8 @@
         if (!visible && neutralValue !== undefined) setAnswer(app, name, neutralValue);
     }
 
+    // Visibility may change before a founder enters headcount. An unasked question
+    // is not an explicit "No", and must not write one into the persisted answers.
     function syncAssessmentQuestions(app = application()) {
         if (!app || Number(app.currentMoment ?? app.stateModel?.currentMoment) !== 2) return false;
         const section = document.querySelector("[data-industry-adaptive]");
@@ -753,9 +755,9 @@
 
         const peopleQuestionsVisible = context.peoplePresent && (!context.opc || context.workforcePresence === "other-people");
         toggleQuestion(app, section, "workerCategories", peopleQuestionsVisible, context.ownerOnly ? ["owner-only"] : []);
-        toggleQuestion(app, section, "womenEmployees", peopleQuestionsVisible, "no");
-        toggleQuestion(app, section, "esiWageEligibility", peopleQuestionsVisible && context.employees >= 10, "no");
-        toggleQuestion(app, section, "bonusWageEligibility", peopleQuestionsVisible && context.employees >= 20, "no");
+        toggleQuestion(app, section, "womenEmployees", peopleQuestionsVisible);
+        toggleQuestion(app, section, "esiWageEligibility", peopleQuestionsVisible && context.employees >= 10);
+        toggleQuestion(app, section, "bonusWageEligibility", peopleQuestionsVisible && context.employees >= 20);
 
         const profile = section.dataset.industryAdaptive || "";
         if (profile === "manufacturing") {

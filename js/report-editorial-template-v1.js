@@ -66,6 +66,18 @@
         return formatCount(value, fallback);
     }
 
+    function workforceAnswer(value) {
+        if (value === true || /^yes$/i.test(clean(value))) return "Yes";
+        if (value === false || /^no$/i.test(clean(value))) return "No";
+        return "Unknown";
+    }
+
+    function workforceCount(value) {
+        const text = clean(value);
+        if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text)) return "Unknown";
+        return Number.isSafeInteger(Number(text.replace(/,/g, ""))) ? text : "Unknown";
+    }
+
     function rowTitle(row = {}) {
         return clean(row.shortTitle || row.title || row.name || row.id, "Compliance area");
     }
@@ -161,9 +173,9 @@
             ["Primary state", clean(data.primaryState || data.state)],
             ["Working model", clean(data.workModel || data.workingModel)],
             ["Employees", formatCount(data.employees ?? data.employeeCount ?? data.headcount)],
-            ["Women employees", formatAnswer(data.womenEmployees ?? data.femaleEmployees ?? data.hasWomenEmployees)],
-            ["Contractors", formatCount(data.contractors ?? data.contractWorkers ?? data.contractorCount)],
-            ["Workers", formatCount(data.workers ?? data.workerCount ?? data.workmen)],
+            ["Women employees", workforceAnswer(data.womenEmployees ?? data.femaleEmployees ?? data.hasWomenEmployees)],
+            ["Contractors", workforceCount(data.contractors ?? data.contractWorkers ?? data.contractorCount)],
+            ["Workers", workforceCount(data.workers ?? data.workerCount ?? data.workmen)],
             ["Operating states", states],
             ["Planned workforce", formatCount(data.plannedEmployees ?? data.plannedHeadcount ?? data.futureEmployees ?? data.targetHeadcount, "")]
         ].filter(([, value]) => clean(value));
