@@ -80,6 +80,20 @@
         return { valid: true, emails, normalized: emails.join("; "), message: "" };
     }
 
+    // Personalised PDF delivery is locked to one authenticated assessment email.
+    // Leave the internal multi-recipient transport available to its existing callers.
+    function validateAssessmentEmail(value) {
+        const email = cleanText(value).toLowerCase();
+        const shared = window.GrowWithHREmailValidation;
+        if (!email) return { valid: false, message: "Enter your work email to continue." };
+        if (/[,;]/.test(email)) return { valid: false, message: "Enter one work email address for this report." };
+        const valid = shared?.isValidEmail
+            ? shared.isValidEmail(email)
+            : isValidEmail(email) && !/\.con$/i.test(email);
+        if (!valid) return { valid: false, message: shared?.message || "Enter a valid work email address, such as name@company.com." };
+        return { valid: true, emails: [email], normalized: email };
+    }
+
     function isGitHubPagesDeployment() {
         const location = window.location;
         if (!location || location.origin !== GITHUB_PAGES_ORIGIN) return false;
@@ -642,7 +656,7 @@
                 if (!normalizedLead.name) {
                     result.valid = false; result.errors.name = "Enter your name to continue."; result.firstInvalidField = "name";
                 }
-                const emailValidation = validateRecipientEmails(normalizedLead.email);
+                const emailValidation = validateAssessmentEmail(normalizedLead.email);
                 if (!emailValidation.valid) {
                     result.valid = false; result.errors.email = emailValidation.message;
                     result.firstInvalidField = result.firstInvalidField || "email";
@@ -838,35 +852,6 @@
         }
     }, true);
 
-    function configureEmailInput() {
-        const emailInput = document.getElementById("leadEmail");
-        const emailLabel = document.querySelector('label[for="leadEmail"]');
-        const emailHelp = document.getElementById("leadEmailHelp");
-        if (emailInput && !emailInput.dataset.multiEmailConfigured) {
-            emailInput.dataset.multiEmailConfigured = "true";
-            emailInput.type = "text";
-            emailInput.inputMode = "email";
-            emailInput.autocomplete = "email";
-            emailInput.placeholder = "name@company.com; colleague@company.com";
-            emailInput.addEventListener("blur", () => {
-                const raw = emailInput.value.trim();
-                if (!raw || raw.includes(";")) return;
-                if (isValidEmail(raw)) {
-                    emailInput.value = `${raw};`;
-                    emailInput.dispatchEvent(new Event("input", { bubbles: true }));
-                }
-            });
-            emailInput.addEventListener("focus", () => {
-                const raw = emailInput.value.trim();
-                if (/^[^;]+;$/.test(raw)) {
-                    window.setTimeout(() => emailInput.setSelectionRange(raw.length, raw.length), 0);
-                }
-            });
-        }
-        if (emailLabel?.childNodes?.length) emailLabel.childNodes[0].textContent = "Work email address(es) ";
-        if (emailHelp) emailHelp.textContent = "Enter up to five email addresses separated by semicolons (;). Each address will receive the advisory.";
-    }
-
     function configureAssessmentEnhancements() {
         installIndiaComplianceScope();
         synchroniseOperatingStateFields();
@@ -885,11 +870,9 @@
     window.addEventListener("growwithhr:assessment-modules-ready", configureAssessmentEnhancements);
 
     document.addEventListener("DOMContentLoaded", () => {
-        configureEmailInput();
         configureAssessmentEnhancements();
     });
     if (document.readyState !== "loading") {
-        configureEmailInput();
         configureAssessmentEnhancements();
     }
 

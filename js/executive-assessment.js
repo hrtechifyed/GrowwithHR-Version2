@@ -2432,8 +2432,8 @@ resolveReportUrl() {
                 this.elements
                     .leadEmail
                     .value =
-                    this.lead.email ||
-                    "";
+                    // Older drafts may contain the legacy UI's auto-added trailing semicolon.
+                    String(this.lead.email || "").replace(/^([^,;]+);\s*$/, "$1");
             }
 
             if (

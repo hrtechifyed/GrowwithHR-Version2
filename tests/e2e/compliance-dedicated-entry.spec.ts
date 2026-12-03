@@ -99,4 +99,20 @@ test.describe("Dedicated Compliance entry", () => {
     );
     expect(overflow).toBeLessThanOrEqual(2);
   });
+
+  for (const width of [320, 390]) {
+    test(`the main compliance action is visible without scrolling at ${width}px`, async ({ page }) => {
+      await clearSavedProgress(page);
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("/compliance-intelligence.html");
+      const action = page.getByRole("button", { name: "Start compliance review", exact: true });
+      await expect(action).toBeVisible();
+      const position = await action.boundingBox();
+      expect(position).not.toBeNull();
+      expect(position!.y + position!.height).toBeLessThanOrEqual(700);
+      expect(position!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.locator(".analysis-output-grid").boundingBox()).not.toBeNull();
+      expect(position!.y).toBeLessThan((await page.locator(".analysis-output-grid").boundingBox())!.y);
+    });
+  }
 });

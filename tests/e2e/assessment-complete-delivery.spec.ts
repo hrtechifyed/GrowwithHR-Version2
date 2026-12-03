@@ -55,7 +55,7 @@ test.describe("Complete assessment and advisory delivery", () => {
     await page.addInitScript(() => {
       localStorage.clear();
       sessionStorage.clear();
-      let session: any = null;
+      let session: any = { user: { email: "other@example.com" }, access_token: "other-test-token" };
       (window as any).supabase = { createClient: () => ({ auth: {
         getSession: async () => ({ data: { session }, error: null }),
         signInWithPassword: async ({ email }: { email: string }) => {
@@ -135,7 +135,19 @@ test.describe("Complete assessment and advisory delivery", () => {
     await expect(page.locator("#reviewScreen")).toBeVisible();
     await page.locator("#continueToContactButton").click();
     await page.locator("#leadName").fill("Test User");
-    await page.locator("#leadEmail").fill("test.user@example.com");
+    const emailInput = page.locator("#leadEmail");
+    await expect(emailInput).toHaveAttribute("type", "email");
+    await expect(page.locator("#leadEmailHelp")).toContainText("Enter one work email");
+    await emailInput.fill("test.user@example.com; other@example.com");
+    await page.locator("#generateReportButton").click();
+    await expect(page.locator("#leadEmailError")).toContainText("Enter one work email address");
+    await expect(page.locator("#contactScreen")).toBeVisible();
+    await emailInput.fill("test.user@example.con");
+    await page.locator("#generateReportButton").click();
+    await expect(page.locator("#leadEmailError")).toContainText(".con");
+    await emailInput.fill("test.user@example.com");
+    await emailInput.blur();
+    await expect(emailInput).toHaveValue("test.user@example.com");
 
     await page.waitForFunction(() => Boolean(
       (window as Window & {
@@ -152,6 +164,13 @@ test.describe("Complete assessment and advisory delivery", () => {
     await expect(page.locator("#successScreen")).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('#personalReportGlimpse')).toBeVisible();
     expect(deliveryPayload).toBeNull();
+    await expect(page.locator('#emailFullReportButton')).toBeDisabled();
+    await expect(page.locator('#customerAuthMount')).toContainText("This report is linked to test.user@example.com");
+    await expect(page.locator('#customerAuthMount input[name="password"]')).toBeHidden();
+    const switchAccount = page.getByRole("button", { name: "Sign out and switch account" });
+    await switchAccount.focus();
+    await switchAccount.press("Enter");
+    await expect(page.locator('#customerAuthMount input[name="password"]')).toBeFocused();
     await expect(page.locator('#emailFullReportButton')).toBeDisabled();
     await page.locator('#customerAuthMount input[name="password"]').fill('local-test-password');
     await page.locator('#customerAuthMount .gwh-auth-submit').click();

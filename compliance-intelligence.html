@@ -63,6 +63,93 @@
             <div class="analysis-product-kicker">GrowWithHR · HR Compliance Readiness</div>
             <h1 id="entryTitle">See what needs attention <span>before it becomes a compliance problem.</span></h1>
             <p>Answer a guided set of company questions. GrowWithHR shows which areas may need review, what information is missing, and the source and rule behind each finding.</p>
+            <div class="advisory-entry__action-deck">
+
+                <!-- First-time visitor state -->
+                <div
+                    id="firstVisitActions"
+                    class="advisory-entry__actions">
+
+                    <button
+                        id="startAssessment"
+                        class="advisory-primary-button advisory-primary-button--large"
+                        type="button"
+                        data-testid="begin-executive-assessment">
+
+                        Start compliance review
+
+                        <i
+                            class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i>
+                    </button>
+
+                    <a
+                        class="advisory-secondary-button advisory-secondary-button--large"
+                        href="sample-advisory-report.html">
+
+                        View sample report
+
+                        <i
+                            class="fa-solid fa-arrow-up-right-from-square"
+                            aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <!-- Returning-user state -->
+                <div
+                    id="resumePanel"
+                    class="advisory-entry__resume"
+                    hidden>
+
+                    <p class="advisory-entry__resume-status">
+                        <i
+                            class="fa-solid fa-rotate"
+                            aria-hidden="true"></i>
+
+                        <strong>Welcome back</strong>
+
+                        <span aria-hidden="true">·</span>
+
+                        <span id="resumeMessage">
+                            Your progress is saved.
+                        </span>
+                    </p>
+
+                    <div
+                        class="advisory-entry__actions advisory-entry__actions--resume">
+
+                        <button
+                            id="resumeAssessmentButton"
+                            class="advisory-primary-button advisory-primary-button--large"
+                            type="button">
+
+                            Continue compliance review
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"></i>
+                        </button>
+
+                        <button
+                            id="startAgainButton"
+                            class="advisory-secondary-button advisory-secondary-button--large"
+                            type="button">
+                            Start again
+                        </button>
+
+                        <a
+                            class="advisory-secondary-button advisory-secondary-button--large"
+                            href="sample-advisory-report.html">
+
+                            View sample
+
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="analysis-output-grid" aria-label="What the compliance report covers">
             <article class="analysis-output-card"><span>01</span><strong>Areas to review</strong><small>See which compliance topics may require attention.</small></article>
@@ -96,93 +183,6 @@
             </div>
         </div>
 
-        <div class="advisory-entry__action-deck">
-
-            <!-- First-time visitor state -->
-            <div
-                id="firstVisitActions"
-                class="advisory-entry__actions">
-
-                <button
-                    id="startAssessment"
-                    class="advisory-primary-button advisory-primary-button--large"
-                    type="button"
-                    data-testid="begin-executive-assessment">
-
-                    Start compliance review
-
-                    <i
-                        class="fa-solid fa-arrow-right"
-                        aria-hidden="true"></i>
-                </button>
-
-                <a
-                    class="advisory-secondary-button advisory-secondary-button--large"
-                    href="sample-advisory-report.html">
-
-                    View sample report
-
-                    <i
-                        class="fa-solid fa-arrow-up-right-from-square"
-                        aria-hidden="true"></i>
-                </a>
-            </div>
-
-            <!-- Returning-user state -->
-            <div
-                id="resumePanel"
-                class="advisory-entry__resume"
-                hidden>
-
-                <p class="advisory-entry__resume-status">
-                    <i
-                        class="fa-solid fa-rotate"
-                        aria-hidden="true"></i>
-
-                    <strong>Welcome back</strong>
-
-                    <span aria-hidden="true">·</span>
-
-                    <span id="resumeMessage">
-                        Your progress is saved.
-                    </span>
-                </p>
-
-                <div
-                    class="advisory-entry__actions advisory-entry__actions--resume">
-
-                    <button
-                        id="resumeAssessmentButton"
-                        class="advisory-primary-button advisory-primary-button--large"
-                        type="button">
-
-                        Continue compliance review
-
-                        <i
-                            class="fa-solid fa-arrow-right"
-                            aria-hidden="true"></i>
-                    </button>
-
-                    <button
-                        id="startAgainButton"
-                        class="advisory-secondary-button advisory-secondary-button--large"
-                        type="button">
-                        Start again
-                    </button>
-
-                    <a
-                        class="advisory-secondary-button advisory-secondary-button--large"
-                        href="sample-advisory-report.html">
-
-                        View sample
-
-                        <i
-                            class="fa-solid fa-arrow-up-right-from-square"
-                            aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
     </header>
 
     <!-- ==================================================
@@ -236,7 +236,7 @@
         </section>
 
         <!-- Organisation story panel -->
-        <aside
+        <div role="group"
             class="advisory-entry__visual"
             aria-label="The four chapters in your organisation story">
 
@@ -308,7 +308,7 @@
                     </div>
                 </div>
             </div>
-        </aside>
+        </div>
     </div>
 
     <p class="advisory-entry__privacy">
@@ -552,8 +552,7 @@
                         <span class="advisory-panel-eyebrow">Final step</span>
                         <h2 id="contactTitle">Where should we deliver your compliance report?</h2>
                         <p>
-                            Enter your details to generate your personalised HR Compliance Readiness report, save it
-                            against your organisation and help us provide relevant follow-up support.
+                            See your personalised preview first. To receive the complete PDF, sign in with the same work email you enter here.
                         </p>
                     </div>
 
@@ -590,8 +589,7 @@
                                 required>
                                 
                             <p id="leadEmailHelp" class="advisory-field-help">
-                                    We’ll use this email to prepare and deliver your compliance report
-                                    and help you return to it.
+                                    Enter one work email. Use the same address to sign in and receive the full PDF.
                                 </p>
                             
                             <p id="leadEmailError" class="advisory-field-error" hidden></p>
@@ -866,6 +864,7 @@
 <script src="js/pdf.js"></script>
 
 <!-- Existing Gmail delivery integration -->
+<script src="js/email-validation.js"></script>
 <script src="js/gmail-service.js"></script>
 
 <!-- ==========================================================

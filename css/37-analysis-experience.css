@@ -359,3 +359,18 @@
   .org-form-card--guided .org-actions{position:static}
   .analyze-company-page .analysis-product-hero{width:min(calc(100% - 28px),1180px);margin-top:18px}
 }
+
+/* Keep the first and returning-user actions ahead of mobile feature cards. */
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__actions,
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__resume-status {
+  justify-content: flex-start;
+  text-align: left;
+}
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__action-deck {
+  justify-items: start;
+  margin-top: 18px;
+}
+.analyze-company-page .analysis-product-hero--compliance .advisory-entry__actions > * {
+  min-width: 0;
+  max-width: 100%;
+}
