@@ -824,6 +824,10 @@ app.post(
             const utmSource = cleanText(body.utmSource).slice(0, 100);
             const utmMedium = cleanText(body.utmMedium).slice(0, 100);
             const utmCampaign = cleanText(body.utmCampaign).slice(0, 100);
+            const requestLabel = body.requestType === "founder-decision-review"
+                ? "Founder Decision Review"
+                : "Founding Beta";
+            const requestTitle = `New GrowWithHR ${requestLabel} request`;
 
             if (!name || !company || !question || !isValidEmail(email)) {
                 return response.status(400).json({
@@ -857,6 +861,7 @@ app.post(
                 "Approx. employees": employees || "Not provided",
                 Role: role || "Not provided",
                 "Company question": question,
+                "Request type": requestLabel,
                 Source: "GrowWithHR Founding Beta page",
                 "Campaign source": utmSource || "Not provided",
                 "Campaign medium": utmMedium || "Not provided",
@@ -865,7 +870,7 @@ app.post(
             };
 
             const textBody = [
-                "New GrowWithHR Founding Beta request",
+                requestTitle,
                 "",
                 ...Object.entries(fields).map(([key, value]) => `${key}: ${value}`)
             ].join("\n");
@@ -880,9 +885,9 @@ app.post(
                 from: `"GrowWithHR" <${sender}>`,
                 to: internalRecipient,
                 replyTo: email,
-                subject: `GrowWithHR Founding Beta request — ${company}`,
+                subject: `GrowWithHR ${requestLabel} request — ${company}`,
                 text: textBody,
-                html: `<!doctype html><html lang="en"><body style="margin:0;padding:24px;font-family:Arial,sans-serif;color:#1f2937"><h2>New GrowWithHR Founding Beta request</h2><table cellspacing="0" cellpadding="0" border="1" style="border-collapse:collapse;border-color:#d1d5db">${rows}</table></body></html>`
+                html: `<!doctype html><html lang="en"><body style="margin:0;padding:24px;font-family:Arial,sans-serif;color:#1f2937"><h2>${escapeHtml(requestTitle)}</h2><table cellspacing="0" cellpadding="0" border="1" style="border-collapse:collapse;border-color:#d1d5db">${rows}</table></body></html>`
             });
 
             return response.json({ ok: true });

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css?v=20260906-unified-analysis-shell">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="js/site-shell.js" defer></script>
+  <script src="js/site-shell.js?v=20261206-founder-navigation" defer></script>
   <style>
     .analysis-overview-shell{width:min(calc(100% - 48px),1180px);margin:0 auto}
     .analysis-overview-hero{padding:clamp(58px,8vw,92px) 0 46px;text-align:center}
@@ -57,44 +57,28 @@
     .analysis-status-message{min-height:1.4em;margin-top:11px;color:var(--text-secondary);font-size:.9rem}
     @media(max-width:900px){.analysis-engine-grid,.analysis-status-grid{grid-template-columns:1fr}.analysis-change-grid,.analysis-workspace-card,.analysis-scenario-card{grid-template-columns:1fr}.analysis-recover-form{grid-template-columns:1fr}.analysis-orchestrator__head{flex-direction:column}.analysis-overview-shell{width:min(calc(100% - 28px),1180px)}}
   </style>
+  <link rel="stylesheet" href="css/44-founder-page-layouts.css?v=20261206-founder-flow">
 </head>
-<body class="intelligence-hub-page" data-active-nav="analyze">
+<body class="intelligence-hub-page founder-flow-page" data-active-nav="analyze">
   <main>
     <section class="analysis-overview-hero">
       <div class="analysis-overview-shell">
         <div class="section-tag">GROWWITHHR · COMPANY ANALYSIS</div>
-        <h1>One company view. <span>Multiple specialist analysis engines.</span></h1>
-        <p>GrowWithHR reuses confirmed company facts across specialist engines while keeping each engine’s decision logic separate and auditable. Start with the business question you need to solve now; the Company Intelligence layer coordinates the journey and Change Intelligence shows what moved over time.</p>
-        <div class="analysis-overview-flow" aria-label="Company Intelligence flow">
-          <span><i class="fa-solid fa-building"></i> Shared company facts</span>
-          <span><i class="fa-solid fa-diagram-project"></i> Specialist engine</span>
-          <span><i class="fa-solid fa-file-lines"></i> Executive report</span>
-          <span><i class="fa-solid fa-rotate"></i> Change Intelligence</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="analysis-overview-shell" aria-labelledby="orchestratorTitle">
-      <div class="analysis-orchestrator">
-        <div class="analysis-orchestrator__head">
-          <div><div class="section-tag">COMPANY INTELLIGENCE ORCHESTRATOR</div><h2 id="orchestratorTitle">The orchestrator coordinates. Specialist engines decide.</h2><p>It tracks completed analyses, reuses known company facts and recommends the next relevant engine. It does not override Organization, Compliance or Workforce &amp; Capability decision rules.</p></div>
-          <span class="analysis-orchestrator__badge">Decision authority preserved</span>
-        </div>
-        <div id="analysisStatusGrid" class="analysis-status-grid" aria-live="polite"></div>
-        <div id="analysisNextRecommendation" class="analysis-next">Start any analysis below. Once a saved company baseline exists, GrowWithHR will recommend the next most relevant engine.</div>
+        <h1>Choose what you need to <span>decide next.</span></h1>
+        <p>Start with one company question. Reuse confirmed facts across assessments and see what changes when you revisit a decision.</p>
       </div>
     </section>
 
     <section class="analysis-section">
       <div class="analysis-overview-shell">
-        <div class="analysis-section-heading"><div class="section-tag">ANALYZE</div><h2>Choose the company question you need to answer.</h2><p>All analyses now live under one Analyze menu. Each uses its own governed rule set and produces a traceable executive report.</p></div>
+        <div class="analysis-section-heading"><h2>Find the right assessment.</h2><p>Each assessment shows the facts, sources and rules behind its findings.</p></div>
         <div class="analysis-engine-grid">
           <article class="analysis-engine-card">
             <div class="analysis-engine-icon"><i class="fa-solid fa-sitemap"></i></div>
             <h3>Organization &amp; Growth</h3>
-            <p>Assess management capacity, founder dependency, decision ownership, reporting structure and operating rhythm as the company grows.</p>
-            <div class="analysis-engine-meta"><span><strong>Best when:</strong> growth is creating structural pressure or decision bottlenecks.</span><span><strong>Output:</strong> executive position, detailed findings, source-backed actions and growth scenario.</span></div>
+            <p>Find where management capacity, unclear ownership or founder approvals could slow growth.</p>
             <a id="organizationAnalysisLink" class="analysis-action" href="organization-intelligence.html">Analyze Organization &amp; Growth <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="analysis-engine-meta"><span><strong>Best when:</strong> growth is creating structural pressure or decision bottlenecks.</span><span><strong>Output:</strong> executive position, detailed findings, source-backed actions and growth scenario.</span></div>
             <a class="analysis-method" href="organization-structure-methodology.html">Methodology &amp; sources ↗</a>
           </article>
 
@@ -102,8 +86,8 @@
             <div class="analysis-engine-icon"><i class="fa-solid fa-scale-balanced"></i></div>
             <h3>HR Compliance Readiness</h3>
             <p>Identify HR compliance areas that may require review, unresolved company facts, source references and specialist-review signals.</p>
-            <div class="analysis-engine-meta"><span><strong>Best when:</strong> hiring, changing workforce mix, expanding locations or reviewing HR obligations.</span><span><strong>Output:</strong> governed readiness findings, missing information, sources and next actions.</span></div>
             <a class="analysis-action" href="compliance-intelligence.html">Assess HR Compliance Readiness <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="analysis-engine-meta"><span><strong>Best when:</strong> hiring, changing workforce mix, expanding locations or reviewing HR obligations.</span><span><strong>Output:</strong> governed readiness findings, missing information, sources and next actions.</span></div>
             <a class="analysis-method" href="official-resources.html#complianceSources">Methodology &amp; sources ↗</a>
           </article>
 
@@ -111,8 +95,8 @@
             <div class="analysis-engine-icon"><i class="fa-solid fa-people-group"></i></div>
             <h3>Workforce &amp; Capability Planning</h3>
             <p>Connect business strategy to critical capabilities, workforce demand, gaps, implementation choices, time, cost and scenario trade-offs.</p>
-            <div class="analysis-engine-meta"><span><strong>Frameworks:</strong> compare CIPD workforce planning, capability-led planning and scenario/work-redesign lenses.</span><span><strong>Output:</strong> gap analysis, Build · Buy · Borrow · Bind · Bot · Move options, implementation economics and a 12–36 month roadmap.</span></div>
             <a id="workforceCapabilityAnalysisLink" class="analysis-action" href="workforce-capability-planning.html">Plan Workforce &amp; Capabilities <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="analysis-engine-meta"><span><strong>Frameworks:</strong> compare CIPD workforce planning, capability-led planning and scenario/work-redesign lenses.</span><span><strong>Output:</strong> gap analysis, Build · Buy · Borrow · Bind · Bot · Move options, implementation economics and a 12–36 month roadmap.</span></div>
             <a class="analysis-method" href="workforce-capability-methodology.html">Methodology &amp; rules ↗</a>
           </article>
         </div>
@@ -121,9 +105,26 @@
     </section>
 
 
+    <section class="analysis-overview-shell" aria-labelledby="orchestratorTitle">
+      <div class="analysis-orchestrator">
+        <div class="analysis-orchestrator__head">
+          <div><div class="section-tag">COMPANY WORKSPACE</div><h2 id="orchestratorTitle">Pick up from your last assessment.</h2><p>See what’s complete, reuse known facts and find a suggested next step. Each assessment keeps its own decision rules.</p></div>
+          <span class="analysis-orchestrator__badge">Separate assessment rules</span>
+        </div>
+        <div class="analysis-overview-flow" aria-label="Company Intelligence flow">
+          <span><i class="fa-solid fa-building"></i> Shared company facts</span>
+          <span><i class="fa-solid fa-diagram-project"></i> Specialist engine</span>
+          <span><i class="fa-solid fa-file-lines"></i> Executive report</span>
+          <span><i class="fa-solid fa-rotate"></i> Change Intelligence</span>
+        </div>
+        <div id="analysisStatusGrid" class="analysis-status-grid" aria-live="polite"></div>
+        <div id="analysisNextRecommendation" class="analysis-next">Start with an assessment above. Once a saved company baseline exists, GrowWithHR will recommend the next most relevant engine.</div>
+      </div>
+    </section>
+
     <section id="changeIntelligence" class="analysis-change" aria-labelledby="changeTitle">
       <div class="analysis-overview-shell">
-        <div class="analysis-section-heading"><div class="section-tag">CHANGE INTELLIGENCE</div><h2 id="changeTitle">A later analysis should tell you what changed — not just generate another report.</h2><p>The first confirmed assessment becomes a baseline. Later analyses can compare company facts and deterministic findings so the reason behind a changed recommendation remains visible.</p></div>
+        <div class="analysis-section-heading"><div class="section-tag">CHANGE INTELLIGENCE</div><h2 id="changeTitle">See what changed since your last review.</h2><p>The first confirmed assessment becomes a baseline. Later analyses can compare company facts and deterministic findings so the reason behind a changed recommendation remains visible.</p></div>
         <div class="analysis-change-grid">
           <article class="analysis-change-card"><h3>How the loop works</h3><ol><li>Complete a specialist analysis and create a confirmed company baseline.</li><li>Return when strategy, workforce, locations, structure or other material facts change.</li><li>Update only what changed.</li><li>GrowWithHR compares the new facts and resulting findings against the prior baseline.</li></ol></article>
           <article class="analysis-change-card"><h3>What Change Intelligence should distinguish</h3><ul><li><strong>Company-fact change:</strong> the company changed.</li><li><strong>Finding change:</strong> the same rule now produces a different result.</li><li><strong>Methodology change:</strong> a rule/framework version changed.</li><li><strong>Information change:</strong> a previous unknown became known, or vice versa.</li></ul><p>This distinction prevents a new report from looking different without explaining why.</p></article>

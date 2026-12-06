@@ -51,6 +51,14 @@ on:
       - "js/compliance-change-intelligence.js"
       - "js/latest-report-delivery-guard-v1.js"
       - "js/site-shell.js"
+      - "js/founder-decision-demo.js"
+      - "js/beta-interest.js"
+      - "css/31-home-navigation.css"
+      - "css/43-founder-decision-demo.css"
+      - "css/44-founder-page-layouts.css"
+      - "founding-beta.html"
+      - "sample-reports.html"
+      - "organization-intelligence.html"
       - "js/decision-scenario-studio.js"
       - "js/product-positioning.js"
       - "js/report-runtime-corrections.js"
@@ -122,6 +130,14 @@ on:
       - "js/compliance-change-intelligence.js"
       - "js/latest-report-delivery-guard-v1.js"
       - "js/site-shell.js"
+      - "js/founder-decision-demo.js"
+      - "js/beta-interest.js"
+      - "css/31-home-navigation.css"
+      - "css/43-founder-decision-demo.css"
+      - "css/44-founder-page-layouts.css"
+      - "founding-beta.html"
+      - "sample-reports.html"
+      - "organization-intelligence.html"
       - "js/decision-scenario-studio.js"
       - "js/product-positioning.js"
       - "js/report-runtime-corrections.js"
@@ -206,6 +222,10 @@ jobs:
           tests/e2e/analyze-company-v3-contract-workforce-wave5k.spec.ts
           tests/e2e/analyze-company-v3-social-security-wave5l.spec.ts
           tests/e2e/homepage-client-readiness.spec.ts
+          tests/e2e/founder-decision-review.spec.ts
+          tests/e2e/founder-navigation.spec.ts
+          tests/e2e/founder-decision-demo.spec.ts
+          tests/e2e/founder-page-layouts.spec.ts
           tests/e2e/commercial-beta-readiness.spec.ts
           tests/e2e/public-ui-collision-audit.spec.ts
           tests/e2e/compliance-review-reminders.spec.ts

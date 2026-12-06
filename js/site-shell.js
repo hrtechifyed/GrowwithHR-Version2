@@ -9,6 +9,7 @@
     "use strict";
 
     const THEME_VERSION = "20260915-application-audit";
+    const NAV_VERSION = "20261206-founder-navigation";
 
     const ANALYZE_ITEMS = Object.freeze([
         { key: "organization", label: "Organization & Growth", href: "organization-intelligence.html" },
@@ -16,6 +17,7 @@
     ]);
 
     const NAV_ITEMS = Object.freeze([
+        { key: "demo", label: "Founder Demo", href: "index.html#founder-decision-demo" },
         { key: "sample", label: "Sample Reports", href: "sample-reports.html" }
     ]);
 
@@ -93,7 +95,7 @@
             "my-reports.html": "more",
             "official-resources.html": "more",
             "organization-structure-methodology.html": "more",
-        "founding-beta.html": "more",
+            "founding-beta.html": "more",
             "workforce-capability-methodology.html": "more",
             "sample-reports.html": "sample",
             "sample-advisory-report.html": "more",
@@ -126,11 +128,6 @@
         return `<a class="site-nav-link${isActive ? " is-active" : ""}" href="${escapeHtml(withRoot(prefix, item.href))}" data-nav-key="${escapeHtml(item.key)}" ${isActive ? 'aria-current="page"' : ""}>${escapeHtml(item.label)}</a>`;
     }
 
-    function homeLinkMarkup(prefix, activeKey) {
-        const isActive = activeKey === "home";
-        return `<a class="site-nav-link site-nav-home${isActive ? " is-active" : ""}" href="${escapeHtml(withRoot(prefix, "index.html#home"))}" data-nav-key="home" aria-label="Home" title="Home" ${isActive ? 'aria-current="page"' : ""}><svg class="site-nav-home__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="site-nav-home__label">Home</span></a>`;
-    }
-
     function menuItemMarkup(item, prefix) {
         return `<a href="${escapeHtml(withRoot(prefix, item.href))}" data-analysis-key="${escapeHtml(item.key || "")}">${escapeHtml(item.label)}</a>`;
     }
@@ -149,22 +146,22 @@
         header.dataset.siteShellHeader = "";
         header.innerHTML = `
             <div class="site-header-shell__inner">
-                <a class="site-brand-logo" href="${escapeHtml(withRoot(prefix, "index.html#home"))}" aria-label="GrowWithHR home">
+                <a class="site-brand-logo" href="${escapeHtml(withRoot(prefix, "index.html#home"))}" aria-label="GrowWithHR home" ${activeKey === "home" ? 'aria-current="page"' : ""}>
                     <img src="${escapeHtml(withRoot(prefix, "assets/hrtechify-logo.png"))}" alt="HRTechify">
                 </a>
                 <nav class="site-nav-glass" aria-label="Primary navigation">
-                    <a class="site-product-name" href="${escapeHtml(withRoot(prefix, "index.html#home"))}">GrowWithHR</a>
+                    <span class="site-product-name">GrowWithHR</span>
                     <button class="site-nav-toggle" type="button" aria-label="Open navigation" aria-controls="siteNavLinks" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
                     <div class="site-nav-links" id="siteNavLinks">
-                        ${homeLinkMarkup(prefix, activeKey)}
+                        ${navLinkMarkup(NAV_ITEMS[0], prefix, activeKey)}
                         <div class="site-nav-analyze${activeKey === "analyze" ? " is-active" : ""}">
                             <button class="site-nav-analyze__toggle" type="button" aria-expanded="false" aria-controls="siteAnalyzeMenu" ${activeKey === "analyze" ? 'aria-current="page"' : ""}><span>Analyze</span><span class="site-nav-analyze__chevron" aria-hidden="true">⌄</span></button>
-                            <div class="site-nav-analyze__menu" id="siteAnalyzeMenu" aria-label="Analysis navigation">${ANALYZE_ITEMS.map((item) => menuItemMarkup(item, prefix)).join("")}</div>
+                            <div class="site-nav-analyze__menu" id="siteAnalyzeMenu" hidden aria-label="Analysis navigation">${ANALYZE_ITEMS.map((item) => menuItemMarkup(item, prefix)).join("")}</div>
                         </div>
-                        ${NAV_ITEMS.map((item) => navLinkMarkup(item, prefix, activeKey)).join("")}
+                        ${navLinkMarkup(NAV_ITEMS[1], prefix, activeKey)}
                         <div class="site-nav-more${activeKey === "more" ? " is-active" : ""}">
                             <button class="site-nav-more__toggle" type="button" aria-expanded="false" aria-controls="siteMoreMenu" ${activeKey === "more" ? 'aria-current="page"' : ""}><span>More</span><span class="site-nav-more__chevron" aria-hidden="true">⌄</span></button>
-                            <div class="site-nav-more__menu" id="siteMoreMenu" aria-label="More navigation">${MORE_ITEMS.map((item) => moreItemMarkup(item, prefix)).join("")}</div>
+                            <div class="site-nav-more__menu" id="siteMoreMenu" hidden aria-label="More navigation">${MORE_ITEMS.map((item) => moreItemMarkup(item, prefix)).join("")}</div>
                         </div>
                     </div>
                 </nav>
@@ -231,17 +228,18 @@
         const analyzeToggle = header.querySelector(".site-nav-analyze__toggle");
         const more = header.querySelector(".site-nav-more");
         const moreToggle = header.querySelector(".site-nav-more__toggle");
-        if (!nav || !toggle || !links || !analyze || !analyzeToggle || !more || !moreToggle) return;
+        const analyzePanel = header.querySelector("#siteAnalyzeMenu");
+        const morePanel = header.querySelector("#siteMoreMenu");
+        if (!nav || !toggle || !links || !analyze || !analyzeToggle || !more || !moreToggle || !analyzePanel || !morePanel) return;
 
         let previouslyFocused = null;
-        const closeAnalyze = () => {
-            analyze.classList.remove("is-open");
-            analyzeToggle.setAttribute("aria-expanded", "false");
+        const setDropdown = (container, button, panel, open) => {
+            container.classList.toggle("is-open", open);
+            button.setAttribute("aria-expanded", String(open));
+            panel.hidden = !open;
         };
-        const closeMore = () => {
-            more.classList.remove("is-open");
-            moreToggle.setAttribute("aria-expanded", "false");
-        };
+        const closeAnalyze = () => setDropdown(analyze, analyzeToggle, analyzePanel, false);
+        const closeMore = () => setDropdown(more, moreToggle, morePanel, false);
         const closeDropdowns = () => { closeAnalyze(); closeMore(); };
         const closeMobileNav = (restoreFocus = false) => {
             const wasOpen = nav.classList.contains("is-open");
@@ -268,25 +266,39 @@
             event.stopPropagation();
             const willOpen = !analyze.classList.contains("is-open");
             closeMore();
-            analyze.classList.toggle("is-open", willOpen);
-            analyzeToggle.setAttribute("aria-expanded", String(willOpen));
+            setDropdown(analyze, analyzeToggle, analyzePanel, willOpen);
         });
         moreToggle.addEventListener("click", (event) => {
             event.stopPropagation();
             const willOpen = !more.classList.contains("is-open");
             closeAnalyze();
-            more.classList.toggle("is-open", willOpen);
-            moreToggle.setAttribute("aria-expanded", String(willOpen));
+            setDropdown(more, moreToggle, morePanel, willOpen);
         });
-        links.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMobileNav(false)));
+        header.querySelectorAll(".site-brand-logo, .site-nav-links a").forEach((link) => link.addEventListener("click", () => closeMobileNav(false)));
         document.addEventListener("click", (event) => {
+            if (!header.contains(event.target) && nav.classList.contains("is-open")) closeMobileNav(true);
             if (!analyze.contains(event.target)) closeAnalyze();
             if (!more.contains(event.target)) closeMore();
         });
+        for (const [container, close] of [[analyze, closeAnalyze], [more, closeMore]]) {
+            container.addEventListener("focusout", (event) => {
+                if (event.relatedTarget && !container.contains(event.relatedTarget)) close();
+            });
+        }
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape") {
-                closeMobileNav(true);
-                closeDropdowns();
+                if (analyze.classList.contains("is-open")) {
+                    closeAnalyze();
+                    analyzeToggle.focus();
+                    event.preventDefault();
+                } else if (more.classList.contains("is-open")) {
+                    closeMore();
+                    moreToggle.focus();
+                    event.preventDefault();
+                } else if (nav.classList.contains("is-open")) {
+                    closeMobileNav(true);
+                    event.preventDefault();
+                }
                 return;
             }
             if (event.key !== "Tab" || !nav.classList.contains("is-open") || !window.matchMedia("(max-width: 900px)").matches) return;
@@ -342,7 +354,7 @@
         if (!document.querySelector("link[data-growwithhr-home-navigation]")) {
             const link = document.createElement("link");
             link.rel = "stylesheet";
-            link.href = `${withRoot(prefix, "css/31-home-navigation.css")}?v=${THEME_VERSION}`;
+            link.href = `${withRoot(prefix, "css/31-home-navigation.css")}?v=${NAV_VERSION}`;
             link.dataset.growwithhrHomeNavigation = "";
             document.head.appendChild(link);
         }

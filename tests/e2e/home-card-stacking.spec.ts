@@ -50,7 +50,7 @@ test.describe("homepage product-led responsive layout", () => {
             await expect(reportPreview).toBeVisible();
 
             await expect(processStack.locator(":scope > .ph-step")).toHaveCount(3);
-            await expect(capabilitiesStack.locator(":scope > .ph-product-card")).toHaveCount(3);
+            await expect(capabilitiesStack.locator(":scope > .ph-product-card")).toHaveCount(2);
 
             await expectElementsInsideViewport(page, '[data-testid="home-product-preview"]');
             await expectElementsInsideViewport(page, '[data-testid="home-capabilities-stack"] > .ph-product-card');
@@ -68,7 +68,7 @@ test.describe("homepage product-led responsive layout", () => {
         await expect(page.locator("#dnaCoreCanvas")).toHaveCount(0);
         await expect(page.getByText("Review may be required", { exact: true })).toBeVisible();
         await expect(page.getByText("Constraint identified", { exact: true })).toBeVisible();
-        await expect(page.getByText("See recommendations", { exact: true }).first()).toBeVisible();
+        await expect(page.getByRole("link", { name: /See recommendations in a sample report/i })).toBeVisible();
         await expect(page.getByText("No arbitrary scores.", { exact: false })).toBeVisible();
     });
 });

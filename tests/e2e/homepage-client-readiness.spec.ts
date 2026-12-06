@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test.describe("homepage client readiness", () => {
   test("desktop shows the two public product capabilities", async ({ page }) => {
+    // Verify application-owned console behavior regardless of font CDN availability.
+    await page.route("https://fonts.googleapis.com/**", route => route.fulfill({ contentType: "text/css", body: "" }));
     const problems: string[] = [];
     page.on("console", message => {
       if (["error", "warning"].includes(message.type())) problems.push(`${message.type()}: ${message.text()}`);

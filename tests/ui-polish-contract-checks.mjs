@@ -53,8 +53,8 @@ assert.match(uiCss, /@media \(prefers-reduced-motion: reduce\)/);
 assert.match(approvedCss, /site-nav-link\[href\$="my-reports\.html"\][\s\S]*display:none/i);
 assert.match(approvedCss, /intelligence-hub-page \.analysis-workspace[\s\S]*display:none/i);
 
-assert.match(homepage, /class="ph-primary" href="organization-intelligence\.html">Analyze Organization &amp; Growth/);
-assert.match(homepage, /class="ph-secondary" href="sample-reports\.html">View a Sample Report/);
+assert.match(homepage, /href="organization-intelligence\.html">Analyze Organization &amp; Growth/);
+assert.match(homepage, /href="sample-reports\.html">View sample reports/);
 assert.match(homepage, /data-testid="home-product-preview"/);
 assert.match(homepage, /data-testid="home-report-preview"/);
 assert.match(homepage, /No arbitrary scores/i);
@@ -70,8 +70,8 @@ assert.match(productHomeCss, /\.ph-hero-grid/);
 assert.match(productHomeCss, /\.ph-report-window/);
 assert.match(productHomeCss, /@media \(max-width: 760px\)/);
 
-assert.match(hub, /Multiple specialist analysis engines/);
-assert.match(hub, /COMPANY INTELLIGENCE ORCHESTRATOR/);
+assert.match(hub, /Choose what you need to <span>decide next/);
+assert.match(hub, /COMPANY WORKSPACE/);
 assert.match(hub, /workforce-capability-planning\.html/);
 assert.match(hub, /analysis-engine-grid/);
 

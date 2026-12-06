@@ -326,9 +326,9 @@ assert.doesNotMatch(privacy, /Workspace Recovery Code|one-time opaque handoff to
 
 const homepage = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(homepage, />Analyze Organization &amp; Growth/);
-assert.match(homepage, />View a Sample Report/);
-assert.match(homepage, /Organization Structure &amp; Growth · Flagship/);
-assert.match(homepage, /Where could our organization constrain growth\?/);
+assert.match(homepage, />View sample reports/);
+assert.match(homepage, /Organization Structure &amp; Growth/);
+assert.match(homepage, /Where will growth strain the team\?/);
 assert.match(homepage, /No arbitrary scores/i);
 assert.match(homepage, /data-testid="home-report-preview"/);
 assert.doesNotMatch(homepage, /Decision Scenario Studio|Model a Decision|decision-scenario-studio\.html/);

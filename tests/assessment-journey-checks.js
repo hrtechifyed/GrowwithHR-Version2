@@ -42,14 +42,14 @@ includes(home, 'id="home"', "The homepage hero must remain available.");
 includes(home, 'href="organization-intelligence.html"', "The homepage must route the primary buyer journey directly to Organization & Growth.");
 includes(home, "Analyze Organization &amp; Growth", "The approved homepage assessment CTA must remain visible.");
 includes(home, 'href="sample-reports.html"', "The homepage must expose the sample-report route.");
-includes(home, "View a Sample Report", "The homepage sample-report CTA must remain visible.");
+includes(home, "View sample reports", "The homepage sample-report CTA must remain visible.");
 includes(home, 'data-testid="home-product-preview"', "The homepage qualitative product preview is required.");
 includes(home, 'data-testid="home-report-preview"', "The homepage report preview is required.");
 includes(home, "No arbitrary scores", "The homepage must keep qualitative status framing explicit.");
 
 includes(hub, 'href="compliance-intelligence.html"', "The Company Insights hub must route Compliance Needs through its dedicated entry page.");
 includes(hub, 'href="organization-intelligence.html"', "The Company Insights hub must retain the Organization Structure assessment route.");
-includes(home, 'src="js/site-shell.js"', "The homepage must load the shared site shell.");
+assert.match(home, /src="js\/site-shell\.js(?:\?[^"]+)?"/, "The homepage must load the shared site shell.");
 
 /* ==========================================================
    Shared responsive navigation
