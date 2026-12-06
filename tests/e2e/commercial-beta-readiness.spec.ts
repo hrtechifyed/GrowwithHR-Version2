@@ -1,17 +1,19 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Commercial beta readiness", () => {
-  test("homepage presents only the two current products and the Founding Beta", async ({ page }) => {
+  test("homepage presents the free demo, two assessments and a guided pilot", async ({ page }) => {
     await page.goto("/index.html", { waitUntil: "networkidle" });
 
-    await expect(page.getByText("Two ways to use GrowWithHR")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Two assessments when you need more context." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Should I hire a manager yet?" })).toBeVisible();
     await expect(page.locator("#capabilities .ph-product-card")).toHaveCount(2);
     await expect(page.getByText("Founding Beta", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Explore the Founding Beta/i })).toHaveAttribute("href", "founding-beta.html");
-    await expect(page.locator("body")).not.toContainText(/Decision scenario|Scenario comparisons|Model a Decision|checkout|subscribe now|pricing plans/i);
-    await expect(page.getByRole("link", { name: /Start free Organization assessment/i })).toHaveAttribute("href", "organization-intelligence.html");
+    await expect(page.locator("body")).not.toContainText(/Decision scenario|Scenario comparisons|Model a Decision|subscribe now|pricing plans/i);
+    await expect(page.getByRole("link", { name: /Analyze Organization & Growth/i })).toHaveAttribute("href", "organization-intelligence.html");
     await expect(page.locator("head link[rel=canonical]")).toHaveAttribute("href", "https://hrtechifyed.github.io/GrowwithHR-Version2/");
-    await expect(page.getByText("Free to explore during our Founding Beta.", { exact: false })).toBeVisible();
+    await expect(page.getByText("Try either assessment for free", { exact: false })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Ask about a Founder Decision Review/i })).toHaveAttribute("href", "founding-beta.html?intent=founder-decision-review#betaRequest");
   });
 
   test("Founding Beta page provides a working request conversion path", async ({ page }) => {

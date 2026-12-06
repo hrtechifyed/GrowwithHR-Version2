@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="styles.css?v=20261023-public-ui-sweep">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="js/site-shell.js" defer></script>
+  <script src="js/site-shell.js?v=20261206-founder-navigation" defer></script>
+  <link rel="stylesheet" href="css/44-founder-page-layouts.css?v=20261206-founder-flow">
 </head>
 <body class="founding-beta-page" data-active-nav="more">
 <main class="beta-shell">
@@ -102,23 +103,40 @@
     <div class="beta-boundary-links"><a href="terms.html">Terms</a><a href="security.html">Security &amp; Data</a><a href="more-info.html#privacy">Privacy</a><a href="official-resources.html">Sources &amp; Methodology</a></div>
   </section>
 
+  <section id="decisionReview" class="beta-section" aria-labelledby="decisionReviewTitle">
+    <div class="beta-section-head">
+      <p class="ph-kicker">Optional guided pilot</p>
+      <h2 id="decisionReviewTitle">Founder Decision Review</h2>
+      <p>Bring one live decision, such as introducing a manager layer or moving approvals off the founder’s desk. We’ll compare the options and put the trade-offs, assumptions and next action into a one-page brief.</p>
+      <p>The demo and assessments are free. This is a separate paid pilot. We’ll agree the scope and fee with you before you commit. Nothing is charged when you send a request.</p>
+      <a class="ph-secondary" href="founding-beta.html?intent=founder-decision-review#betaRequest">Request a Founder Decision Review</a>
+    </div>
+  </section>
+
   <section id="betaRequest" class="beta-section beta-request-section" aria-labelledby="betaRequestTitle">
     <div class="beta-request-copy">
       <p class="ph-kicker">Optional founder feedback</p>
       <h2 id="betaRequestTitle">Help shape GrowWithHR.</h2>
-      <p>You can use both free assessments without completing this form. If you would like to share a company question or participate in product feedback, tell us a little about your business.</p>
+      <p>You can use both free assessments without completing this form. Use this form to share feedback or request a Founder Decision Review. Please describe the company decision, not individual employees.</p>
       <p class="beta-request-note">Do not include confidential employee-level medical, payroll, disciplinary, performance or complaint information.</p>
     </div>
     <form id="betaRequestForm" class="beta-request-form" novalidate>
+      <div class="beta-field beta-field--wide">
+        <label for="betaRequestType">I’m interested in</label>
+        <select id="betaRequestType" name="requestType">
+          <option value="founding-beta">Sharing a company question or feedback</option>
+          <option value="founder-decision-review">Requesting a paid Founder Decision Review</option>
+        </select>
+      </div>
       <div class="beta-field"><label for="betaName">Your name <span>Required</span></label><input id="betaName" name="name" autocomplete="name" required maxlength="120"></div>
       <div class="beta-field"><label for="betaEmail">Work email <span>Required</span></label><input id="betaEmail" name="email" type="email" autocomplete="email" required maxlength="180"></div>
       <div class="beta-field"><label for="betaCompany">Company <span>Required</span></label><input id="betaCompany" name="company" autocomplete="organization" required maxlength="160"></div>
       <div class="beta-field"><label for="betaEmployees">Approx. employees <span>Optional</span></label><input id="betaEmployees" name="employees" type="number" min="1" max="1000000"></div>
       <div class="beta-field"><label for="betaRole">Your role <span>Optional</span></label><select id="betaRole" name="role"><option value="">Select closest option</option><option>Founder / CEO</option><option>Business leader</option><option>CHRO / Head of HR</option><option>HR / People leader</option><option>Other</option></select></div>
-      <div class="beta-field beta-field--wide"><label for="betaQuestion">What company question do you want to test? <span>Required</span></label><textarea id="betaQuestion" name="question" rows="4" maxlength="1200" required placeholder="For example: We are growing from 120 to 180 people and I want to know whether our ownership and management structure will keep up."></textarea></div>
+      <div class="beta-field beta-field--wide"><label for="betaQuestion">What company decision are you working through? <span>Required</span></label><textarea id="betaQuestion" name="question" rows="4" maxlength="1200" required placeholder="For example: We are growing from 120 to 180 people and I want to know whether our ownership and management structure will keep up."></textarea></div>
       <div class="beta-honeypot" aria-hidden="true"><label for="betaWebsite">Website</label><input id="betaWebsite" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="beta-form-actions"><button id="betaSubmit" class="ph-primary" type="submit">Share my company question <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><p id="betaStatus" role="status" aria-live="polite"></p></div>
-      <p class="beta-privacy">Your optional message is sent to HRTechify so we can respond about GrowWithHR. See <a href="more-info.html#privacy">Privacy</a> and <a href="security.html">Security &amp; Data</a>.</p>
+      <p class="beta-privacy">Your message is sent to HRTechify so we can respond about GrowWithHR. See <a href="more-info.html#privacy">Privacy</a> and <a href="security.html">Security &amp; Data</a>.</p>
     </form>
   </section>
 
@@ -132,7 +150,7 @@
   </section>
 </main>
 <footer class="footer"><div class="container"><div class="footer-content"><p>GrowWithHR by HRTechify</p><p><a href="more-info.html#about">About</a> · <a href="security.html">Security &amp; Data</a> · <a href="terms.html">Terms</a> · <a href="more-info.html#privacy">Privacy</a> · <a href="more-info.html#contact">Contact</a></p><p>© 2026 HRTechify. All rights reserved.</p></div></div></footer>
-<script src="js/beta-interest.js"></script>
+<script src="js/beta-interest.js?v=20261206-founder-review"></script>
 <script src="js/build-marker.js"></script>
 </body>
 </html>

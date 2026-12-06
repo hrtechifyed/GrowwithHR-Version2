@@ -34,12 +34,12 @@ test.describe("Guided analysis experiences", () => {
     await expect(page.getByText("Review areas")).toBeVisible();
     await expect(page.getByText("Information gaps")).toBeVisible();
     await expect(page.getByText("Evidence trail")).toBeVisible();
-    await expect(page.getByText("Growth triggers")).toBeVisible();
+    await expect(page.getByRole("list", { name: "What your compliance review will show" }).getByText("Growth triggers")).toBeVisible();
   });
 
   test("Scenario Studio has no public entry point in the two-module launch experience", async ({ page }) => {
     await page.goto("/index.html", { waitUntil: "networkidle" });
-    await expect(page.getByText("Two ways to use GrowWithHR")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Two assessments when you need more context." })).toBeVisible();
     await expect(page.getByText("Decision Scenario Studio")).toHaveCount(0);
     await page.getByRole("button", { name: /Analyze/i }).click();
     await expect(page.locator("#siteAnalyzeMenu a")).toHaveCount(2);

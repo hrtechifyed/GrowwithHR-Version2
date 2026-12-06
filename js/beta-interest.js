@@ -6,6 +6,20 @@
 
   const submit = document.getElementById("betaSubmit");
   const status = document.getElementById("betaStatus");
+  const requestType = document.getElementById("betaRequestType");
+  const pilot = "founder-decision-review";
+  const params = new URLSearchParams(location.search);
+  const isPilot = () => requestType?.value === pilot;
+
+  function refreshRequestType() {
+    submit.firstChild.textContent = isPilot() ? "Request a decision review " : "Share my company question ";
+  }
+
+  if (requestType) {
+    if (params.get("intent") === pilot) requestType.value = pilot;
+    requestType.addEventListener("change", refreshRequestType);
+    refreshRequestType();
+  }
 
   function endpoint() {
     return location.origin === "https://hrtechifyed.github.io"
@@ -33,9 +47,10 @@
       question: String(data.get("question") || "").trim(),
       website: String(data.get("website") || "").trim(),
       source: "founding-beta",
-      utmSource: String(new URLSearchParams(location.search).get("utm_source") || "").slice(0, 100),
-      utmMedium: String(new URLSearchParams(location.search).get("utm_medium") || "").slice(0, 100),
-      utmCampaign: String(new URLSearchParams(location.search).get("utm_campaign") || "").slice(0, 100)
+      requestType: isPilot() ? pilot : "founding-beta",
+      utmSource: String(params.get("utm_source") || "").slice(0, 100),
+      utmMedium: String(params.get("utm_medium") || "").slice(0, 100),
+      utmCampaign: String(params.get("utm_campaign") || "").slice(0, 100)
     };
 
     submit.disabled = true;
@@ -57,8 +72,14 @@
       }
 
       form.reset();
+      if (requestType) {
+        requestType.value = payload.requestType;
+        refreshRequestType();
+      }
       setStatus(
-        "Thanks — your message has been shared with HRTechify.",
+        payload.requestType === pilot
+          ? "Your review request has been shared with HRTechify. Nothing has been charged."
+          : "Thanks — your message has been shared with HRTechify.",
         "success"
       );
     } catch (error) {

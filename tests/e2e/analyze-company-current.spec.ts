@@ -132,7 +132,8 @@ test.describe("Shared report navigation", () => {
     await expect(page.locator("[data-site-shell-header]")).toHaveCount(1);
     await expect(page.locator("nav.navbar")).toHaveCount(0);
     await expect(page.locator(".site-nav-link:visible")).toHaveCount(2);
-    await expect(page.getByRole("link", { name: "Home", exact: true })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "GrowWithHR home", exact: true })).toHaveCount(1);
+    await expect(page.locator(".site-nav-links > a[data-nav-key='demo']")).toHaveAttribute("href", "index.html#founder-decision-demo");
     await expect(page.getByRole("button", { name: /Analyze/i })).toHaveCount(1);
     await expect(page.locator(".site-footer__nav a[href='my-reports.html']")).toHaveCount(1);
     await expect(page.locator(".site-nav-links > a[data-nav-key='sample']")).toHaveAttribute("href", "sample-reports.html");

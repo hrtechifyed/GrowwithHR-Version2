@@ -9,8 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root, 'js/site-shell.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'css/31-home-navigation.css'), 'utf8');
 assert.match(source, /setBackgroundInert\(true, header\)/, 'Opening the mobile menu must retain background isolation.');
-assert.match(source, /css\/31-home-navigation\.css/, 'The shared shell must load its Home styles.');
-assert.match(css, /max-width:900px/, 'The Home label must be available in the mobile menu.');
+assert.match(source, /css\/31-home-navigation\.css/, 'The shared shell must load its shared navigation styles.');
+assert.match(css, /max-width:\s*900px/, 'The navigation must have a mobile layout.');
 
 const location = { pathname: '/GrowwithHR-Version2/index.html' };
 const document = {
@@ -43,16 +43,20 @@ for (const file of pages) {
   location.pathname = `/GrowwithHR-Version2/${route}`;
   const $ = load(buildHeader(inferRootPrefix(), inferActiveNav()).innerHTML);
   const nav = $('nav.site-nav-glass');
-  const home = nav.find('a[data-nav-key="home"]');
+  const home = $('a.site-brand-logo');
+  const demo = nav.find('a[data-nav-key="demo"]');
   assert.equal(nav.length, 1, `${route}: exactly one primary navigation`);
-  assert.equal(home.length, 1, `${route}: exactly one Home link`);
+  assert.equal(home.length, 1, `${route}: exactly one branded Home link`);
   assert.equal(home.attr('href'), 'index.html#home', `${route}: Home must lead to the homepage`);
-  assert.equal(home.attr('aria-label'), 'Home');
-  assert.equal(home.find('svg[aria-hidden="true"]').length, 1);
-  assert.equal(nav.find('a.site-product-name').attr('href'), 'index.html#home');
-  assert.equal(nav.find('a.site-brand-logo').length, 0, 'The logo must stay outside the navigation capsule.');
-  const items = [home, nav.find('.site-nav-analyze__toggle'), nav.find('a[data-nav-key="sample"]'), nav.find('.site-nav-more__toggle')];
+  assert.equal(home.attr('aria-label'), 'GrowWithHR home');
+  assert.equal(nav.find('.site-product-name').text(), 'GrowWithHR');
+  assert.equal(nav.find('a.site-product-name, a.site-brand-logo, a[data-nav-key="home"]').length, 0, 'No duplicate branded/home links inside navigation.');
+  assert.equal(demo.attr('href'), 'index.html#founder-decision-demo', `${route}: Founder Demo must link to the homepage demo`);
+  const items = [demo, nav.find('.site-nav-analyze__toggle'), nav.find('a[data-nav-key="sample"]'), nav.find('.site-nav-more__toggle')];
   assert.ok(items.every(item => item.length === 1), `${route}: all canonical navigation items must remain available`);
+  assert.equal(nav.find('#siteNavLinks').children().length, 4, `${route}: only four top-level destinations`);
+  assert.ok(nav.find('#siteAnalyzeMenu').is('[hidden]'), 'Closed disclosures must not expose focusable content.');
+  assert.ok(nav.find('#siteMoreMenu').is('[hidden]'), 'Closed disclosures must not expose focusable content.');
   assert.equal(nav.find('#siteAnalyzeMenu a').length, 2, `${route}: Analyze must expose only Organization & Growth and HR Compliance Readiness`);
   assert.equal(nav.find('a[data-nav-key="sample"]').attr('href'), 'sample-reports.html', `${route}: Samples remain directly accessible`);
   const moreLabels = nav.find('#siteMoreMenu a').map((_index, element) => $(element).text()).get();
@@ -71,6 +75,6 @@ for (const pathname of ['/', '/GrowwithHR-Version2/']) {
   location.pathname = pathname;
   assert.equal(inferActiveNav(), 'home', `${pathname}: directory entry must be Home`);
   const $ = load(buildHeader('', inferActiveNav()).innerHTML);
-  assert.equal($('a[data-nav-key="home"]').attr('aria-current'), 'page');
+  assert.equal($('a.site-brand-logo').attr('aria-current'), 'page');
 }
-console.log(`Shared Home navigation checks passed across ${pages.length} public pages.`);
+console.log(`Shared founder navigation checks passed across ${pages.length} public pages.`);

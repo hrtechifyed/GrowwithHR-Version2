@@ -1,0 +1,258 @@
+/* Calm, task-first public pages. Screen only: leave report/PDF presentation unchanged. */
+@media screen {
+  :is(.founder-flow-page, .founding-beta-page) {
+    --founder-section-gap: clamp(24px, 4vw, 48px);
+    --founder-panel-padding: clamp(16px, 2.5vw, 30px);
+    --founder-rule: rgba(255, 232, 206, .16);
+    --founder-surface: rgba(255, 232, 206, .035);
+    --founder-secondary: #decfc1;
+  }
+
+  /* Put the task ahead of the explanatory cards. Plain type and small borders carry hierarchy. */
+  .founder-flow-page .analysis-product-hero,
+  .founding-beta-page .beta-hero {
+    gap: var(--founder-section-gap);
+    padding: var(--founder-panel-padding);
+    border: 1px solid var(--founder-rule);
+    border-radius: 18px;
+    background: var(--founder-surface);
+    box-shadow: none;
+  }
+  .founder-flow-page.has-site-shell .analysis-product-hero h1,
+  .founding-beta-page.has-site-shell .beta-hero h1,
+  .founder-flow-page.has-site-shell .analysis-overview-hero h1,
+  .founder-flow-page.has-site-shell .intelligence-hub-hero h1 {
+    font-size: clamp(1.95rem, 4vw, 3.25rem);
+    line-height: 1.1;
+  }
+  .founder-flow-page .analysis-product-hero h1 span,
+  .founding-beta-page .beta-hero h1 span {
+    color: var(--brand-gold, #ffd84d);
+    background: none;
+  }
+  .founder-flow-page .analysis-product-hero__copy > p,
+  .founding-beta-page .beta-lead {
+    max-width: 60ch;
+    color: var(--founder-secondary);
+    line-height: 1.55;
+  }
+  .founder-flow-page .analysis-output-grid {
+    gap: 0 18px;
+  }
+  .founder-flow-page .analysis-output-card {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 8px;
+    align-content: start;
+    padding: 13px 0;
+    border: 0;
+    border-top: 1px solid var(--founder-rule);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .founder-flow-page .analysis-output-card::after { content: none; }
+  .founder-flow-page .analysis-output-card > span { margin: 1px 0 0; }
+  .founder-flow-page .analysis-output-card small {
+    grid-column: 2;
+    margin: 0;
+    color: var(--founder-secondary);
+  }
+
+  .founder-flow-page.analyze-company-page .advisory-entry__conversion {
+    width: min(100% - 28px, 960px);
+    margin-bottom: 0;
+  }
+  .founder-flow-page.analyze-company-page .advisory-entry__reassurance {
+    gap: 9px;
+    padding: 12px 16px;
+    background: var(--founder-surface);
+    border: 1px solid var(--founder-rule);
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  .founder-flow-page.analyze-company-page .advisory-entry__reassurance-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    background: transparent;
+  }
+  .founder-flow-page.analyze-company-page .advisory-entry__reassurance-copy strong {
+    font-size: 1.125rem;
+  }
+  .founder-flow-page.analyze-company-page .advisory-entry__reassurance-copy small {
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+  .founder-flow-page.analyze-company-page .advisory-entry__features,
+  .founder-flow-page.analyze-company-page .advisory-entry__visual {
+    background: var(--founder-surface);
+    box-shadow: none;
+  }
+  .founder-flow-page.analyze-company-page :is(.advisory-feature-card, .advisory-story-preview__chapter) {
+    border-color: transparent;
+    border-bottom-color: var(--founder-rule);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Remove the second frame around ordinary fields; keep one around the active form. */
+  .founder-flow-page.analyze-company-page .advisory-form-card,
+  .founder-flow-page .org-question-section[open] {
+    box-shadow: none;
+  }
+  .founder-flow-page.analyze-company-page .advisory-story-container :is(.advisory-field, .advisory-choice-fieldset),
+  .founder-flow-page .org-question-section__body .org-field:not(.org-ownership-builder, .org-framework-field) {
+    background: transparent;
+    border-color: transparent;
+    padding-inline: 0;
+  }
+  .founder-flow-page .org-question-section__body {
+    align-items: start;
+  }
+
+  /* A library, a simple set of choices, and a report with a readable contents strip. */
+  .founder-flow-page.has-site-shell :is(.analysis-overview-hero, .intelligence-hub-hero) {
+    padding-bottom: clamp(16px, 3vw, 34px) !important;
+    text-align: left;
+  }
+  .founder-flow-page .analysis-overview-hero :is(h1, p),
+  .founder-flow-page .analysis-section-heading {
+    margin-inline: 0;
+    text-align: left;
+  }
+  .founder-flow-page .analysis-overview-flow {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+  .founder-flow-page .analysis-engine-card h3 { margin-top: 6px; }
+  .founder-flow-page .analysis-engine-card a.analysis-action {
+    margin-top: 8px;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .founder-flow-page .analysis-engine-card .analysis-engine-meta {
+    margin-block: 12px 2px;
+  }
+  .founder-flow-page .analysis-overview-flow span {
+    padding-inline: 0;
+    margin-inline-end: 10px;
+    border: 0;
+    background: transparent;
+  }
+  .founder-flow-page.has-site-shell :is(.analysis-section, .analysis-change, .analysis-workspace) {
+    padding-block: var(--founder-section-gap);
+  }
+  .founder-flow-page :is(.analysis-engine-card, .analysis-orchestrator, .analysis-change-card, .hub-engine-card) {
+    min-width: 0;
+    padding: var(--founder-panel-padding);
+  }
+  .founder-flow-page .hub-engine-card :is(.hub-engine-card__action, .hub-engine-card__icon) {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .founder-flow-page.has-site-shell #sampleReportMain > .hero {
+    padding-top: clamp(22px, 4vw, 48px) !important;
+    padding-bottom: clamp(16px, 3vw, 28px) !important;
+  }
+  .founder-flow-page #sampleReportMain > .section {
+    padding-block: var(--founder-section-gap);
+  }
+  .founder-flow-page #sampleReportMain .hero-description {
+    max-width: 62ch;
+    margin-inline: auto;
+  }
+  .founder-flow-page .sample-report-nav {
+    background: #211812;
+    border-color: var(--founder-rule);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .founder-flow-page #sampleReportMain [id^="sample-section-"] {
+    scroll-margin-top: calc(var(--site-shell-header-height, 76px) + 14px);
+  }
+  .founder-flow-page .sample-report-nav a {
+    min-height: 44px;
+    align-content: center;
+    font-size: .82rem;
+  }
+
+  /* One restrained surface per area, not a stack of boxed callouts. */
+  .founding-beta-page :is(.beta-section, .beta-boundary, .beta-final) {
+    --beta-section-gap: var(--founder-section-gap);
+  }
+  .founding-beta-page .beta-section { padding-top: var(--beta-section-gap); }
+  .founding-beta-page :is(.beta-boundary, .beta-final) { margin-top: var(--beta-section-gap); }
+  .founding-beta-page :is(.beta-fit-card, .beta-product-card, .beta-request-form, .beta-boundary, .beta-final) {
+    padding: var(--founder-panel-padding);
+    border-color: var(--founder-rule);
+    background: var(--founder-surface);
+    box-shadow: none;
+  }
+  .founding-beta-page .beta-product-card p { min-height: 0; }
+  .founding-beta-page .beta-value-grid article,
+  .founding-beta-page .beta-question-list div {
+    padding: 13px 0;
+    border: 0;
+    border-top: 1px solid var(--founder-rule);
+    border-radius: 0;
+    background: transparent;
+  }
+  .founding-beta-page .beta-value-grid span { margin-bottom: 8px; }
+
+  @media (max-width: 700px) {
+    .founder-flow-page .analysis-product-hero { gap: 22px; }
+    .founder-flow-page.has-site-shell .analysis-product-hero h1 {
+      font-size: clamp(1.75rem, 7.4vw, 2.35rem);
+    }
+    .founder-flow-page .analysis-output-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .founder-flow-page .analysis-output-card { grid-template-columns: 1fr; gap: 2px; }
+    .founder-flow-page .analysis-output-card small { grid-column: 1; }
+    .founder-flow-page.analyze-company-page .advisory-entry__actions {
+      gap: 9px;
+    }
+    .founder-flow-page.has-site-shell .analysis-overview-hero {
+      padding-block: 19px 12px !important;
+    }
+    .founder-flow-page.has-site-shell .analysis-section {
+      padding-top: 10px;
+    }
+    .founder-flow-page .analysis-section-heading {
+      margin-bottom: 10px;
+    }
+    .founder-flow-page .analysis-engine-card .analysis-engine-icon {
+      display: none;
+    }
+    .founder-flow-page #sampleReportMain .hero-content h1 {
+      margin-block: 14px 12px;
+    }
+    .founder-flow-page #sampleReportMain .sample-pdf-icon {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    .founder-flow-page #sampleReportMain .sample-download-actions {
+      margin-top: 18px;
+    }
+    .founder-flow-page #sampleReportMain .trust-strip {
+      display: flex;
+      flex-flow: row wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-block: 18px 4px;
+    }
+    .founder-flow-page #sampleReportMain .trust-strip > span {
+      padding: 5px 9px;
+      margin: 0;
+      min-height: auto;
+    }
+    .founder-flow-page.sample-advisory-page .sample-back-to-top {
+      position: static;
+      display: block;
+      margin: 8px auto 16px;
+    }
+  }
+}

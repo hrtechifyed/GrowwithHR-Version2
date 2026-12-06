@@ -67,7 +67,7 @@ function count(source, expected) {
 
 assertIncludes(
     html,
-    'class="analyze-company-page"',
+    'class="analyze-company-page founder-flow-page"',
     "The assessment page must retain its scoped body class."
 );
 
