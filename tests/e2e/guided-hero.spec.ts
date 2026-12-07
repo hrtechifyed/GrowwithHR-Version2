@@ -14,8 +14,14 @@ for (const width of [320, 390, 1280]) {
     const indiaTab = tabs.getByRole("tab", { name: "India compliance" });
     const founderTab = tabs.getByRole("tab", { name: "Founder demo" });
     await expect(globalTab).toHaveAttribute("aria-selected", "true");
-    await expect(globalTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(globalTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
     await expect(indiaTab).toHaveAttribute("tabindex", "-1");
+    const art = page.locator(".guided-hero-panel:visible .guided-hero-art");
+    await expect(art).toHaveCount(1);
+    await expect(art).toBeVisible();
+    await expect(art).toHaveAttribute("aria-hidden", "true");
+    const globalDrawing = await art.innerHTML();
+
     await expect(page.getByRole("link", { name: "Start Organization & Growth" })).toHaveAttribute("href", "organization-intelligence.html");
     await expect(page.getByRole("tabpanel", { name: "Global tools" }).getByRole("link", { name: "Explore the global toolkit" })).toHaveAttribute("href", "founder-toolkit.html");
 
@@ -23,26 +29,33 @@ for (const width of [320, 390, 1280]) {
     await globalTab.press("ArrowRight");
     await expect(indiaTab).toBeFocused();
     await expect(indiaTab).toHaveAttribute("aria-selected", "true");
-    await expect(indiaTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
-    await expect(globalTab).not.toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(indiaTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
+    await expect(globalTab).not.toHaveCSS("background-color", "rgb(255, 216, 77)");
     await expect(page.getByRole("tabpanel", { name: "India compliance" }).getByRole("link", { name: "Start India compliance review" })).toHaveAttribute("href", "compliance-intelligence.html");
     await expect(page.locator("#guided-global")).toBeHidden();
+    await expect(art).toBeVisible();
+    const indiaDrawing = await art.innerHTML();
+    expect(indiaDrawing).not.toBe(globalDrawing);
 
     await indiaTab.press("End");
     await expect(founderTab).toBeFocused();
     await founderTab.press("Home");
     await expect(globalTab).toBeFocused();
     await founderTab.click();
-    await expect(founderTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(founderTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
     await expect(tabs.locator('[aria-selected="true"]')).toHaveCount(1);
     await indiaTab.click();
-    await expect(indiaTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
-    await expect(founderTab).not.toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(indiaTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
+    await expect(founderTab).not.toHaveCSS("background-color", "rgb(255, 216, 77)");
     await founderTab.click();
     const panel = page.getByRole("tabpanel", { name: "Founder demo" });
     await expect(panel).toBeVisible();
+    await expect(art).toBeVisible();
+    expect(await art.innerHTML()).not.toBe(indiaDrawing);
+    expect(await art.innerHTML()).not.toBe(globalDrawing);
     await panel.getByRole("link", { name: "Compare hiring options" }).click();
     await expect(page).toHaveURL(/#founder-decision-demo$/);
+    await expect(page.locator('[data-nav-key="demo"]')).toHaveAttribute("aria-current", "location");
     const demo = page.locator("#founder-decision-demo");
     await expect(demo.getByRole("heading", { name: "Delegate approvals first" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -65,7 +78,10 @@ test("a direct demo link uses the shared product palette and highlights Founder 
   await page.goto("/index.html#founder-decision-demo");
   const tab = page.getByRole("tab", { name: "Founder demo" });
   await expect(tab).toHaveAttribute("aria-selected", "true");
-  await expect(tab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+  await expect(tab).toHaveCSS("background-color", "rgb(255, 216, 77)");
+  const navDemo = page.locator('[data-nav-key="demo"]');
+  await expect(navDemo).toHaveAttribute("aria-current", "location");
+  await expect(navDemo).toHaveClass(/is-active/);
   const demo = page.locator("#founder-decision-demo");
   await expect(demo).toHaveCSS("color-scheme", "dark");
   await expect(demo.getByLabel("Main bottleneck")).toHaveCSS("color-scheme", "dark");
@@ -90,6 +106,6 @@ test("a direct demo link uses the shared product palette and highlights Founder 
     return { expected, demoBg, homeBg, contrast: (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05) };
   });
   expect(colors.demoBg).toBe(colors.expected);
-  expect(colors.homeBg).not.toBe(colors.demoBg);
+  expect(colors.homeBg).toBe(colors.demoBg);
   expect(colors.contrast).toBeGreaterThanOrEqual(4.5);
 });

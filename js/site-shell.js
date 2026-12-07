@@ -8,8 +8,8 @@
 (function siteShellBootstrap(window, document) {
     "use strict";
 
-    const THEME_VERSION = "20260915-application-audit";
-    const NAV_VERSION = "20261207-roadmap-navigation";
+    const THEME_VERSION = "20261207-brand-graphics";
+    const NAV_VERSION = "20261207-brand-graphics";
 
     const ANALYZE_ITEMS = Object.freeze([
         { key: "organization", label: "Organization & Growth", href: "organization-intelligence.html" },
@@ -83,7 +83,7 @@
     }
 
     function inferActiveNav() {
-        if (currentFileName() === "index.html") return "home";
+        if (currentFileName() === "index.html") return window.location.hash === "#founder-decision-demo" ? "demo" : "home";
         const activeByFile = {
             "intelligence-hub.html": "analyze",
             "founder-toolkit.html": "analyze",
@@ -104,7 +104,7 @@
             "founding-beta.html": "more",
             "workforce-capability-methodology.html": "more",
             "sample-reports.html": "sample",
-            "sample-advisory-report.html": "more",
+            "sample-advisory-report.html": "sample",
             "executive-advisory-report.html": "more",
             "more-info.html": "more",
             "security.html": "more",
@@ -131,7 +131,7 @@
 
     function navLinkMarkup(item, prefix, activeKey) {
         const isActive = item.key === activeKey;
-        return `<a class="site-nav-link${isActive ? " is-active" : ""}" href="${escapeHtml(withRoot(prefix, item.href))}" data-nav-key="${escapeHtml(item.key)}" ${isActive ? 'aria-current="page"' : ""}>${escapeHtml(item.label)}</a>`;
+        return `<a class="site-nav-link${isActive ? " is-active" : ""}" href="${escapeHtml(withRoot(prefix, item.href))}" data-nav-key="${escapeHtml(item.key)}" ${isActive ? (item.key === "demo" ? 'aria-current="location"' : 'aria-current="page"') : ""}>${escapeHtml(item.label)}</a>`;
     }
 
     function menuItemMarkup(item, prefix) {
@@ -429,7 +429,7 @@
         }
     }
 
-    const SITE_HELP_VERSION = "20261207-public-help";
+    const SITE_HELP_VERSION = "20261207-brand-graphics";
     const SITE_HELP_PAGES = new Set([
         "index.html", "founder-toolkit.html", "sample-reports.html",
         "more-info.html", "official-resources.html"
@@ -480,6 +480,21 @@
         bootstrapCompanyIntelligence(prefix);
         bootstrapPublicSiteHelp(prefix);
         if (!document.body.hasAttribute("data-private-planning")) bootstrapProductMeasurement(prefix);
+        if (currentFileName() === "index.html") {
+            window.addEventListener("hashchange", () => {
+                const onDemo = inferActiveNav() === "demo";
+                const demoLink = header.querySelector('[data-nav-key="demo"]');
+                const homeLink = header.querySelector(".site-brand-logo");
+                demoLink.classList.toggle("is-active", onDemo);
+                if (onDemo) {
+                    demoLink.setAttribute("aria-current", "location");
+                    homeLink.removeAttribute("aria-current");
+                } else {
+                    demoLink.removeAttribute("aria-current");
+                    homeLink.setAttribute("aria-current", "page");
+                }
+            });
+        }
         window.addEventListener("resize", updatePageOffsets);
     }
 
