@@ -1,12 +1,5 @@
 /* Product-led GrowWithHR homepage. Keeps the approved dark/yellow system while reducing reading load. */
 @media screen {
-  body.home-page.has-site-shell {
-    background:
-      radial-gradient(circle at 88% 7%, rgba(255,216,77,.13), transparent 25%),
-      radial-gradient(circle at 8% 28%, rgba(255,193,7,.05), transparent 22%),
-      linear-gradient(180deg,#101312 0%,#141717 52%,#0d1010 100%) !important;
-  }
-
   body.home-page.has-site-shell main.product-home {
     width: 100%;
     overflow: clip;

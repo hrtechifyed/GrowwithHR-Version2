@@ -1,4 +1,4 @@
-@import url("34-homepage-product-led.css?v=20260917-product-led-v2");
+@import url("34-homepage-product-led.css?v=20261207-brand-graphics");
 @import url("36-unified-action-buttons.css?v=20260918-unified-buttons-v1");
 
 /* Direct homepage release layer. Loaded separately from styles.css so the shared shell cannot roll the homepage back to a cached pre-redesign bundle. */

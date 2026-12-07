@@ -1,17 +1,17 @@
 /* ==========================================================
    GrowWithHR layered-dark theme
-   Shared page rhythm: navy, charcoal and warm-brown surfaces.
+   Shared page rhythm: three tones of the shared warm-brown palette.
    This layer changes presentation only; print rules remain owned
    by each report or page-specific stylesheet.
 ========================================================== */
 
 :root{
-  --layer-navy-strong:#08111f;
-  --layer-navy:#0c1628;
-  --layer-charcoal-strong:#0d1016;
-  --layer-charcoal:#141820;
-  --layer-warm-strong:#110d0a;
-  --layer-warm:#1a140f;
+  --layer-navy-strong:var(--bg-primary);
+  --layer-navy:var(--bg-secondary);
+  --layer-charcoal-strong:var(--bg-primary);
+  --layer-charcoal:var(--bg-surface);
+  --layer-warm-strong:var(--bg-primary);
+  --layer-warm:var(--bg-secondary);
   --layer-card-top:rgba(255,255,255,.062);
   --layer-card-bottom:rgba(255,255,255,.024);
   --layer-border:rgba(255,255,255,.095);
@@ -19,15 +19,15 @@
 }
 
 html{
-  background:#070b12;
+  background:#17120f;
 }
 
 body:not(.home-page){
   min-height:100vh;
-  background-color:#080c14;
+  background-color:var(--bg-primary);
   background-image:
     radial-gradient(circle at 8% 8%,rgba(255,149,26,.09),transparent 28rem),
-    radial-gradient(circle at 94% 24%,rgba(37,99,235,.11),transparent 34rem),
+    radial-gradient(circle at 94% 24%,rgba(255,193,7,.06),transparent 34rem),
     linear-gradient(180deg,var(--layer-navy-strong) 0%,var(--layer-charcoal-strong) 48%,var(--layer-warm-strong) 100%);
   background-attachment:fixed;
   color:var(--text-primary,#fff);
@@ -50,13 +50,13 @@ body:not(.home-page){
 /* Intelligence and sample-report hubs. */
 .intelligence-hub-page .intelligence-hub-hero{
   background:
-    radial-gradient(circle at 84% 18%,rgba(37,99,235,.15),transparent 34%),
+    radial-gradient(circle at 84% 18%,rgba(255,193,7,.06),transparent 34%),
     linear-gradient(180deg,var(--layer-navy) 0%,var(--layer-navy-strong) 100%);
 }
 
 .intelligence-hub-page .hub-engine-section{
   background:
-    radial-gradient(circle at 12% 18%,rgba(148,163,184,.055),transparent 34%),
+    radial-gradient(circle at 12% 18%,rgba(255,239,220,.04),transparent 34%),
     linear-gradient(180deg,var(--layer-charcoal) 0%,var(--layer-charcoal-strong) 100%);
   border-block:1px solid rgba(255,255,255,.055);
 }
@@ -69,7 +69,7 @@ body:not(.home-page){
 }
 
 .intelligence-hub-page .hub-engine-card:nth-child(3n+2){
-  background:linear-gradient(180deg,rgba(30,45,70,.72),rgba(12,20,35,.86));
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-secondary));
 }
 
 .intelligence-hub-page .hub-engine-card:nth-child(3n){
@@ -97,13 +97,13 @@ body:not(.home-page){
 
 .more-info-page .info-band:nth-of-type(3n+1){
   background:
-    radial-gradient(circle at 12% 20%,rgba(59,130,246,.09),transparent 32%),
+    radial-gradient(circle at 12% 20%,rgba(255,193,7,.06),transparent 32%),
     linear-gradient(180deg,var(--layer-navy) 0%,var(--layer-navy-strong) 100%);
 }
 
 .more-info-page .info-band:nth-of-type(3n+2){
   background:
-    radial-gradient(circle at 86% 20%,rgba(148,163,184,.055),transparent 32%),
+    radial-gradient(circle at 86% 20%,rgba(255,239,220,.04),transparent 32%),
     linear-gradient(180deg,var(--layer-charcoal) 0%,var(--layer-charcoal-strong) 100%);
 }
 
@@ -120,12 +120,12 @@ body:not(.home-page){
 /* Legal, security and saved-workspace pages. */
 .legal-page,
 .workspace-page{
-  background-color:#080c14;
+  background-color:var(--bg-primary);
 }
 
 .legal-page .legal-card:nth-child(3n+2),
 .workspace-page .workspace-card-v2:nth-child(3n+2){
-  background:linear-gradient(180deg,rgba(25,39,62,.7),rgba(12,19,32,.84));
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-secondary));
 }
 
 .legal-page .legal-card:nth-child(3n),
@@ -138,17 +138,17 @@ body:not(.home-page){
 .org-structure-page,
 .org-report-page,
 .org-methodology-page{
-  background-color:#080c14;
+  background-color:var(--bg-primary);
   background-image:
     radial-gradient(circle at 10% 8%,rgba(255,176,0,.075),transparent 30rem),
-    radial-gradient(circle at 90% 30%,rgba(37,99,235,.11),transparent 34rem),
+    radial-gradient(circle at 90% 30%,rgba(255,193,7,.06),transparent 34rem),
     linear-gradient(180deg,var(--layer-navy-strong),var(--layer-charcoal-strong) 58%,var(--layer-warm-strong));
 }
 
 .org-structure-page .org-panel:nth-child(3n+2),
 .org-report-page .org-panel:nth-child(3n+2),
 .org-methodology-page .org-methodology-section:nth-of-type(3n+2){
-  background:linear-gradient(180deg,rgba(24,38,62,.72),rgba(10,17,30,.86));
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-secondary));
 }
 
 .org-structure-page .org-panel:nth-child(3n),
@@ -165,7 +165,7 @@ body:not(.home-page){
 .m5-workspace-page .workspace-shell{
   background:
     radial-gradient(circle at 12% 10%,rgba(255,176,0,.075),transparent 28rem),
-    radial-gradient(circle at 90% 24%,rgba(37,99,235,.12),transparent 34rem),
+    radial-gradient(circle at 90% 24%,rgba(255,193,7,.06),transparent 34rem),
     linear-gradient(180deg,var(--layer-navy-strong) 0%,var(--layer-charcoal-strong) 62%,var(--layer-warm-strong) 100%);
 }
 
@@ -212,8 +212,8 @@ body:not(.home-page){
 .compliance-dna-page .dna-story-card:nth-child(even),
 .m4-page .m4-panel:nth-child(even),
 .m5-workspace-page .workspace-panel:nth-child(even){
-  background:linear-gradient(180deg,rgba(24,39,64,.7),rgba(10,18,31,.86));
-  border-color:rgba(96,165,250,.13);
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-secondary));
+  border-color:var(--glass-border);
 }
 
 .analyze-company-page .advisory-feature-card:nth-child(3n),
@@ -230,7 +230,7 @@ body:not(.home-page){
 .advisory-dashboard-page .hero{
   background:
     radial-gradient(circle at 16% 18%,rgba(255,176,0,.085),transparent 30%),
-    radial-gradient(circle at 86% 22%,rgba(37,99,235,.12),transparent 34%),
+    radial-gradient(circle at 86% 22%,rgba(255,193,7,.06),transparent 34%),
     linear-gradient(180deg,var(--layer-navy) 0%,var(--layer-navy-strong) 100%);
 }
 
@@ -253,7 +253,7 @@ body:not(.home-page){
 .org-report-page{
   background-image:
     radial-gradient(circle at 8% 8%,rgba(255,176,0,.07),transparent 28rem),
-    radial-gradient(circle at 92% 22%,rgba(37,99,235,.1),transparent 34rem),
+    radial-gradient(circle at 92% 22%,rgba(255,193,7,.06),transparent 34rem),
     linear-gradient(180deg,var(--layer-navy-strong),var(--layer-charcoal-strong) 60%,var(--layer-warm-strong));
 }
 
@@ -315,3 +315,15 @@ body:not(.home-page){
     background-attachment:scroll !important;
   }
 }
+
+/* The retired roadmap placeholders still share the live site chrome. */
+.roadmap-page.has-site-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 0;
+}
+.roadmap-page .roadmap-placeholder { padding: clamp(32px, 8vw, 96px) 20px; }
+.roadmap-page .roadmap-placeholder a { color: var(--brand-gold); }
+.roadmap-page .site-footer { margin-top: auto; }

@@ -1,10 +1,10 @@
 /* Small, non-modal corner guide; existing page remains operable. */
-#gwh-site-help { --help-bg:#101b2b; --help-ink:#f8fafc; --help-muted:#c0cbdc; --help-line:#43536b; --help-accent:#ffd694; position:fixed; z-index:4200; inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto; color:var(--help-ink); font:inherit; }
+#gwh-site-help { --help-bg:var(--bg-secondary); --help-ink:var(--text-primary); --help-muted:var(--text-secondary); --help-line:#8c775e; --help-accent:var(--brand-gold); position:fixed; z-index:4200; inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto; color:var(--help-ink); font:inherit; }
 #gwh-site-help button, #gwh-site-help input { font:inherit; }
 #gwh-site-help button { cursor:pointer; }
-#gwh-site-help .gwh-help-trigger { display:flex; gap:7px; align-items:center; min-height:44px; padding:8px 12px; color:var(--help-ink); background:var(--help-bg); border:1px solid var(--help-line); border-radius:24px; font-size:.84rem; font-weight:700; box-shadow:0 4px 14px #070e2566; }
-#gwh-site-help .gwh-help-trigger span:first-child { display:grid; place-items:center; border-radius:50%; background:#ffd694; color:#17202d; width:21px; height:21px; }
-#gwh-site-help .gwh-help-panel { position:absolute; right:0; bottom:calc(100% + 8px); display:grid; grid-template-rows:auto minmax(0,1fr); width:min(360px,calc(100vw - 24px)); max-height:min(620px,calc(100vh - 82px)); max-height:min(620px,calc(100dvh - 82px)); background:var(--help-bg); border:1px solid var(--help-line); border-radius:16px; box-shadow:0 12px 32px #070e2580; overflow:hidden; }
+#gwh-site-help .gwh-help-trigger { display:flex; gap:7px; align-items:center; min-height:44px; padding:8px 12px; color:var(--help-ink); background:var(--help-bg); border:1px solid var(--help-line); border-radius:24px; font-size:.84rem; font-weight:700; box-shadow:0 4px 14px #0006; }
+#gwh-site-help .gwh-help-trigger span:first-child { display:grid; place-items:center; border-radius:50%; background:var(--help-accent); color:var(--text-dark); width:21px; height:21px; }
+#gwh-site-help .gwh-help-panel { position:absolute; right:0; bottom:calc(100% + 8px); display:grid; grid-template-rows:auto minmax(0,1fr); width:min(360px,calc(100vw - 24px)); max-height:min(620px,calc(100vh - 82px)); max-height:min(620px,calc(100dvh - 82px)); background:var(--help-bg); border:1px solid var(--help-line); border-radius:16px; box-shadow:0 12px 32px #0008; overflow:hidden; }
 #gwh-site-help .gwh-help-panel[hidden] { display:none; }
 #gwh-site-help .gwh-help-panel header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px 8px 14px; border-bottom:1px solid var(--help-line); }
 #gwh-site-help .gwh-help-panel header strong, #gwh-site-help small { display:block; color:var(--help-ink); }
@@ -15,11 +15,11 @@
 #gwh-site-help .gwh-help-sources, #gwh-site-help .gwh-help-topics { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
 #gwh-site-help .gwh-help-sources:empty { display:none; }
 #gwh-site-help .gwh-help-sources a { display:inline-flex; align-items:center; min-height:44px; color:var(--help-accent); text-decoration:underline; }
-#gwh-site-help .gwh-help-topics button, #gwh-site-help .gwh-help-form button { min-height:44px; padding:7px 9px; border-radius:8px; border:1px solid var(--help-line); background:#23314a; color:var(--help-ink); text-align:left; }
+#gwh-site-help .gwh-help-topics button, #gwh-site-help .gwh-help-form button { min-height:44px; padding:7px 9px; border-radius:8px; border:1px solid var(--help-line); background:var(--bg-card); color:var(--help-ink); text-align:left; }
 #gwh-site-help .gwh-help-form { margin-top:12px; }
 #gwh-site-help .gwh-help-form label { display:block; font-weight:700; }
 #gwh-site-help .gwh-help-form div { display:grid; gap:6px; grid-template-columns:minmax(0,1fr) auto; margin:4px 0; }
-#gwh-site-help .gwh-help-form input { min-width:0; min-height:44px; background:#0a1321; color:var(--help-ink); border:1px solid var(--help-line); border-radius:8px; padding:8px; }
+#gwh-site-help .gwh-help-form input { min-width:0; min-height:44px; background:var(--bg-primary); color:var(--help-ink); border:1px solid var(--help-line); border-radius:8px; padding:8px; }
 #gwh-site-help :focus-visible { outline:2px solid var(--help-accent); outline-offset:2px; }
 @media(max-width:600px) {
   #gwh-site-help .gwh-help-trigger { width:44px; height:44px; padding:0; justify-content:center; }

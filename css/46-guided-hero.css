@@ -10,7 +10,7 @@ body.home-page .founder-home .guided-hero-tabs {
   padding: 3px;
   border: 1px solid var(--fd-line);
   border-radius: 12px;
-  background: #f7f1e6;
+  background: var(--fd-bg);
 }
 body.home-page .founder-home .guided-hero-tabs button {
   min-width: 0;
@@ -27,18 +27,43 @@ body.home-page .founder-home .guided-hero-tabs button {
   cursor: pointer;
 }
 body.home-page .founder-home .guided-hero-tabs button[aria-selected="true"] {
-  border-color: #71330d;
-  background: #71330d;
-  color: #fff9eb;
-  box-shadow: inset 0 -3px 0 #edba61;
+  border-color: var(--fd-highlight);
+  background: var(--fd-highlight);
+  color: var(--text-dark);
+  box-shadow: inset 0 -3px 0 var(--brand-orange);
   font-weight: 800;
 }
 body.home-page .founder-home .guided-hero-tabs button:hover:not([aria-selected="true"]) {
-  background: #efe2cd;
-  color: #4d2a16;
+  background: var(--fd-wash);
+  color: var(--fd-ink);
 }
 body.home-page .founder-home .guided-hero-panel { padding-top: 15px; }
 body.home-page .founder-home .guided-hero-panel:not([role="tabpanel"]) + .guided-hero-panel { border-top: 1px solid var(--fd-line); }
+/* Vector illustrations illustrate the selected path without loading images or running animation. */
+body.home-page .founder-home .guided-hero-art {
+  display: block;
+  width: 100%;
+  height: clamp(68px, 9vw, 104px);
+  margin: 10px 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--fd-line);
+  border-radius: 11px;
+  background: radial-gradient(ellipse at 50% 130%, rgba(255, 193, 7, .16), transparent 76%), var(--fd-bg);
+  color: var(--fd-accent);
+}
+body.home-page .founder-home .guided-hero-art .art-card {
+  fill: var(--bg-card);
+  stroke: var(--fd-control-border);
+}
+body.home-page .founder-home .guided-hero-art :is(.art-accent, .art-line) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.home-page .founder-home .guided-hero-art .art-line { opacity: .64; }
+body.home-page .founder-home .guided-hero-art .art-dot { fill: currentColor; }
 body.home-page .founder-home .guided-hero-panel h2 { font-size: clamp(1.32rem, 2.2vw, 1.8rem); margin: 8px 0; text-wrap: balance; }
 body.home-page .founder-home .guided-hero-panel p:not(.guided-hero-tag) { font-size: .93rem; max-width: 50ch; }
 body.home-page .founder-home .guided-hero-tag {
@@ -46,7 +71,7 @@ body.home-page .founder-home .guided-hero-tag {
   border-radius: 999px;
   padding: 3px 9px;
   background: var(--fd-wash);
-  color: #63340c;
+  color: var(--fd-accent);
   font-size: .72rem;
   font-weight: 720;
 }
@@ -60,10 +85,10 @@ body.home-page .founder-home .guided-hero-points {
   color: var(--fd-muted);
   font-size: .8rem;
 }
-body.home-page .founder-home .guided-hero-points li::before { content: "•"; margin-right: 5px; color: #865122; }
+body.home-page .founder-home .guided-hero-points li::before { content: "•"; margin-right: 5px; color: var(--fd-accent); }
 body.home-page .founder-home .guided-hero-panel a { margin: 2px 6px 2px 0; }
 body.home-page .founder-home .guided-hero-tabs button:focus-visible {
-  outline: 2px solid #744515 !important;
+  outline: 2px solid var(--fd-accent) !important;
   outline-offset: 1px;
 }
 

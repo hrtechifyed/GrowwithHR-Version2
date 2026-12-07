@@ -3,8 +3,8 @@ body.has-site-shell .site-nav-glass {
     min-height: 54px;
     border-radius: 14px;
     padding: 4px 8px 4px 12px;
-    background: #111a29;
-    border-color: rgba(191, 206, 227, 0.21);
+    background: var(--bg-secondary);
+    border-color: var(--site-shell-border);
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -14,7 +14,7 @@ body.has-site-shell .site-nav-glass::before,
 body.has-site-shell .site-brand-logo::before { display: none; }
 body.has-site-shell .site-brand-logo img { filter: none; }
 body.has-site-shell .site-brand-logo:hover { transform: none; filter: none; }
-body.has-site-shell .site-product-name { color: #f0f4fa; }
+body.has-site-shell .site-product-name { color: var(--text-primary); }
 
 body.has-site-shell .site-nav-links > a[data-nav-key="demo"] {
     border: 1px solid rgba(255, 201, 107, 0.28);
@@ -24,6 +24,10 @@ body.has-site-shell .site-nav-links > a[data-nav-key="demo"] {
 }
 body.has-site-shell .site-nav-links > a[data-nav-key="demo"]:hover {
     background: rgba(255, 188, 67, 0.16);
+}
+body.has-site-shell .site-nav-links > a[data-nav-key="demo"][aria-current="location"] {
+    border-color: var(--brand-gold) !important;
+    box-shadow: inset 0 -2px 0 var(--brand-gold) !important;
 }
 body.has-site-shell .site-nav-links > a[data-nav-key="demo"]::after { display: none; }
 
@@ -37,7 +41,7 @@ body.has-site-shell .site-nav-more__menu[hidden] { display: none !important; }
         top: calc(100% + 7px);
         padding: 5px;
         border-radius: 12px;
-        background: #111a29;
+        background: var(--bg-secondary);
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
@@ -54,7 +58,7 @@ body.has-site-shell .site-nav-more__menu[hidden] { display: none !important; }
         gap: 3px;
         padding: 6px;
         border-radius: 12px;
-        background: #111a29;
+        background: var(--bg-secondary);
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
