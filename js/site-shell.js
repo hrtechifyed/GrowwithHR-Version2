@@ -429,6 +429,33 @@
         }
     }
 
+    const SITE_HELP_VERSION = "20261207-public-help";
+    const SITE_HELP_PAGES = new Set([
+        "index.html", "founder-toolkit.html", "sample-reports.html",
+        "more-info.html", "official-resources.html"
+    ]);
+
+    function bootstrapPublicSiteHelp(prefix) {
+        if (!SITE_HELP_PAGES.has(currentFileName()) ||
+            document.body.hasAttribute("data-private-planning") ||
+            document.querySelector("script[data-growwithhr-site-help]")) return;
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = withRoot(prefix, `css/site-help.css?v=${SITE_HELP_VERSION}`);
+        const script = document.createElement("script");
+        script.dataset.growwithhrSiteHelp = "";
+        script.src = withRoot(prefix, `js/site-help.js?v=${SITE_HELP_VERSION}`);
+        let stylesReady = false;
+        let scriptReady = false;
+        const mount = () => {
+            if (stylesReady && scriptReady) window.GrowWithHRSiteHelp?.mount?.({ rootPrefix: prefix });
+        };
+        css.addEventListener("load", () => { stylesReady = true; mount(); }, { once: true });
+        script.addEventListener("load", () => { scriptReady = true; mount(); }, { once: true });
+        document.head.appendChild(css);
+        document.head.appendChild(script);
+    }
+
     function removeHomepageTriggerStrip() {
         document.querySelectorAll(".buyer-value-strip").forEach((item) => item.remove());
     }
@@ -451,6 +478,7 @@
         bootstrapHomepageIntelligenceGraph();
         bootstrapUiPolish();
         bootstrapCompanyIntelligence(prefix);
+        bootstrapPublicSiteHelp(prefix);
         if (!document.body.hasAttribute("data-private-planning")) bootstrapProductMeasurement(prefix);
         window.addEventListener("resize", updatePageOffsets);
     }

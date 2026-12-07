@@ -1,0 +1,66 @@
+body.home-page .founder-home .guided-hero {
+  align-self: center;
+  padding: clamp(12px, 2.4vw, 23px);
+}
+body.home-page .founder-home .guided-hero-header { margin: 0 0 10px; }
+body.home-page .founder-home .guided-hero-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--fd-line);
+  border-radius: 12px;
+  background: #f7f1e6;
+}
+body.home-page .founder-home .guided-hero-tabs button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fd-muted);
+  font: inherit;
+  font-size: clamp(.72rem, 1.5vw, .88rem);
+  font-weight: 720;
+  line-height: 1.15;
+  cursor: pointer;
+}
+body.home-page .founder-home .guided-hero-tabs button[aria-selected="true"] {
+  border-color: #beaa8a;
+  background: #fffdf8;
+  color: #602c0c;
+}
+body.home-page .founder-home .guided-hero-tabs button:hover:not([aria-selected="true"]) {
+  background: #efe2cd;
+  color: #4d2a16;
+}
+body.home-page .founder-home .guided-hero-panel { padding-top: 15px; }
+body.home-page .founder-home .guided-hero-panel:not([role="tabpanel"]) + .guided-hero-panel { border-top: 1px solid var(--fd-line); }
+body.home-page .founder-home .guided-hero-panel h2 { font-size: clamp(1.32rem, 2.2vw, 1.8rem); margin: 8px 0; text-wrap: balance; }
+body.home-page .founder-home .guided-hero-panel p:not(.guided-hero-tag) { font-size: .93rem; max-width: 50ch; }
+body.home-page .founder-home .guided-hero-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: var(--fd-wash);
+  color: #63340c;
+  font-size: .72rem;
+  font-weight: 720;
+}
+body.home-page .founder-home .guided-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  margin: 12px 0 9px;
+  list-style: none;
+  color: var(--fd-muted);
+  font-size: .8rem;
+}
+body.home-page .founder-home .guided-hero-points li::before { content: "•"; margin-right: 5px; color: #865122; }
+body.home-page .founder-home .guided-hero-panel a { margin: 2px 6px 2px 0; }
+body.home-page .founder-home .guided-hero-tabs button:focus-visible {
+  outline: 2px solid #744515 !important;
+  outline-offset: 1px;
+}

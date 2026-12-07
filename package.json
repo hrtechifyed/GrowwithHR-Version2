@@ -97,7 +97,7 @@
     "verify:posh-source-pack": "node scripts/verify-posh-source-pack.mjs",
     "verify:posh-rules-page-gate": "node scripts/verify-posh-rules-page-gate.mjs",
     "verify:all-laws-rag": "npm run test:all-laws-runnable-private-beta && npm run report:all-laws-rag-readiness",
-    "test:toolkit": "node --test tests/global-strategy.test.cjs tests/india-policy-checks.cjs tests/global-work-design-checks.cjs tests/global-board-readiness-checks.mjs tests/decision-review.test.cjs",
+    "test:toolkit": "node --test tests/global-strategy.test.cjs tests/india-policy-checks.cjs tests/global-work-design-checks.cjs tests/global-board-readiness-checks.mjs tests/decision-review.test.cjs tests/site-help.test.cjs",
     "test:scenario-studio": "node tests/decision-scenario-studio-checks.mjs"
   }
 }

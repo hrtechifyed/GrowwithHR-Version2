@@ -24,3 +24,9 @@ Audience discovery is not jurisdiction detection. Global tools are visible witho
 5. Recheck exact SHA and CI before merge. After each production deployment, smoke-test the live hosts with synthetic read-only/local journeys. Record commit, passed/failed/skipped count, anything not tested and whether a rollback is needed.
 
 Do not promise a generative advisor, cross-device decision sharing, automatic notifications, legal coverage outside India or an anonymized aggregate benchmark dataset on the strength of a browser-only MVP.
+
+## Public hero and website help
+
+Keep the public homepage primary action available with JavaScript disabled. Interactive hero controls must work with keyboard and touch, never autoplay, and stay within 320px, 390px and desktop layouts. Verify the choice links open the correct global, India and fictional demo entry points without passing company inputs.
+
+Site help only appears on public information pages. It matches questions locally to public product/founder information, does not inspect forms or reports, and does not keep, transmit, or make up answers. Test known and unknown queries, Escape and focus return, mobile geometry, allowed/protected route boundaries, and dependency-failure behavior before merge. Public answers about Anurag are limited to the site's official About information.
