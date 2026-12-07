@@ -1,4 +1,14 @@
-/* Homepage only. Shared assessments and reports keep their own visual tokens. */
+/* Keep the light homepage and use the shared product palette for the embedded demo. */
+body.home-page {
+  --fd-product-bg: var(--bg-primary, #17120f);
+  --fd-product-card: var(--bg-secondary, #211812);
+  --fd-product-surface: var(--bg-surface, #281e18);
+  --fd-product-raised: var(--bg-card, #2b211b);
+  --fd-product-ink: var(--text-primary, #fff8f1);
+  --fd-product-muted: var(--text-secondary, #d8c9bd);
+  --fd-product-accent: var(--brand-gold, #ffd84d);
+  --fd-product-border: var(--glass-border, #58472d);
+}
 body.home-page .founder-home {
   --fd-bg: #faf8f3;
   --fd-card: #fffdf8;
@@ -178,3 +188,38 @@ body.home-page .founder-home .fd-beta h2 { margin: 4px 0 8px; }
   body.home-page .founder-home .fd-shell { width: calc(100% - 28px); }
   body.home-page .founder-home .fd-decision dl > div { display: block; }
 }
+
+
+body.home-page .founder-home #founder-decision-demo {
+  --fd-bg: var(--fd-product-bg);
+  --fd-card: var(--fd-product-card);
+  --fd-ink: var(--fd-product-ink);
+  --fd-muted: var(--fd-product-muted);
+  --fd-line: var(--fd-product-border);
+  --fd-accent: var(--fd-product-accent);
+  --fd-wash: var(--fd-product-raised);
+  --fd-highlight: var(--fd-product-accent);
+  --text-primary: var(--fd-ink);
+  --text-secondary: var(--fd-muted);
+  --text-muted: var(--fd-muted);
+  --brand-gold: var(--fd-accent);
+  background: var(--fd-bg);
+  color: var(--fd-ink);
+  color-scheme: dark;
+}
+body.home-page .founder-home #founder-decision-demo :is(input, select, textarea) {
+  background: var(--fd-product-surface);
+  border-color: #8c775e;
+  color-scheme: dark;
+}
+body.home-page .founder-home #founder-decision-demo .fd-option { background: var(--fd-product-surface); }
+body.home-page .founder-home #founder-decision-demo .fd-option[data-recommended="true"] {
+  border-color: var(--fd-accent);
+  background: var(--fd-product-raised);
+}
+body.home-page .founder-home #founder-decision-demo .fd-decision { border-left-color: var(--fd-accent); }
+body.home-page .founder-home #founder-decision-demo .fd-outline { background: var(--fd-product-surface); border-color: #8c775e; }
+body.home-page .founder-home #founder-decision-demo .fd-outline:hover { background: var(--fd-product-raised); }
+body.home-page .founder-home #founder-decision-demo :is(.fd-subtle, .fd-text-button):hover { color: var(--fd-ink); }
+body.home-page .founder-home #founder-decision-demo :is(a, button, input, select, summary, textarea):focus-visible { outline-color: var(--fd-accent); }
+body.home-page .founder-home #founder-decision-demo :is(.fd-input-error, .fd-budget-tag[data-over="true"]) { color: #ffb9aa; }

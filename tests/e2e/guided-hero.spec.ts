@@ -14,6 +14,7 @@ for (const width of [320, 390, 1280]) {
     const indiaTab = tabs.getByRole("tab", { name: "India compliance" });
     const founderTab = tabs.getByRole("tab", { name: "Founder demo" });
     await expect(globalTab).toHaveAttribute("aria-selected", "true");
+    await expect(globalTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
     await expect(indiaTab).toHaveAttribute("tabindex", "-1");
     await expect(page.getByRole("link", { name: "Start Organization & Growth" })).toHaveAttribute("href", "organization-intelligence.html");
     await expect(page.getByRole("tabpanel", { name: "Global tools" }).getByRole("link", { name: "Explore the global toolkit" })).toHaveAttribute("href", "founder-toolkit.html");
@@ -22,6 +23,8 @@ for (const width of [320, 390, 1280]) {
     await globalTab.press("ArrowRight");
     await expect(indiaTab).toBeFocused();
     await expect(indiaTab).toHaveAttribute("aria-selected", "true");
+    await expect(indiaTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(globalTab).not.toHaveCSS("background-color", "rgb(113, 51, 13)");
     await expect(page.getByRole("tabpanel", { name: "India compliance" }).getByRole("link", { name: "Start India compliance review" })).toHaveAttribute("href", "compliance-intelligence.html");
     await expect(page.locator("#guided-global")).toBeHidden();
 
@@ -29,6 +32,12 @@ for (const width of [320, 390, 1280]) {
     await expect(founderTab).toBeFocused();
     await founderTab.press("Home");
     await expect(globalTab).toBeFocused();
+    await founderTab.click();
+    await expect(founderTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(tabs.locator('[aria-selected="true"]')).toHaveCount(1);
+    await indiaTab.click();
+    await expect(indiaTab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+    await expect(founderTab).not.toHaveCSS("background-color", "rgb(113, 51, 13)");
     await founderTab.click();
     const panel = page.getByRole("tabpanel", { name: "Founder demo" });
     await expect(panel).toBeVisible();
@@ -49,4 +58,38 @@ test.describe("guided homepage without JavaScript", () => {
     await expect(page.getByRole("link", { name: "Start India compliance review" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Compare hiring options" })).toBeVisible();
   });
+});
+
+
+test("a direct demo link uses the shared product palette and highlights Founder demo", async ({ page }) => {
+  await page.goto("/index.html#founder-decision-demo");
+  const tab = page.getByRole("tab", { name: "Founder demo" });
+  await expect(tab).toHaveAttribute("aria-selected", "true");
+  await expect(tab).toHaveCSS("background-color", "rgb(113, 51, 13)");
+  const demo = page.locator("#founder-decision-demo");
+  await expect(demo).toHaveCSS("color-scheme", "dark");
+  await expect(demo.getByLabel("Main bottleneck")).toHaveCSS("color-scheme", "dark");
+  const colors = await page.evaluate(() => {
+    const bg = (e: Element) => getComputedStyle(e).backgroundColor;
+    const sample = document.createElement("span");
+    sample.style.backgroundColor = "var(--bg-primary)";
+    document.body.append(sample);
+    const expected = bg(sample);
+    sample.remove();
+    const area = document.querySelector("#founder-decision-demo")!;
+    const demoBg = bg(area);
+    const homeBg = bg(document.querySelector(".founder-home")!);
+    const input = area.querySelector("select")!;
+    const fg = getComputedStyle(input).color;
+    const lum = (color: string) => {
+      const v = color.match(/\d+/g)!.slice(0, 3).map(Number).map(x => x / 255)
+        .map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    };
+    const l1 = lum(fg), l2 = lum(bg(input));
+    return { expected, demoBg, homeBg, contrast: (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05) };
+  });
+  expect(colors.demoBg).toBe(colors.expected);
+  expect(colors.homeBg).not.toBe(colors.demoBg);
+  expect(colors.contrast).toBeGreaterThanOrEqual(4.5);
 });

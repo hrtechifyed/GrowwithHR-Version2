@@ -42,6 +42,11 @@
             select(next, true);
         });
     });
-    select(0, false);
+    const demoIndex = tabs.findIndex(tab => tab.dataset.controls === "guided-founder");
+    const isDemoHash = () => window.location.hash === "#founder-decision-demo";
+    select(demoIndex >= 0 && isDemoHash() ? demoIndex : 0, false);
+    window.addEventListener("hashchange", () => {
+        if (demoIndex >= 0 && isDemoHash()) select(demoIndex, false);
+    });
     group.hidden = false;
 })();
