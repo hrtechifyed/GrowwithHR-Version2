@@ -1,17 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('advisory time-driven scenes', () => {
-  test('plays approved sequence and continues from invitation into assessment', async ({ page }) => {
-    await page.goto('/analyze-company.html?e2e=1');
-    await expect(page.getByText('Executive Advisory Intelligence')).toBeVisible();
-    await expect(page.getByText('Every organisation has a story.')).toBeVisible();
-    await expect(page.getByText('Growth changes everything.')).toBeVisible();
-    await expect(page.getByText("Great organisations don't react.")).toBeVisible();
-    await expect(page.getByText("Let's understand yours.")).toBeVisible();
-    await expect(page.getByText('Company DNA')).toBeVisible();
-    await expect(page.getByText('Preparing Recommendations')).toBeVisible();
-    await expect(page.getByText("Let's understand yours.")).toBeVisible();
-    await expect(page.getByText('Welcome to HRTechify')).toBeVisible();
-    await expect(page.getByText('One final step.')).toHaveCount(0);
+test.describe('legacy advisory entry and first transition', () => {
+  test('the legacy invitation routes to the current assessment and advances from the first question', async ({ page }) => {
+    await page.goto('/assessment.html?e2e=1');
+    await expect(page).toHaveURL(/\/analyze-company\.html\?e2e=1$/);
+
+    await page.locator('#indiaReviewScope').selectOption('india');
+    await page.getByRole('button', { name: 'Start compliance review' }).click();
+    await expect(page.locator('#companyName')).toBeVisible();
+    await page.locator('#companyName').fill('Synthetic Compliance Fixture');
+    await page.locator('#industry').fill('People analytics platform');
+    await page.locator('#nature').fill('We provide software to growing businesses.');
+    await page.locator('#nextButton').click();
+
+    await expect(page.locator('#stepTitle')).toContainText('context around its stage');
+    await expect(page.locator('#storyForm')).toHaveCount(1);
   });
 });
