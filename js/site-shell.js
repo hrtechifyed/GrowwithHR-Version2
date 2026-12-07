@@ -129,9 +129,16 @@
         return aliases[explicit] || "";
     }
 
+    // The directory URL and index.html are the same page. On the homepage
+    // keep both anchors in this document rather than fetching a duplicate.
+    function homeAnchor(prefix, hash) {
+        return currentFileName() === "index.html" ? hash : withRoot(prefix, `index.html${hash}`);
+    }
+
     function navLinkMarkup(item, prefix, activeKey) {
         const isActive = item.key === activeKey;
-        return `<a class="site-nav-link${isActive ? " is-active" : ""}" href="${escapeHtml(withRoot(prefix, item.href))}" data-nav-key="${escapeHtml(item.key)}" ${isActive ? (item.key === "demo" ? 'aria-current="location"' : 'aria-current="page"') : ""}>${escapeHtml(item.label)}</a>`;
+        const href = item.key === "demo" ? homeAnchor(prefix, "#founder-decision-demo") : withRoot(prefix, item.href);
+        return `<a class="site-nav-link${isActive ? " is-active" : ""}" href="${escapeHtml(href)}" data-nav-key="${escapeHtml(item.key)}" ${isActive ? (item.key === "demo" ? 'aria-current="location"' : 'aria-current="page"') : ""}>${escapeHtml(item.label)}</a>`;
     }
 
     function menuItemMarkup(item, prefix) {
@@ -153,7 +160,7 @@
         header.dataset.siteShellHeader = "";
         header.innerHTML = `
             <div class="site-header-shell__inner">
-                <a class="site-brand-logo" href="${escapeHtml(withRoot(prefix, "index.html#home"))}" aria-label="GrowWithHR home" ${activeKey === "home" ? 'aria-current="page"' : ""}>
+                <a class="site-brand-logo" href="${escapeHtml(homeAnchor(prefix, "#home"))}" aria-label="GrowWithHR home" ${activeKey === "home" ? 'aria-current="page"' : ""}>
                     <img src="${escapeHtml(withRoot(prefix, "assets/hrtechify-logo.png"))}" alt="HRTechify">
                 </a>
                 <nav class="site-nav-glass" aria-label="Primary navigation">
@@ -331,25 +338,6 @@
         document.documentElement.style.setProperty("--site-shell-header-height", "0px");
     }
 
-    function ensureLayeredDarkVersion(prefix) {
-        const sharedStyles = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => {
-            const source = (item.getAttribute("href") || "").replace(/[?#].*$/, "");
-            return /(?:^|\/)styles\.css$/.test(source);
-        });
-        if (sharedStyles) {
-            const source = (sharedStyles.getAttribute("href") || withRoot(prefix, "styles.css")).replace(/[?#].*$/, "");
-            sharedStyles.setAttribute("href", `${source}?v=${THEME_VERSION}`);
-            sharedStyles.dataset.growwithhrThemeVersion = THEME_VERSION;
-            return;
-        }
-        const directTheme = Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find((item) => /(?:^|\/)css\/29-layered-dark\.css(?:[?#].*)?$/.test(item.getAttribute("href") || ""));
-        if (directTheme) {
-            const source = (directTheme.getAttribute("href") || withRoot(prefix, "css/29-layered-dark.css")).replace(/[?#].*$/, "");
-            directTheme.setAttribute("href", `${source}?v=${THEME_VERSION}`);
-            directTheme.dataset.growwithhrThemeVersion = THEME_VERSION;
-        }
-    }
-
     function ensurePolishStyles(prefix) {
         if (!document.querySelector("link[data-growwithhr-ui-polish]")) {
             const link = document.createElement("link");
@@ -464,7 +452,6 @@
         if (!document.body) return;
         const prefix = inferRootPrefix();
         const activeKey = inferActiveNav();
-        ensureLayeredDarkVersion(prefix);
         const header = buildHeader(prefix, activeKey);
         const footer = buildFooter(prefix);
         removeHomepageTriggerStrip();

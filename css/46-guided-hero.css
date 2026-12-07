@@ -1,3 +1,6 @@
+/* Return to the true top, including the shared header. */
+body.home-page #home { scroll-margin-top: var(--site-shell-rendered-height, 100px); }
+
 body.home-page .founder-home .guided-hero {
   align-self: center;
   padding: clamp(12px, 2.4vw, 23px);

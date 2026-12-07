@@ -29,11 +29,16 @@ for (const file of walk(root)) {
     assert.equal(loaders.length, 1, `${path.relative(root, file)} must load site-shell.js exactly once.`);
     assert.match(head, /<script\b[^>]*\bsrc=["'][^"']*js\/site-shell\.js(?:[?#][^"']*)?["'][^>]*\bdefer\b[^>]*>\s*<\/script>/i,
         `${path.relative(root, file)} must fetch the shared navigation from head with defer.`);
+    for (const sheet of ["css/25-ui-polish.css", "css/31-home-navigation.css"]) {
+        assert.ok(head.includes(sheet), `${path.relative(root, file)}: ${sheet} must load before first paint.`);
+    }
 }
 
 assert.ok(shellPages.length >= 8, "Expected the active GrowWithHR routes to use the shared site shell.");
 
 const shellSource = fs.readFileSync(path.join(root, "js/site-shell.js"), "utf8");
+assert.doesNotMatch(shellSource, /setAttribute\(["']href["']/,
+    "The shell must not swap an already-rendered stylesheet or link.");
 const immediateBodyBootstrap = /if \(document\.body\)\s*(?:\{\s*)?renderSiteShell\(\)/.test(shellSource);
 const deferredReadyStateBootstrap = /if \(document\.readyState === ["']loading["']\)[\s\S]*DOMContentLoaded[\s\S]*else\s*\{\s*renderSiteShell\(\)/.test(shellSource);
 assert.ok(

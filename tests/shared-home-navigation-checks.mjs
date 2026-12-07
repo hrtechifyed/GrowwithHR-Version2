@@ -47,11 +47,11 @@ for (const file of pages) {
   const demo = nav.find('a[data-nav-key="demo"]');
   assert.equal(nav.length, 1, `${route}: exactly one primary navigation`);
   assert.equal(home.length, 1, `${route}: exactly one branded Home link`);
-  assert.equal(home.attr('href'), 'index.html#home', `${route}: Home must lead to the homepage`);
+  assert.equal(home.attr('href'), route === 'index.html' ? '#home' : 'index.html#home', `${route}: Home must lead to the homepage`);
   assert.equal(home.attr('aria-label'), 'GrowWithHR home');
   assert.equal(nav.find('.site-product-name').text(), 'GrowWithHR');
   assert.equal(nav.find('a.site-product-name, a.site-brand-logo, a[data-nav-key="home"]').length, 0, 'No duplicate branded/home links inside navigation.');
-  assert.equal(demo.attr('href'), 'index.html#founder-decision-demo', `${route}: Founder Demo must link to the homepage demo`);
+  assert.equal(demo.attr('href'), route === 'index.html' ? '#founder-decision-demo' : 'index.html#founder-decision-demo', `${route}: Founder Demo must link to the homepage demo`);
   const items = [demo, nav.find('.site-nav-analyze__toggle'), nav.find('a[data-nav-key="sample"]'), nav.find('.site-nav-more__toggle')];
   assert.ok(items.every(item => item.length === 1), `${route}: all canonical navigation items must remain available`);
   assert.equal(nav.find('#siteNavLinks').children().length, 4, `${route}: only four top-level destinations`);
