@@ -12,14 +12,16 @@
   <meta property="og:url" content="https://hrtechifyed.github.io/GrowwithHR-Version2/">
   <meta name="twitter:card" content="summary">
   <meta name="growwithhr-legacy-roadmap-labels" content="Talent Intelligence; Leadership Intelligence; Performance Intelligence; Learning Intelligence; Rewards Intelligence; Company Coach">
-  <link rel="stylesheet" href="styles.css?v=20260915-product-led-v1">
+  <link rel="stylesheet" href="styles.css?v=20261207-stable-navigation">
   <link rel="stylesheet" href="css/35-homepage-product-led-release.css?v=20261207-brand-graphics">
   <link rel="stylesheet" href="css/43-founder-decision-demo.css?v=20261207-brand-graphics">
-  <link rel="stylesheet" href="css/46-guided-hero.css?v=20261207-brand-graphics">
+  <link rel="stylesheet" href="css/46-guided-hero.css?v=20261207-stable-navigation">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="js/site-shell.js?v=20261207-brand-graphics" defer></script>
-  <script src="js/guided-hero.js?v=20261207-guided-hero-state" defer></script>
+  <script src="js/site-shell.js?v=20261207-stable-navigation" defer></script>
+  <script src="js/guided-hero.js?v=20261207-stable-navigation" defer></script>
   <script src="js/founder-decision-demo.js?v=20261206-founder-demo-v1" defer></script>
+  <link rel="stylesheet" data-growwithhr-ui-polish href="css/25-ui-polish.css?v=20261207-brand-graphics">
+  <link rel="stylesheet" data-growwithhr-home-navigation href="css/31-home-navigation.css?v=20261207-brand-graphics">
 </head>
 <body class="home-page" data-active-nav="platform">
 <main id="home" class="product-home founder-home">
@@ -65,7 +67,7 @@
             <a class="fd-button" href="organization-intelligence.html">Open Organization &amp; Growth <span aria-hidden="true">→</span></a>
             <a class="fd-subtle" href="founder-toolkit.html">Explore the global toolkit <span aria-hidden="true">→</span></a>
           </section>
-          <section class="guided-hero-panel" id="guided-india">
+          <section class="guided-hero-panel" id="guided-india" hidden>
             <p class="guided-hero-tag">India HR compliance</p>
             <h2>What deserves a closer look before you scale?</h2>
             <p>Review the obligations that may be relevant to your workforce and locations. See the source and what you still need to confirm.</p>
@@ -81,7 +83,7 @@
             </ul>
             <a class="fd-button" href="compliance-intelligence.html">Start India compliance review <span aria-hidden="true">→</span></a>
           </section>
-          <section class="guided-hero-panel" id="guided-founder">
+          <section class="guided-hero-panel" id="guided-founder" hidden>
             <p class="guided-hero-tag">Fictional example · 45 people</p>
             <h2>Hire a manager or unblock approvals?</h2>
             <p>Change the assumptions, compare hiring, promotion and delegation, and take away a one-page decision brief.</p>
@@ -100,6 +102,10 @@
             <a class="fd-button" href="#founder-decision-demo">Compare hiring options <span aria-hidden="true">↓</span></a>
           </section>
         </div>
+        <noscript>
+          <a class="fd-subtle" href="compliance-intelligence.html">Start India compliance review</a>
+          <a class="fd-subtle" href="#founder-decision-demo">Compare hiring options</a>
+        </noscript>
       </div>
     </div>
   </section>

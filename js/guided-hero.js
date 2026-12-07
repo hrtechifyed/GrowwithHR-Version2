@@ -47,6 +47,7 @@
     select(demoIndex >= 0 && isDemoHash() ? demoIndex : 0, false);
     window.addEventListener("hashchange", () => {
         if (demoIndex >= 0 && isDemoHash()) select(demoIndex, false);
+        else if (window.location.hash === "#home" || !window.location.hash) select(0, false);
     });
     group.hidden = false;
 })();
