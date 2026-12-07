@@ -95,6 +95,7 @@ test.describe("Complete assessment and advisory delivery", () => {
     await page.getByRole("button", { name: /Analyze/i }).click();
     await page.getByRole("link", { name: "HR Compliance Readiness", exact: true }).click();
     await expect(page).toHaveURL(/\/compliance-intelligence\.html$/);
+    await page.locator("#indiaReviewScope").selectOption("india");
     await page.getByRole("button", { name: "Start compliance review" }).click();
 
     await page.locator("#companyName").fill("End-to-End Test Company");

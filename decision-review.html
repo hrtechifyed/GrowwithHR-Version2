@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save Decision &amp; Review | GrowWithHR</title>
+  <meta name="description" content="Capture a people decision, set a review date and measure what changed. For founders and leaders in any country.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261207-decision-review">
+  <link rel="stylesheet" href="css/decision-review.css?v=20261207-decision-review">
+  <script src="js/site-shell.js?v=20261207-roadmap-navigation" defer></script>
+  <script src="js/decision-review-core.js?v=20261207-decision-review" defer></script>
+  <script src="js/decision-review.js?v=20261207-decision-review" defer></script>
+</head>
+<body class="decision-review-page" data-active-nav="analyze" data-private-planning>
+<main class="review-shell">
+  <header class="review-hero">
+    <p class="review-eyebrow">Global tool · Save Decision &amp; Review</p>
+    <h1>Make the decision. <br>See whether it worked.</h1>
+    <p>Compare your options, agree on one trial, and set a date to review what changed. For founders and leaders in any country.</p>
+    <p><a href="decision-scenario-studio.html">Compare growth scenarios first →</a></p>
+  </header>
+
+  <aside class="review-panel review-toolbar" aria-labelledby="drafts-heading">
+    <div>
+      <h2 id="drafts-heading">Decision drafts</h2>
+      <p>No sign-in, uploads, automatic messages, or cloud sync. Use role names and team-level facts, not employee names or sensitive details.</p>
+    </div>
+    <div class="review-controls">
+      <label for="review-drafts">Open a draft</label>
+      <select id="review-drafts"><option value="">No drafts saved</option></select>
+      <div class="review-buttons">
+        <button type="button" id="review-new">New decision</button>
+        <button type="button" id="review-example">Load fictional example</button>
+      </div>
+    </div>
+  </aside>
+
+  <form id="decision-review-form" autocomplete="off" novalidate>
+    <fieldset class="review-panel">
+      <legend>1. Frame the decision</legend>
+      <p>Capture the options you actually considered and what would change your mind.</p>
+      <label for="review-title">Decision question (required)</label>
+      <input id="review-title" data-field="title" maxlength="160" autocomplete="off" required placeholder="Should we hire a manager or delegate approvals?">
+      <div class="review-grid">
+        <div>
+          <label for="review-options">Alternatives</label>
+          <textarea id="review-options" data-field="alternatives" rows="3" maxlength="1200" placeholder="List alternatives, including waiting or doing nothing."></textarea>
+        </div>
+        <div>
+          <label for="review-assumptions">Assumptions and trade-offs</label>
+          <textarea id="review-assumptions" data-field="assumptions" rows="3" maxlength="1200" placeholder="Include cost, time and capacity when known. Label your estimates."></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="review-panel">
+      <legend>2. Set up the trial</legend>
+      <div class="review-grid">
+        <div>
+          <label for="review-owner">Decision owner (role)</label>
+          <input id="review-owner" data-field="owner" maxlength="100" autocomplete="off" placeholder="e.g. Head of Delivery">
+        </div>
+        <div>
+          <label for="review-date">Review date</label>
+          <input id="review-date" data-field="reviewDate" type="date" min="1900-01-01" max="9999-12-31">
+        </div>
+        <div>
+          <label for="review-trial">What will you try?</label>
+          <textarea id="review-trial" data-field="trial" rows="3" maxlength="1200" placeholder="Describe the reversible next step."></textarea>
+        </div>
+        <div>
+          <label for="review-metric">What will you measure?</label>
+          <textarea id="review-metric" data-field="metric" rows="3" maxlength="700" placeholder="e.g. Median approval time and number of escalations"></textarea>
+        </div>
+      </div>
+      <div class="review-task-header">
+        <div><h2>Action plan</h2><p id="review-progress">No actions yet.</p></div>
+        <button type="button" id="review-add-task">Add action</button>
+      </div>
+      <div id="review-tasks"></div>
+    </fieldset>
+
+    <fieldset class="review-panel">
+      <legend>3. Record what happened</legend>
+      <div class="review-grid">
+        <div><label for="review-outcome">Observed result</label><textarea id="review-outcome" data-field="outcome" rows="3" maxlength="1200" placeholder="Record what changed against the measure you chose."></textarea></div>
+        <div><label for="review-notes">Review notes</label><textarea id="review-notes" data-field="notes" rows="3" maxlength="1200" placeholder="Record what was learned and any limits on the conclusion."></textarea></div>
+      </div>
+      <label for="review-next">Decision after the trial</label>
+      <select id="review-next" data-field="next">
+        <option value="">Not yet reviewed</option>
+        <option value="continue">Keep the change</option>
+        <option value="adjust">Adjust the trial</option>
+        <option value="reverse">Reverse the change</option>
+        <option value="reopen">Reopen the decision</option>
+      </select>
+    </fieldset>
+
+    <section class="review-panel review-save" aria-labelledby="review-save-heading">
+      <h2 id="review-save-heading">Save or share your brief</h2>
+      <p id="review-save-info">By default drafts stay in this tab until you close or reload it. Keeping a draft on this browser stores it on this device, where anyone with access to this browser profile could read it. Avoid saving on shared devices. File exports are plain text and are not deleted when you delete a draft.</p>
+      <label class="review-check" for="review-persist"><input type="checkbox" id="review-persist" aria-describedby="review-save-info"> Keep this draft on this browser</label>
+      <p id="review-error" role="alert" hidden></p>
+      <p id="review-status" role="status" aria-live="polite"></p>
+      <div class="review-buttons">
+        <button class="review-primary" type="button" id="review-save">Save decision</button>
+        <button type="button" id="review-export">Download text brief</button>
+        <button type="button" id="review-delete" disabled>Delete this draft</button>
+        <button type="button" id="review-clear" disabled>Clear all device drafts</button>
+      </div>
+    </section>
+  </form>
+</main>
+<script src="js/build-marker.js"></script>
+</body>
+</html>

@@ -18,3 +18,12 @@
 .scenario-comparison{width:100%;border-collapse:collapse;margin-top:14px}.scenario-comparison th,.scenario-comparison td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}.scenario-comparison th{color:var(--text-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}.scenario-comparison td{color:var(--text-secondary);line-height:1.45}
 .scenario-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.scenario-question{padding:17px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.025);color:var(--text-secondary);line-height:1.5}.scenario-question strong{display:block;margin-bottom:5px;color:var(--text-primary)}
 @media(max-width:900px){.scenario-shell{width:min(calc(100% - 28px),1180px)}.scenario-hero{grid-template-columns:1fr}.scenario-panel-head,.scenario-results-head{display:block}.scenario-tools{justify-content:flex-start;margin-top:14px}.scenario-summary-grid,.scenario-question-grid{grid-template-columns:1fr}.scenario-cost-assumption{grid-template-columns:1fr}}
+.scenario-finance{padding:clamp(14px,3vw,24px)}
+.scenario-finance .scenario-cost-assumption{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 18px}
+.scenario-finance .scenario-cost-assumption>div{align-content:start}
+.scenario-finance .scenario-cost-assumption select{color-scheme:dark}
+.scenario-finance :is(summary,input,select):focus-visible,.scenario-table-wrap:focus-visible{outline:2px solid var(--brand-gold);outline-offset:3px}
+.scenario-finance-table{min-width:590px}
+.scenario-finance-table th[scope="row"]{text-transform:none;letter-spacing:normal;font-size:inherit;color:var(--text-primary)}
+.scenario-finance-disclosure{font-size:.9rem}
+.scenario-studio-page [hidden]{display:none!important}

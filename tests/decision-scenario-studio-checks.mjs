@@ -72,3 +72,53 @@ assert.match(studio.compare({
   conservative: studio.presetFromCurrent(current, studio.PRESETS.conservative),
   growth: studio.presetFromCurrent(current, studio.PRESETS.growth)
 }, -1, "INR").error, /0 or greater/i);
+
+const financialCases = {
+  current: { employees: 50 },
+  conservative: { employees: 75 },
+  growth: { employees: 100 }
+};
+const assumptions = { currency: "INR", locale: "en-IN", pay: 800_000, employerRate: 15, cash: 200_000_000, otherNetCash: 3_000_000 };
+const finance = (override = {}) => studio.compareFinance(financialCases, { ...assumptions, ...override });
+const comparison = finance();
+assert.equal(comparison.currency, "INR");
+assert.equal(comparison.locale, "en-IN");
+assert.equal(comparison.scenarios.current.basePayroll, 40_000_000);
+assert.equal(comparison.scenarios.current.annualPeopleCost, 46_000_000);
+assert.equal(comparison.scenarios.growth.annualPeopleCost, 92_000_000);
+assert.equal(comparison.scenarios.growth.delta, 46_000_000);
+assert.equal(comparison.scenarios.growth.monthlyBurn, 92_000_000 / 12 + 3_000_000);
+assert.ok(Math.abs(comparison.scenarios.growth.runway - 18.75) < 1e-10);
+assert.ok(Math.abs(finance({ growthPay: 900_000 }).scenarios.growth.annualPeopleCost - 103_500_000) < 1e-6);
+assert.equal(finance({ conservativePay: 0 }).scenarios.conservative.annualPeopleCost, 0);
+assert.equal(finance({ employerRate: null }).scenarios.growth.basePayroll, 80_000_000);
+assert.equal(finance({ employerRate: null }).scenarios.growth.annualPeopleCost, null);
+assert.equal(finance({ otherNetCash: "" }).scenarios.current.runway, null);
+assert.equal(finance({ pay: "" }).scenarios.current.runway, null);
+assert.equal(finance({ cash: 0 }).scenarios.current.runway, 0);
+assert.equal(finance({ pay: 0, otherNetCash: 0 }).scenarios.current.monthlyBurn, 0);
+assert.equal(finance({ pay: 0, otherNetCash: 0 }).scenarios.current.runway, null);
+assert.equal(finance({ otherNetCash: -50_000_000 }).scenarios.current.runway, null);
+assert.equal(finance({ pay: 0, otherNetCash: -1 }).scenarios.current.monthlyBurn, -1);
+assert.equal(finance({ pay: 0, otherNetCash: 1 }).scenarios.current.runway, 200_000_000);
+assert.match(finance({ cash: -1 }).error, /0 or greater/i);
+assert.match(finance({ employerRate: -1 }).error, /0 or greater/i);
+assert.match(finance({ attritionRate: 101 }).error, /between 0 and 100/);
+assert.match(finance({ pay: Infinity }).error, /finite/);
+assert.match(finance({ currency: "" }).error, /currency/i);
+assert.match(finance({ currency: "<script>" }).error, /currency/i);
+assert.match(finance({ pay: Number.MAX_SAFE_INTEGER }).error, /exceeds/i);
+assert.match(studio.compareFinance({ current: { employees: 0 } }, assumptions).error, /headcount/i);
+assert.deepEqual(studio.compareFinance(financialCases), { active: false });
+const talentEconomics = finance({ revenue: 300_000_000, attritionRate: 8, replacementCost: 250_000 });
+assert.equal(talentEconomics.scenarios.current.revenuePerEmployee, 6_000_000);
+assert.equal(talentEconomics.scenarios.growth.revenuePerEmployee, 3_000_000);
+assert.equal(talentEconomics.scenarios.growth.assumedDepartures, 8);
+assert.equal(talentEconomics.scenarios.growth.annualReplacementCost, 2_000_000);
+assert.equal(talentEconomics.scenarios.growth.runway, comparison.scenarios.growth.runway);
+assert.equal(finance({ attritionRate: 0, replacementCost: 100_000 }).scenarios.current.annualReplacementCost, 0);
+assert.equal(finance({ attritionRate: 0 }).scenarios.current.annualReplacementCost, null);
+for (const row of [outcome.current, outcome.conservative, outcome.growth]) {
+  assert.doesNotMatch(row.compliance.join(" "), /India|POSH|HR Compliance Readiness/);
+}
+console.log("Decision Scenario Studio finance arithmetic, boundaries and jurisdiction checks passed.");

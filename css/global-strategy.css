@@ -1,0 +1,41 @@
+.strategy-shell {
+    --strategy-ink: #142b30;
+    --strategy-muted: #3c565b;
+    --strategy-accent: #136454;
+    --strategy-line: #c8dad6;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    color: var(--strategy-ink);
+}
+.strategy-shell [hidden] { display: none !important; }
+.strategy-hero { margin: 1.1rem 0 1.5rem; }
+.strategy-hero h1 { margin: .25rem 0; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; }
+.strategy-shell p { color: var(--strategy-muted); margin: .45rem 0 1rem; }
+.strategy-shell p.strategy-kicker { color: var(--strategy-accent); font-weight: 700; }
+.strategy-card { padding: clamp(.85rem, 3vw, 1.7rem); margin-block: 1rem; border: 1px solid var(--strategy-line); border-radius: 1rem; background: #fff; }
+.strategy-card h2 { margin: 0 0 .35rem; line-height: 1.22; }
+.strategy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.strategy-shell fieldset { min-inline-size: 0; border: 1px solid var(--strategy-line); border-radius: .65rem; padding: .7rem; }
+.strategy-shell legend { font-weight: 700; padding-inline: .25rem; }
+.strategy-shell label { display: block; margin-block: .55rem .25rem; color: inherit; font-weight: 650; }
+.strategy-shell input, .strategy-shell select {
+    box-sizing: border-box; width: 100%; margin: 0; min-height: 2.7rem;
+    padding: .5rem .65rem; border: 1px solid #718c87; border-radius: .4rem;
+    color: var(--strategy-ink); background: #fff; font: inherit;
+}
+.strategy-actions, .strategy-related { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-block: 1rem; }
+.strategy-actions button {
+    border: 1px solid var(--strategy-accent); border-radius: .45rem; margin: 0; min-height: 44px;
+    padding: .55rem .85rem; background: white; color: var(--strategy-accent); font: inherit; font-weight: 700; cursor: pointer;
+}
+.strategy-actions .strategy-primary { background: var(--strategy-accent); color: #fff; }
+.strategy-shell :focus-visible { outline: 3px solid #1656a4; outline-offset: 2px; }
+.strategy-shell small { display: block; margin-block: .45rem; color: var(--strategy-muted); }
+.strategy-shell summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
+.strategy-shell ul { padding-left: 1.3rem; }
+.strategy-rec { border-inline-start: .25rem solid var(--strategy-accent); border-radius: .25rem; padding: .75rem .9rem; margin-block: .75rem; background: #eff8f4; }
+.strategy-rec h3, .strategy-rec p { margin: .25rem 0 .45rem; }
+.strategy-related a { color: var(--strategy-accent); text-decoration: underline; }
+#strategyStatus:empty { margin: 0; }
+@media (max-width: 680px) { .strategy-grid { grid-template-columns: minmax(0, 1fr); } }

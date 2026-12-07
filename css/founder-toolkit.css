@@ -1,0 +1,14 @@
+.toolkit{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:clamp(36px,7vw,86px) 0 64px}
+.toolkit-intro{max-width:740px;margin-bottom:38px}
+.toolkit-label{font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.toolkit h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.04;margin:.35em 0 .32em}
+.toolkit h2{font-size:clamp(1.5rem,3vw,2.25rem);margin:0 0 .32em}
+.toolkit p{max-width:70ch;margin:.45rem 0;color:var(--text-secondary,#c8cede);line-height:1.6}
+.toolkit-section{padding:clamp(17px,3vw,30px);margin-top:20px;border:1px solid var(--glass-border,#40445a);border-radius:20px;background:var(--bg-secondary,#171d30)}
+.toolkit-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px;margin:18px 0 0;padding:0}
+.toolkit-grid li{padding:16px;border:1px solid var(--glass-border,#40445a);border-radius:14px}
+.toolkit-grid a{display:inline-block;padding:5px 0;font-weight:800;text-underline-offset:4px;text-decoration:underline;color:var(--brand-gold,#ffc854);overflow-wrap:anywhere}
+.toolkit-grid a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.toolkit-grid p{margin-bottom:0}
+.toolkit-india{border-left:4px solid var(--brand-gold,#ffc854)}
+.toolkit .toolkit-note{margin-top:14px;font-size:.9rem}

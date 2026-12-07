@@ -9,11 +9,12 @@
     "use strict";
 
     const THEME_VERSION = "20260915-application-audit";
-    const NAV_VERSION = "20261206-founder-navigation";
+    const NAV_VERSION = "20261207-roadmap-navigation";
 
     const ANALYZE_ITEMS = Object.freeze([
         { key: "organization", label: "Organization & Growth", href: "organization-intelligence.html" },
-        { key: "compliance", label: "HR Compliance Readiness", href: "compliance-intelligence.html" }
+        { key: "compliance", label: "HR Compliance Readiness", href: "compliance-intelligence.html", scope: "India only" },
+        { key: "toolkit", label: "Founder & Leader Toolkit", href: "founder-toolkit.html" }
     ]);
 
     const NAV_ITEMS = Object.freeze([
@@ -85,6 +86,11 @@
         if (currentFileName() === "index.html") return "home";
         const activeByFile = {
             "intelligence-hub.html": "analyze",
+            "founder-toolkit.html": "analyze",
+            "decision-review.html": "analyze",
+            "global-strategy.html": "analyze",
+            "global-work-design.html": "analyze",
+            "global-board-readiness.html": "analyze",
             "organization-intelligence.html": "analyze",
             "organization-structure-report.html": "analyze",
             "compliance-intelligence.html": "analyze",
@@ -129,7 +135,8 @@
     }
 
     function menuItemMarkup(item, prefix) {
-        return `<a href="${escapeHtml(withRoot(prefix, item.href))}" data-analysis-key="${escapeHtml(item.key || "")}">${escapeHtml(item.label)}</a>`;
+        const scopeId = item.scope ? `tool-scope-${item.key}` : "";
+        return `<a href="${escapeHtml(withRoot(prefix, item.href))}" data-analysis-key="${escapeHtml(item.key || "")}" ${scopeId ? `aria-describedby="${scopeId}"` : ""}>${escapeHtml(item.label)}${scopeId ? ` <small id="${scopeId}" aria-hidden="true" class="site-nav-scope">${escapeHtml(item.scope)}</small>` : ""}</a>`;
     }
 
     function moreItemMarkup(item, prefix) {
@@ -444,7 +451,7 @@
         bootstrapHomepageIntelligenceGraph();
         bootstrapUiPolish();
         bootstrapCompanyIntelligence(prefix);
-        bootstrapProductMeasurement(prefix);
+        if (!document.body.hasAttribute("data-private-planning")) bootstrapProductMeasurement(prefix);
         window.addEventListener("resize", updatePageOffsets);
     }
 

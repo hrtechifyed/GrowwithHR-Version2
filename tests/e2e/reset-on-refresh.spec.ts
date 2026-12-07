@@ -73,6 +73,7 @@ test.describe("Confirmed reset on refresh", () => {
 
   test("Compliance asks before refresh and clears saved assessment data", async ({ page }) => {
     await page.goto("/compliance-intelligence.html", { waitUntil: "networkidle" });
+    await page.locator("#indiaReviewScope").selectOption("india");
     await page.getByRole("button", { name: "Start compliance review", exact: true }).click();
 
     await page.locator("#companyName").fill("Refresh Reset Compliance Co");

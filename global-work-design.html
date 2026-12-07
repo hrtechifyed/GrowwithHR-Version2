@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Work Design &amp; Role Clarity | GrowWithHR</title>
+  <meta name="description" content="Plan how people and AI could share tasks. Clarify decision rights and role accountability before changing the way your team works.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/global-work-design.css?v=1">
+  <script src="js/site-shell.js?v=20261207-roadmap-navigation" defer></script>
+  <script src="js/global-work-design.js?v=1" defer></script>
+</head>
+<body class="work-design-page" data-active-nav="analyze" data-private-planning>
+  <main class="wd-main" id="main-content">
+    <header class="wd-hero">
+      <p class="wd-kicker">Global planning tool</p>
+      <h1>Design the work.<br> Make ownership clear.</h1>
+      <p>Decide which tasks people should lead, where AI might help, and which roles own the decisions.</p>
+      <nav aria-label="On this page" class="wd-links">
+        <a href="#work-plan">Human + AI work design</a>
+        <a href="#role-plan">Role clarity</a>
+      </nav>
+    </header>
+    <p class="wd-note">Use roles and tasks, not names or personal data. This tool calculates in your browser; this planner doesn’t save or upload your inputs. It does not assess individuals, recommend staffing actions, or determine what is lawful.</p>
+
+    <section id="work-plan" class="wd-panel" aria-labelledby="work-title">
+      <p class="wd-kicker">01 · Human + AI work design</p>
+      <h2 id="work-title">Plan one task at a time</h2>
+      <p>Estimate your team’s current weekly effort. Choose how to trial each task, then confirm the owner, data permissions and review criteria before you begin.</p>
+      <form id="wd-work-form">
+        <div id="wd-tasks" class="wd-entries"></div>
+        <div class="wd-actions">
+          <button id="wd-add-task" type="button" class="wd-secondary">Add a task</button>
+          <button id="wd-example-task" type="button" class="wd-secondary">Add fictional tasks</button>
+          <button type="submit" class="wd-primary">Review work plan</button>
+        </div>
+        <p class="wd-error" id="wd-task-error" role="alert" hidden></p>
+      </form>
+      <section class="wd-result" id="wd-work-result" aria-labelledby="work-results-title" tabindex="-1" hidden>
+        <h3 id="work-results-title">Work plan for review</h3>
+        <p>Hours describe current effort on tasks in each group, not time saved. Missing estimates are excluded from totals. No tool is run or connected.</p>
+        <ul id="wd-work-totals" class="wd-metrics"></ul>
+        <div id="wd-work-lines" class="wd-output"></div>
+      </section>
+    </section>
+
+    <section id="role-plan" class="wd-panel" aria-labelledby="role-title">
+      <p class="wd-kicker">02 · Role clarity</p>
+      <h2 id="role-title">Name who does the work and who decides</h2>
+      <p>Map a recurring decision or work outcome to roles. The review flags missing or ambiguous ownership and generates draft role charters from the map.</p>
+      <details><summary>How to use RACI</summary><p><strong>Responsible:</strong> does the work. <strong>Accountable:</strong> owns the final decision; choose one role. <strong>Consulted:</strong> gives input before the decision. <strong>Informed:</strong> hears the outcome. A role can be both Responsible and Accountable.</p></details>
+      <form id="wd-role-form">
+        <div id="wd-decisions" class="wd-entries"></div>
+        <div class="wd-actions">
+          <button id="wd-add-decision" type="button" class="wd-secondary">Add a decision</button>
+          <button id="wd-example-decision" type="button" class="wd-secondary">Add fictional decisions</button>
+          <button type="submit" class="wd-primary">Review role map</button>
+        </div>
+        <p class="wd-error" id="wd-role-error" role="alert" hidden></p>
+      </form>
+      <section class="wd-result" id="wd-role-result" aria-labelledby="role-results-title" tabindex="-1" hidden>
+        <h3 id="role-results-title">Decision rights to review</h3>
+        <div id="wd-role-lines" class="wd-output"></div>
+        <h3>Draft role charters</h3>
+        <p>Confirm these assignments with the team before using the charters. Ambiguous decision rights and conflicting consultation or notification assignments are excluded until resolved.</p>
+        <div id="wd-charters" class="wd-output"></div>
+      </section>
+    </section>
+
+    <p class="wd-reset"><button id="wd-clear" class="wd-secondary" type="button">Clear both plans</button></p>
+    <p id="wd-status" class="wd-status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

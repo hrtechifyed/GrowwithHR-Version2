@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People Strategy Partner | GrowWithHR</title>
+  <meta name="description" content="Find what changed in your company and what to review next. Business planning for founders and people leaders in any market.">
+  <link rel="stylesheet" href="styles.css?v=20261207-roadmap-navigation">
+  <link rel="stylesheet" href="css/global-strategy.css?v=1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script defer src="js/site-shell.js?v=20261207-roadmap-navigation"></script>
+  <script defer src="js/global-strategy.js?v=1"></script>
+</head>
+<body data-private-planning data-active-nav="analyze" class="strategy-page">
+  <main class="strategy-shell">
+    <header class="strategy-hero">
+      <p class="strategy-kicker">For founders &amp; leaders in any market</p>
+      <h1>People Strategy Partner</h1>
+      <p>See what changed as your company grew, what to check first, and what would tell you whether your next step worked.</p>
+    </header>
+
+    <noscript><p>This tool needs JavaScript to compare the company facts you enter.</p></noscript>
+
+    <section class="strategy-card" aria-labelledby="strategyInputsTitle">
+      <h2 id="strategyInputsTitle">1. Describe what’s changing</h2>
+      <p id="strategyInputHelp">Enter what you know. Blank fields and “Not known” stay unknown, not zero. This tool uses planning rules, not AI, and does not assess local law or individual employees.</p>
+      <form id="strategyForm" autocomplete="off" aria-describedby="strategyInputHelp">
+        <div class="strategy-grid">
+          <fieldset>
+            <legend>Company snapshots</legend>
+            <label for="strategyPreviousHeadcount">Previous headcount</label>
+            <input id="strategyPreviousHeadcount" name="previousHeadcount" type="number" min="0" max="1000000" step="1">
+            <label for="strategyCurrentHeadcount">Current headcount</label>
+            <input id="strategyCurrentHeadcount" name="currentHeadcount" type="number" min="0" max="1000000" step="1">
+            <label for="strategyPreviousLayers">Previous reporting layers</label>
+            <input id="strategyPreviousLayers" name="previousLayers" type="number" min="0" max="1000" step="1" aria-describedby="strategyLayersHelp">
+            <label for="strategyCurrentLayers">Current reporting layers</label>
+            <input id="strategyCurrentLayers" name="currentLayers" type="number" min="0" max="1000" step="1" aria-describedby="strategyLayersHelp">
+            <small id="strategyLayersHelp">Use the same definition for both snapshots.</small>
+          </fieldset>
+          <fieldset>
+            <legend>Business signals</legend>
+            <label for="strategyBottleneck">Are routine approvals waiting on the founder or senior lead?</label>
+            <select id="strategyBottleneck" name="bottleneck"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select>
+            <label for="strategyFunding">Has new funding been confirmed?</label>
+            <select id="strategyFunding" name="funding"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select>
+            <label for="strategyCosts">Are people costs above your internal plan?</label>
+            <select id="strategyCosts" name="costs"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select>
+            <label for="strategyRollout">Is a new market or service launch planned?</label>
+            <select id="strategyRollout" name="rollout"><option value="">Not known</option><option value="no">No</option><option value="yes">Yes</option></select>
+          </fieldset>
+        </div>
+        <div class="strategy-actions">
+          <button type="submit" class="strategy-primary">Find what to review</button>
+          <button type="button" id="strategyExample">Try fictional example</button>
+          <button type="button" id="strategyClear">Clear inputs</button>
+        </div>
+        <details class="strategy-baseline">
+          <summary>Use a saved baseline</summary>
+          <p>Saving stores only today’s headcount and number of reporting layers in this browser, until you replace or delete them. Don’t save on a shared device. Loading fills the previous snapshot fields; it doesn’t change current answers.</p>
+          <div class="strategy-actions">
+            <button type="button" id="strategySave">Save current as baseline</button>
+            <button type="button" id="strategyLoad">Load saved baseline</button>
+            <button type="button" id="strategyDelete">Delete saved baseline</button>
+          </div>
+        </details>
+      </form>
+      <p id="strategyStatus" role="status"></p>
+    </section>
+
+    <section id="strategyResults" class="strategy-card strategy-results" aria-labelledby="strategyResultsTitle" hidden>
+      <h2 id="strategyResultsTitle" tabindex="-1">2. Choose what to review</h2>
+      <p id="strategyResultSummary"></p>
+      <div id="strategyRecommendations"></div>
+      <details id="strategyMissing"><summary>What is still unknown?</summary><ul id="strategyMissingList"></ul></details>
+      <nav class="strategy-related" aria-label="Related planning tools">
+        <a href="decision-scenario-studio.html">Compare options in Decision Scenario Studio</a>
+        <a href="organization-intelligence.html">Run Organization Structure &amp; Growth assessment</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

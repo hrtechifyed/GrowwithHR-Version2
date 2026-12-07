@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy Review &amp; Builder | GrowWithHR</title>
+<meta name="description" content="Prepare and compare policy drafts privately. Optional evidence questions for policies covering India operations.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/policy-review.css?v=1">
+<script defer src="js/site-shell.js?v=20261207-roadmap-navigation"></script>
+<script defer src="js/policy-review.js?v=1"></script>
+</head>
+<body data-private-planning data-active-nav="analyze" class="gwh-policy-page">
+<main class="gwh-policy" aria-labelledby="policyTitle">
+<header>
+  <p class="gwh-policy-kicker">GrowWithHR · For all founders and leaders</p>
+  <h1 id="policyTitle">Policy Review &amp; Builder</h1>
+  <p>Give a policy a clear owner, scope and review date. Compare it with a previous draft and prepare a brief for a human reviewer.</p>
+  <p class="gwh-policy-note">Your inputs stay in this page. Nothing is uploaded, stored by GrowWithHR or shared. Copy or download only what you want to keep. Avoid employee names, incident details and other sensitive material.</p>
+</header>
+<form id="policyReview" method="dialog">
+  <section class="gwh-policy-card" aria-labelledby="policyBasics">
+    <h2 id="policyBasics">1. Define the policy</h2>
+    <div class="gwh-policy-grid">
+      <label>Policy name<input id="policyName" name="policyName" maxlength="100" required placeholder="e.g. Remote work"></label>
+      <label>Version<input name="version" maxlength="40" placeholder="e.g. 2.0"></label>
+      <label>Policy owner or role<input name="owner" maxlength="100" placeholder="e.g. Head of Operations"></label>
+      <label>Next review date<input name="reviewDate" type="date"></label>
+    </div>
+    <label>Who and what it covers<input name="audience" maxlength="220" placeholder="e.g. Employees with hybrid schedules"></label>
+    <label>How requests, exceptions or concerns are handled<textarea name="process" rows="3" maxlength="2000" placeholder="Who decides, how to raise an issue and when to expect a response"></textarea></label>
+  </section>
+  <section class="gwh-policy-card" aria-labelledby="policyDraftTitle">
+    <h2 id="policyDraftTitle">2. Compare drafts <small>Optional</small></h2>
+    <p>Paste non-sensitive clauses, one per line. The comparison shows text additions and removals, not legal gaps or contradictions.</p>
+    <div class="gwh-policy-grid">
+      <label>Current draft<textarea name="currentDraft" rows="5" maxlength="8000"></textarea></label>
+      <label>Previous draft<textarea name="previousDraft" rows="5" maxlength="8000"></textarea></label>
+    </div>
+  </section>
+  <section class="gwh-policy-card" aria-labelledby="policyIndiaTitle">
+    <h2 id="policyIndiaTitle">3. India policy evidence <small>Optional · India only</small></h2>
+    <label for="policyScope">Which operations does this review cover?
+      <select id="policyScope" name="policyScope">
+        <option value="">Not specified — general review only</option>
+        <option value="outside">Outside India — general review only</option>
+        <option value="india">India operations only</option>
+        <option value="mixed">India operations within a multi-country company</option>
+      </select>
+    </label>
+    <p id="policyScopeStatus" role="status">No country-specific checklist is shown without a confirmed scope.</p>
+    <fieldset id="policyIndiaEvidence" hidden disabled>
+      <legend>India prevention of sexual harassment (POSH) policy evidence</legend>
+      <p>Record evidence you can bring to a qualified reviewer for the India scope. An evidence check is not a compliance finding.</p>
+      <label><input type="checkbox" name="issue"> Current version and issue date are documented</label>
+      <label><input type="checkbox" name="authority"> Policy owner and India workforce coverage are documented</label>
+      <label><input type="checkbox" name="communication"> Evidence of sharing the policy with the relevant workforce is available</label>
+      <label><input type="checkbox" name="revisit"> Evidence of review and approval is available</label>
+      <p><a href="official-resources.html#complianceSources">Open GrowWithHR’s official India source library</a> · <a href="compliance-intelligence.html">Open India HR Compliance Readiness</a></p>
+    </fieldset>
+  </section>
+  <div class="gwh-policy-actions">
+    <button type="submit">Prepare review brief</button>
+    <button type="reset">Clear this review</button>
+  </div>
+</form>
+<section id="policyResult" class="gwh-policy-card" aria-labelledby="policyResultTitle" hidden>
+  <h2 id="policyResultTitle" tabindex="-1">Policy review brief</h2>
+  <p>Review local obligations with a qualified professional before approval. This review does not determine legal applicability or certify compliance.</p>
+  <pre id="policyOutput"></pre>
+  <button type="button" id="policyDownload">Download brief (.txt)</button>
+</section>
+<noscript><p>Enable JavaScript to use the local policy review tool. No information has been sent.</p></noscript>
+</main>
+</body>
+</html>

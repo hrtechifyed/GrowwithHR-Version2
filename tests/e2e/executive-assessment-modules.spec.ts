@@ -479,6 +479,7 @@ test.describe(
                     )
                 ).toBeVisible();
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page
                     .getByRole(
                         "button",
@@ -727,6 +728,7 @@ test.describe(
                     page
                 );
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page
                     .getByRole(
                         "button",
@@ -793,6 +795,7 @@ test.describe(
                     page
                 );
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page
                     .getByRole(
                         "button",

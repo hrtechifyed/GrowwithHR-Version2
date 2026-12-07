@@ -778,8 +778,8 @@
             <div class="advisory-field-group">
                 ${fields.datalistField({
                     id: "primaryState",
-                    label: "Where is your primary operating base?",
-                    helper: "Select the headquarters or principal operating location.",
+                    label: "Where is your primary operating base in India?",
+                    helper: "Select the principal operating location within India, even if your global headquarters are elsewhere.",
                     placeholder: "Start typing a state or union territory",
                     options:
                         asArray(
@@ -798,7 +798,7 @@
                     ${fields.numberField({
                         id: "locations",
                         label: "How many permanent operating locations do you have?",
-                        helper: "Include offices, plants, branches and other permanent sites.",
+                        helper: "Include offices, plants, branches and other permanent sites in India only.",
                         required: true,
                         min: 1,
                         value:

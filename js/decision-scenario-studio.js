@@ -9,6 +9,65 @@
   const FIELDS = Object.freeze(["employees","managers","layers","locations","capabilityCoverage"]);
   const SCENARIOS = Object.freeze(["current","conservative","growth"]);
 
+  const FALLBACK_CURRENCIES = Object.freeze(["INR", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "AED", "JPY", "ZAR", "BRL", "MXN", "NGN", "CHF", "CNY", "HKD", "NZD", "SAR", "KRW", "SEK", "PLN", "IDR", "PKR", "BDT", "KES"]);
+  function supportedCurrencies() {
+    try { return Intl.supportedValuesOf("currency"); }
+    catch (_) { return FALLBACK_CURRENCIES; }
+  }
+
+  const FINANCE_FIELDS = Object.freeze({
+    pay: ["annualPeopleCost", "Average annual pay per employee"],
+    employerRate: ["employerCostRate", "Additional employer costs"],
+    cash: ["scenarioAvailableCash", "Available cash"],
+    otherNetCash: ["scenarioOtherNetCash", "Other monthly net cash outflow"],
+    conservativePay: ["scenarioConservativePay", "Conservative annual pay override"],
+    growthPay: ["scenarioGrowthPay", "Growth annual pay override"],
+    revenue: ["scenarioAnnualRevenue", "Annual revenue"],
+    attritionRate: ["scenarioAttritionRate", "Annual attrition"],
+    replacementCost: ["scenarioReplacementCost", "Cost per replacement"]
+  });
+
+  function financeAssumptions(raw) {
+    const fields = Object.entries(FINANCE_FIELDS);
+    const values = {};
+    for (const [field, [, label]] of fields) {
+      const supplied = raw[field] != null && raw[field] !== "";
+      const parsed = number(raw[field]);
+      if (supplied && (parsed == null || Math.abs(parsed) > Number.MAX_SAFE_INTEGER)) return { error: label + " must be a finite amount within the supported range." };
+      if (parsed != null && field !== "otherNetCash" && parsed < 0) return { error: label + " must be 0 or greater." };
+      if (field === "attritionRate" && parsed > 100) return { error: label + " must be between 0 and 100%." };
+      values[field] = parsed;
+    }
+    const numeric = fields.some(([field]) => values[field] != null);
+    if (!numeric) return { active: false };
+    if (!FALLBACK_CURRENCIES.includes(raw.currency) && !supportedCurrencies().includes(raw.currency)) return { error: "Choose a planning currency for the financial assumptions." };
+    return { active: true, currency: raw.currency, locale: raw.locale || undefined, ...values };
+  }
+
+  function compareFinance(facts, raw = {}) {
+    const input = financeAssumptions(raw);
+    if (input.error || !input.active) return input;
+    const result = { active: true, currency: input.currency, locale: input.locale, scenarios: {} };
+    for (const key of SCENARIOS) {
+      const workers = facts[key]?.employees;
+      if (!Number.isSafeInteger(workers) || workers < 1) return { error: "Each scenario requires a positive whole-number headcount." };
+      const pay = (key === "current" ? input.pay : (input[key + "Pay"] ?? input.pay));
+      const basePayroll = pay == null ? null : workers * pay;
+      const annualPeopleCost = basePayroll == null || input.employerRate == null ? null : basePayroll * (1 + input.employerRate / 100);
+      const monthlyBurn = annualPeopleCost == null || input.otherNetCash == null ? null : annualPeopleCost / 12 + input.otherNetCash;
+      const runway = !((monthlyBurn > 0) && input.cash != null) ? null : input.cash / monthlyBurn;
+      const revenuePerEmployee = input.revenue == null ? null : input.revenue / workers;
+      const assumedDepartures = input.attritionRate == null ? null : workers * (input.attritionRate / 100);
+      const annualReplacementCost = assumedDepartures == null || input.replacementCost == null ? null : assumedDepartures * input.replacementCost;
+      const currentCost = result.scenarios.current?.annualPeopleCost;
+      const delta = key === "current" ? (annualPeopleCost == null ? null : 0) : (annualPeopleCost == null || currentCost == null ? null : annualPeopleCost - currentCost);
+      const scenario = { basePayroll, annualPeopleCost, monthlyBurn, runway, delta, revenuePerEmployee, assumedDepartures, annualReplacementCost };
+      if (Object.values(scenario).some((value) => value != null && (!Number.isFinite(value) || Math.abs(value) > Number.MAX_SAFE_INTEGER))) return { error: "A financial result exceeds the supported planning range. Check the assumptions." };
+      result.scenarios[key] = scenario;
+    }
+    return result;
+  }
+
   function number(value) {
     if (value === "" || value == null) return null;
     const parsed = Number(value);
@@ -20,10 +79,10 @@
     return Math.round(value * scale) / scale;
   }
   function pct(value) { return `${round(value,1)}%`; }
-  function money(value, currency) {
+  function money(value, currency, locale) {
     if (value == null) return "Not estimated";
-    try { return new Intl.NumberFormat(undefined,{style:"currency",currency,maximumFractionDigits:0}).format(value); }
-    catch (_) { return `${currency} ${Math.round(value).toLocaleString()}`; }
+    try { return new Intl.NumberFormat(locale, {style:"currency",currency,currencyDisplay:"code"}).format(value); }
+    catch (_) { return currency + " " + String(value); }
   }
   function cleanWorkspace() {
     try { return JSON.parse(sessionStorage.getItem("growwithhr.workspace") || "null"); }
@@ -65,7 +124,7 @@
   function validateScenario(scenario, name) {
     const missing = FIELDS.filter((field)=>scenario[field] == null);
     if (missing.length) return `${name} is missing: ${missing.join(", ")}.`;
-    if (!["employees","managers","layers","locations"].every((field)=>Number.isInteger(scenario[field]))) return `${name} must use whole numbers for employees, people managers, reporting layers and operating locations.`;
+    if (!["employees","managers","layers","locations"].every((field)=>Number.isSafeInteger(scenario[field]))) return `${name} must use whole numbers for employees, people managers, reporting layers and operating locations.`;
     if (scenario.employees < 1 || scenario.managers < 0 || scenario.layers < 0 || scenario.locations < 1) return `${name} must use at least 1 employee and location; people managers and reporting layers may be 0.`;
     if (scenario.capabilityCoverage < 0 || scenario.capabilityCoverage > 100) return `${name} capability coverage must be between 0 and 100.`;
     if (scenario.managers > scenario.employees) return `${name} cannot have more people managers than employees.`;
@@ -112,9 +171,9 @@
     else if (capabilityDelta > 0) workforce = `Critical capability coverage improves by ${round(capabilityDelta,1)} percentage points versus Current`;
 
     const compliance = [];
-    if (scenario.locations !== current.locations) compliance.push("Operating-location change: refresh location-dependent HR Compliance Readiness.");
-    if (scenario.employees !== current.employees) compliance.push("Headcount change: refresh any headcount-dependent HR Compliance Readiness checks.");
-    if (!compliance.length) compliance.push("These five scenario variables do not introduce a new reassessment trigger; existing obligations still require normal review.");
+    if (scenario.locations !== current.locations) compliance.push("Operating-location change: ask a qualified local reviewer which checks need updating.");
+    if (scenario.employees !== current.employees) compliance.push("Headcount change: ask a qualified local reviewer whether it affects any requirements.");
+    if (!compliance.length) compliance.push("These inputs show no new review prompt; this does not describe your legal obligations.");
 
     const peopleCost = costPerEmployee == null ? null : scenario.employees * costPerEmployee;
     const currentCost = costPerEmployee == null ? null : current.employees * costPerEmployee;
@@ -124,7 +183,7 @@
     if (current.managers === 0 && scenario.managers === 0 && scenario.employees !== current.employees) actions.push("Decide how leadership and people-management accountability will scale if headcount changes without people-manager roles.");
     else if (managerGrowth != null && employeeGrowth > managerGrowth) actions.push("Test management capacity because workforce size grows faster than the people-manager population.");
     if (scenario.layers !== current.layers) actions.push("Define the decision-rights and coordination rationale for the changed reporting-layer design.");
-    if (scenario.locations !== current.locations) actions.push("Design cross-location governance and refresh location-dependent compliance readiness.");
+    if (scenario.locations !== current.locations) actions.push("Design cross-location governance and check local requirements with a qualified reviewer.");
     if (capabilityDelta < 0) actions.push("Choose a Build · Buy · Borrow · Bind · Bot · Move response for the projected capability-coverage decline.");
     if (!actions.length) actions.push("Validate the assumptions with business and HR owners before converting the scenario into a plan.");
 
@@ -152,7 +211,7 @@
     };
   }
 
-  window.GrowWithHRScenarioStudio = Object.freeze({ PRESETS, presetFromCurrent, compare, analyzeScenario, validateScenario });
+  window.GrowWithHRScenarioStudio = Object.freeze({ PRESETS, presetFromCurrent, compare, analyzeScenario, validateScenario, compareFinance });
   if (typeof module !== "undefined" && module.exports) module.exports = window.GrowWithHRScenarioStudio;
 
   if (!document) return;
@@ -163,6 +222,19 @@
   const comparisonTable = document.getElementById("scenarioComparisonTable");
   const questions = document.getElementById("scenarioLeadershipQuestions");
   const notice = document.getElementById("scenarioReuseNotice");
+  const financeResults = document.getElementById("scenarioFinanceResults");
+  const financeTable = document.getElementById("scenarioFinanceTable");
+  const financeInputs = document.getElementById("scenarioFinanceInputs");
+  const financeCurrency = document.getElementById("scenarioCurrency");
+  const financeLocale = document.getElementById("scenarioLocale");
+  const visibleCurrencies = new Set(Array.from(financeCurrency.options, (option) => option.value));
+  for (const currency of supportedCurrencies()) {
+    if (visibleCurrencies.has(currency)) continue;
+    const option = document.createElement("option");
+    option.value = currency;
+    option.textContent = currency;
+    financeCurrency.append(option);
+  }
 
   function setScenario(name, values) {
     FIELDS.forEach((field)=>{ const el=inputFor(name,field); if(el && values[field] != null) el.value=values[field]; });
@@ -190,9 +262,63 @@
       <div><dt>Structure</dt><dd class="scenario-state">${analysis.structure}</dd><dd>${analysis.structureReasons.join("; ")}.</dd></div>
       <div><dt>Workforce</dt><dd class="scenario-state">${analysis.workforce}</dd><dd>Critical capability coverage: ${facts.capabilityCoverage}%.</dd></div>
       <div><dt>Compliance review</dt><dd>${analysis.compliance.join(" ")}</dd></div>
-      <div><dt>People cost</dt><dd class="scenario-state">${money(analysis.peopleCost,analysis.currency)}</dd><dd>${analysis.costDelta == null ? "No company cost assumption supplied." : `${analysis.costDelta >= 0 ? "+" : ""}${money(analysis.costDelta,analysis.currency)} vs Current`}</dd></div>
     </dl></article>`;
   }
+  function renderFinance(finance) {
+    financeResults.hidden = !finance.active;
+    if (!finance.active) { financeTable.replaceChildren(); return; }
+    const formatMoney = (value) => money(value, finance.currency, finance.locale);
+    const formatNumber = (value) => {
+      try { return new Intl.NumberFormat(finance.locale, {maximumFractionDigits:2}).format(value); }
+      catch (_) { return String(round(value, 2)); }
+    };
+    const estimate = (value) => value == null ? "Not estimated" : formatNumber(value);
+    const runwayText = ({runway,monthlyBurn}) => {
+      if (monthlyBurn != null && monthlyBurn <= 0) return "No positive burn in this model";
+      if (runway == null) return "Not estimated";
+      return runway > 0 && runway < 0.01 ? "Less than 0.01 months" : formatNumber(runway) + " months";
+    };
+    const rows = [
+      ["Annual base payroll", (row) => formatMoney(row.basePayroll)],
+      ["Annual people cost incl. employer costs", (row) => formatMoney(row.annualPeopleCost)],
+      ["Annual people-cost change vs Current", (row) => formatMoney(row.delta)],
+      ["Monthly cash burn (negative = net inflow)", (row) => formatMoney(row.monthlyBurn)],
+      ["Illustrative cash runway", runwayText]
+    ];
+    for (const [label, field, formatter] of [
+      ["Annual revenue per employee", "revenuePerEmployee", formatMoney],
+      ["Annual departures under attrition assumption", "assumedDepartures", estimate],
+      ["Annual replacement cost", "annualReplacementCost", formatMoney]
+    ]) {
+      if (SCENARIOS.some((key) => finance.scenarios[key][field] != null)) rows.push([label, (row) => formatter(row[field])]);
+    }
+
+    // Finance outputs use text nodes rather than constructing HTML from any input.
+    const wrap = document.createElement("div");
+    wrap.className = "scenario-table-wrap";
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Financial comparison by scenario");
+    const table = document.createElement("table");
+    table.className = "scenario-comparison scenario-finance-table";
+    const head = table.createTHead().insertRow();
+    const header = (row, text, scope) => {
+      const th = document.createElement("th");
+      th.textContent = text;
+      th.scope = scope;
+      row.append(th);
+    };
+    for (const text of ["Finance measure", "Current", "Conservative", "Growth"]) header(head, text, "col");
+    const body = table.createTBody();
+    for (const [label, formatted] of rows) {
+      const tr = body.insertRow();
+      header(tr, label, "row");
+      for (const name of SCENARIOS) tr.insertCell().textContent = formatted(finance.scenarios[name]);
+    }
+    wrap.append(table);
+    financeTable.replaceChildren(wrap);
+  }
+
   function render(outcome) {
     const names=[["Current","current"],["Conservative","conservative"],["Growth","growth"]];
     summaryGrid.innerHTML=names.map(([label,key])=>resultCard(label,outcome.facts[key],outcome[key])).join("");
@@ -206,7 +332,7 @@
     questions.innerHTML=[
       ["Management capacity", growth.managerGrowth == null ? "What people-management model is required as manager roles are introduced or redesigned?" : growth.managerGrowth < growth.employeeGrowth ? "What management capacity, role redesign or governance change is required if employee growth continues to outpace manager growth?" : "What would have to change for current management capacity to stop being sufficient?"],
       ["Critical capability", growth.capabilityDelta < 0 ? "Which capability gap is most likely to block the Growth scenario, and which Build · Buy · Borrow · Bind · Bot · Move response is feasible?" : "Which capability becomes strategically critical first as the Growth scenario scales?"],
-      ["Operating footprint", outcome.facts.growth.locations > outcome.facts.current.locations ? "Which decisions, HR processes and compliance checks become location-dependent when the operating footprint expands?" : "What location or work-model change would materially alter this scenario?"],
+      ["Operating footprint", outcome.facts.growth.locations > outcome.facts.current.locations ? "Which decisions or HR processes change when the operating footprint expands? What will you ask a local reviewer?" : "What location or work-model change would materially alter this scenario?"],
       ["Scenario choice", `Which assumptions explain the difference between Conservative (${pct(conservative.employeeGrowth)}) and Growth (${pct(growth.employeeGrowth)}) headcount, and who owns validating them?`]
     ].map(([title,text])=>`<div class="scenario-question"><strong>${title}</strong>${text}</div>`).join("");
     results.hidden=false;
@@ -216,16 +342,29 @@
   document.getElementById("loadExample")?.addEventListener("click",()=>{
     const current={employees:120,managers:12,layers:3,locations:1,capabilityCoverage:85};
     setScenario("current",current);generatePresets();
-    document.getElementById("annualPeopleCost").value="";
+    for (const [id] of Object.values(FINANCE_FIELDS)) document.getElementById(id).value = "";
+    invalidateResults();
     notice.textContent="Fictional example loaded. Replace these values with your company assumptions before using the result for planning.";
   });
-  document.getElementById("generatePresets")?.addEventListener("click",generatePresets);
+  function invalidateResults() { results.hidden = true; }
+  document.querySelector("main")?.addEventListener("input", invalidateResults);
+  document.querySelector("main")?.addEventListener("change", invalidateResults);
+  document.getElementById("generatePresets")?.addEventListener("click", () => {
+    invalidateResults();
+    generatePresets();
+  });
   document.getElementById("compareScenarios")?.addEventListener("click",()=>{
     hideError();
-    const cost=number(document.getElementById("annualPeopleCost")?.value);
-    const currency=document.getElementById("scenarioCurrency")?.value || "INR";
-    const outcome=compare(values(),cost,currency);
-    if(outcome.error){showError(outcome.error);results.hidden=true;return;}
+    const outcome = compare(values(), null, financeCurrency.value);
+    if (outcome.error) { showError(outcome.error); invalidateResults(); return; }
+    const rawFinance = {currency:financeCurrency.value, locale:financeLocale.value};
+    for (const [field, [id]] of Object.entries(FINANCE_FIELDS)) {
+      const input = document.getElementById(id);
+      rawFinance[field] = input.validity.badInput ? NaN : input.value;
+    }
+    const finance = compareFinance(outcome.facts, rawFinance);
+    if (finance.error) { financeInputs.open = true; showError(finance.error); invalidateResults(); return; }
+    renderFinance(finance);
     render(outcome);
   });
 

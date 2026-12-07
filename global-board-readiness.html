@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board Readiness &amp; Benchmarks | GrowWithHR</title>
+  <meta name="description" content="Prepare a people-governance brief for a board discussion or compare an organization metric with a reference you provide. Available across markets.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261207-board-readiness">
+  <link rel="stylesheet" href="css/global-board-readiness.css?v=20261207">
+  <script src="js/site-shell.js?v=20261207-roadmap-navigation" defer></script>
+  <script src="js/global-board-readiness.js?v=20261207" defer></script>
+</head>
+<body class="global-board-page" data-active-nav="analyze" data-private-planning>
+  <main class="gbr-shell" id="main-content">
+    <a class="gbr-skip" href="#boardTitle">Skip to the board and benchmark tools</a>
+    <p id="gbrLoadWarning" class="gbr-notice">These local tools need JavaScript. No data can be submitted without it.</p>
+    <header class="gbr-hero">
+      <p class="gbr-kicker">GrowWithHR · Global tools</p>
+      <h1 id="boardTitle" tabindex="-1">Board Readiness &amp; Benchmarks</h1>
+      <p>Prepare evidence for an investor or board conversation, and compare a people metric with a reference you can explain.</p>
+      <div class="gbr-actions">
+        <a class="gbr-button" href="#board-check">Prepare a board brief</a>
+        <a class="gbr-text-link" href="#industry-comparisons">Compare a benchmark</a>
+      </div>
+    </header>
+    <aside class="gbr-notice" aria-label="Scope and privacy">
+      <p><strong>Available in any market.</strong> These are business planning tools, not legal readiness or certified due diligence. For a separate review of an Indian operation, use <a href="compliance-intelligence.html">India HR Compliance Readiness</a>.</p>
+      <p>Tool entries stay in this tab while you work. They are not saved or uploaded by GrowWithHR. Use organization-level facts only; avoid names, confidential files and employee records.</p>
+    </aside>
+
+    <section class="gbr-card" aria-labelledby="board-check">
+      <p class="gbr-kicker">01 · Board discussion</p>
+      <h2 id="board-check">What can you show the board?</h2>
+      <p>Mark each area as reviewed, flag any gaps, and keep short evidence notes. An unreviewed area stays open; it isn’t silently treated as complete.</p>
+      <form id="globalBoardForm" method="dialog" autocomplete="off">
+        <div class="gbr-grid">
+          <fieldset class="gbr-topic">
+            <legend>Critical-role backup</legend>
+            <label for="dependencies">Review status</label>
+            <select id="dependencies" name="dependencies">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="dependencies-note">Evidence or gap note</label>
+            <textarea id="dependencies-note" name="dependencies-note" rows="2" maxlength="240" aria-describedby="dependencies-hint"></textarea>
+            <small id="dependencies-hint">Example: Role coverage map or a tested handover.</small>
+          </fieldset>
+          <fieldset class="gbr-topic">
+            <legend>Succession planning</legend>
+            <label for="succession">Review status</label>
+            <select id="succession" name="succession">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="succession-note">Evidence or gap note</label>
+            <textarea id="succession-note" name="succession-note" rows="2" maxlength="240" aria-describedby="succession-hint"></textarea>
+            <small id="succession-hint">Example: Readiness criteria and a review date.</small>
+          </fieldset>
+          <fieldset class="gbr-topic">
+            <legend>Workforce cost and hiring plan</legend>
+            <label for="cost">Review status</label>
+            <select id="cost" name="cost">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="cost-note">Evidence or gap note</label>
+            <textarea id="cost-note" name="cost-note" rows="2" maxlength="240" aria-describedby="cost-hint"></textarea>
+            <small id="cost-hint">Example: Approved hiring plan and cost assumptions.</small>
+          </fieldset>
+          <fieldset class="gbr-topic">
+            <legend>Decision ownership and scale</legend>
+            <label for="scalability">Review status</label>
+            <select id="scalability" name="scalability">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="scalability-note">Evidence or gap note</label>
+            <textarea id="scalability-note" name="scalability-note" rows="2" maxlength="240" aria-describedby="scalability-hint"></textarea>
+            <small id="scalability-hint">Example: Decision owners and escalation routes.</small>
+          </fieldset>
+          <fieldset class="gbr-topic">
+            <legend>People documentation</legend>
+            <label for="records">Review status</label>
+            <select id="records" name="records">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="records-note">Evidence or gap note</label>
+            <textarea id="records-note" name="records-note" rows="2" maxlength="240" aria-describedby="records-hint"></textarea>
+            <small id="records-hint">Example: Documentation inventory and review owner.</small>
+          </fieldset>
+          <fieldset class="gbr-topic">
+            <legend>People governance and oversight</legend>
+            <label for="governance">Review status</label>
+            <select id="governance" name="governance">
+              <option value="unreviewed">Not reviewed</option>
+              <option value="gap">Gap identified</option>
+              <option value="evidence">Evidence recorded</option>
+            </select>
+            <label for="governance-note">Evidence or gap note</label>
+            <textarea id="governance-note" name="governance-note" rows="2" maxlength="240" aria-describedby="governance-hint"></textarea>
+            <small id="governance-hint">Example: Recent board review and dated action log.</small>
+          </fieldset>
+        </div>
+        <p class="gbr-error" id="globalBoardError" role="alert"></p>
+        <div class="gbr-actions">
+          <button class="gbr-button" type="submit" disabled>Generate board brief</button>
+          <button class="gbr-secondary" type="reset">Clear board inputs</button>
+        </div>
+      </form>
+      <section class="gbr-result" id="globalBoardResult" tabindex="-1" aria-labelledby="globalBoardResultTitle" hidden>
+        <h3 id="globalBoardResultTitle">Board discussion brief</h3>
+        <p id="globalBoardSummary"></p>
+        <ul id="globalBoardNotes"></ul>
+        <p>These are your notes, not an independent assessment. Check the contents before sharing.</p>
+        <button class="gbr-secondary" type="button" id="globalBoardDownload">Download text brief</button>
+      </section>
+    </section>
+
+    <section class="gbr-card" aria-labelledby="industry-comparisons">
+      <p class="gbr-kicker">02 · Industry comparisons</p>
+      <h2 id="industry-comparisons">Bring a benchmark you can substantiate</h2>
+      <p>Use a published industry reference, a reliable peer dataset, or your own past data. GrowWithHR doesn’t supply a default peer group or rate your performance.</p>
+      <form id="globalBenchmarkForm" method="dialog" autocomplete="off" novalidate>
+        <div class="gbr-grid">
+          <div class="gbr-wide">
+            <label for="boardMetric">Metric</label>
+            <select id="boardMetric" name="metric" aria-describedby="boardMetricDefinition">
+              <option value="">Choose a metric</option>
+              <option value="span">Employees per people manager</option>
+              <option value="attrition">Employee attrition (%)</option>
+              <option value="revenue">Revenue per employee</option>
+              <option value="peopleCost">People cost per employee</option>
+            </select>
+            <p id="boardMetricDefinition" role="status"></p>
+          </div>
+          <div id="boardCurrencyField" class="gbr-wide" hidden>
+            <label for="boardCurrency">Same currency for both values</label>
+            <select id="boardCurrency" name="currency"><option value="">Choose currency</option></select>
+          </div>
+          <div>
+            <label for="boardCompany">Your organization’s value</label>
+            <input id="boardCompany" name="company" type="text" inputmode="decimal" maxlength="24" required aria-describedby="benchmarkNumberHint">
+          </div>
+          <div>
+            <label for="boardReference">Reference value</label>
+            <input id="boardReference" name="reference" type="text" inputmode="decimal" maxlength="24" required aria-describedby="benchmarkNumberHint">
+          </div>
+          <p class="gbr-wide gbr-hint" id="benchmarkNumberHint">Enter values in full, without separators or currency symbols. Use a dot for decimals.</p>
+          <div>
+            <label for="boardSource">Source or publication title</label>
+            <input id="boardSource" name="source" maxlength="180" required placeholder="e.g., Annual People Survey, table 6">
+          </div>
+          <div>
+            <label for="boardScope">Peer scope</label>
+            <input id="boardScope" name="scope" maxlength="180" required placeholder="Industry, market, and company size">
+          </div>
+          <div>
+            <label for="boardPeriod">Reference period / date</label>
+            <input id="boardPeriod" name="period" maxlength="100" required placeholder="e.g., full year 2025">
+          </div>
+          <div>
+            <label for="boardLimitations">Comparison limitations</label>
+            <input id="boardLimitations" name="limitations" maxlength="240" required placeholder="e.g., Small sample; contractors excluded">
+          </div>
+          <label class="gbr-check gbr-wide"><input name="comparable" type="checkbox" required> I used comparable definitions, periods and units for both values.</label>
+        </div>
+        <p class="gbr-error" id="globalBenchmarkError" role="alert" tabindex="-1"></p>
+        <div class="gbr-actions">
+          <button class="gbr-button" type="submit" disabled>Compare values</button>
+          <button class="gbr-secondary" type="reset">Clear comparison</button>
+        </div>
+      </form>
+      <section class="gbr-result" id="globalBenchmarkResult" tabindex="-1" aria-labelledby="globalBenchmarkResultTitle" hidden>
+        <h3 id="globalBenchmarkResultTitle">Reference comparison</h3>
+        <ul id="globalBenchmarkNotes"></ul>
+        <p>Higher or lower is not inherently better. This comparison uses your inputs; it does not establish an industry percentile or verified benchmark.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
