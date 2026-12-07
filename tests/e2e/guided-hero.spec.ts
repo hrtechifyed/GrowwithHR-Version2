@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 
 for (const width of [320, 390, 1280]) {
   test(`guided homepage exposes three working paths at ${width}px`, async ({ page }) => {
