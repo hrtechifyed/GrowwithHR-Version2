@@ -85,6 +85,7 @@ test.describe("Analyze My Company", () => {
   test("requires only name and email at contact capture", async ({ page }) => {
     await seedSavedBriefing(page, 6);
     await page.goto("/analyze-company.html");
+    await page.locator("#indiaReviewScope").selectOption("india");
     await page.getByRole("button", { name: /Continue compliance review/ }).click();
 
     const founderLed = page.getByRole("radio", { name: /Founder-led/i });

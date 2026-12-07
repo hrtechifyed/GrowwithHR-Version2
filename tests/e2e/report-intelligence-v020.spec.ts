@@ -195,6 +195,7 @@ test.describe("v0.20 contextual report intelligence", () => {
         }, { key: ASSESSMENT_KEY });
 
         await page.goto("/compliance-intelligence.html", { waitUntil: "domcontentloaded" });
+        await page.locator("#indiaReviewScope").selectOption("india");
         await page.getByRole("button", { name: /Continue compliance review/ }).click();
 
         const section = page.locator('[data-industry-adaptive="manufacturing"]');
@@ -382,6 +383,7 @@ test.describe("Compliance workforce fact integrity", () => {
     });
 
     test("the live questionnaire leaves unreported contractor count and women employees unknown through the PDF", async ({ page }) => {
+        await page.locator("#indiaReviewScope").selectOption("india");
         await page.getByRole("button", { name: "Start compliance review", exact: true }).click();
         await page.locator("#companyName").fill("Juniper Kite QA Studio");
         await page.locator("#nature").fill("We build workforce planning software.");

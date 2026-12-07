@@ -4,7 +4,11 @@ import fs from "node:fs";
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const home = read("index.html");
-assert.match(home, /Before you approve <em>your next hire/i);
+assert.match(home, /Make your next <em>people decision/i);
+assert.match(home, /id="guided-global"[\s\S]*?href="founder-toolkit\.html"/);
+assert.match(home, /id="guided-india"[\s\S]*?href="compliance-intelligence\.html"/);
+assert.match(home, /id="guided-founder"[\s\S]*?href="#founder-decision-demo"/);
+assert.match(home, /Fictional example · 45 people/);
 assert.match(home, /Public source context/i);
 assert.match(home, /Evaluation criteria/i);
 assert.match(home, /Missing information stays visible/i);

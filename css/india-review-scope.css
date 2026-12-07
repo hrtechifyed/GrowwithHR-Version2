@@ -1,0 +1,28 @@
+.india-review-scope { display:grid; gap:.28rem; max-width: 36rem; margin-bottom:.8rem; color:#1c2a3b; }
+.india-review-scope h2, .india-review-scope p { margin:0; }
+.india-review-scope h2 { font-size:1.06rem; }
+.india-review-scope p, .india-review-scope a, .india-review-scope label { font-size:.88rem; line-height:1.35; }
+.india-review-scope label { font-weight:650; }
+.india-review-scope select { width:100%; min-height:44px; color:#102940; background:#fff; border:1px solid #64748b; border-radius:.5rem; padding: .35rem .55rem; }
+.india-review-scope a { color:#174371; text-decoration:underline; width:fit-content; }
+#startAssessment:disabled, #resumeAssessmentButton:disabled, #startAgainButton:disabled { opacity:.62; cursor:not-allowed; transform:none; }
+#indiaWorkspaceNotice { margin:0 0 .55rem; padding:.5rem .75rem; border-left:.25rem solid #d97706; background:#fff8e8; color:#243245; }
+.advisory-entry .india-review-scope { color:var(--text-primary,#fff7ed); }
+.advisory-entry .india-review-scope h2 { font-size:1rem; line-height:1.25; }
+.advisory-entry .india-review-scope a { color:#ffdc86; }
+.advisory-entry .india-review-scope label { color:var(--text-primary,#fff7ed); }
+
+/* On narrow phones the hero already labels India; reserve room for the primary action. */
+@media (max-width: 360px) {
+  .india-review-scope { gap: .2rem; margin-bottom: .45rem; }
+  .india-review-scope h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

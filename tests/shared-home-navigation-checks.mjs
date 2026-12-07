@@ -57,7 +57,7 @@ for (const file of pages) {
   assert.equal(nav.find('#siteNavLinks').children().length, 4, `${route}: only four top-level destinations`);
   assert.ok(nav.find('#siteAnalyzeMenu').is('[hidden]'), 'Closed disclosures must not expose focusable content.');
   assert.ok(nav.find('#siteMoreMenu').is('[hidden]'), 'Closed disclosures must not expose focusable content.');
-  assert.equal(nav.find('#siteAnalyzeMenu a').length, 2, `${route}: Analyze must expose only Organization & Growth and HR Compliance Readiness`);
+  assert.equal(nav.find('#siteAnalyzeMenu a').length, 3, `${route}: Analyze must expose two assessments and the toolkit`);
   assert.equal(nav.find('a[data-nav-key="sample"]').attr('href'), 'sample-reports.html', `${route}: Samples remain directly accessible`);
   const moreLabels = nav.find('#siteMoreMenu a').map((_index, element) => $(element).text()).get();
   assert.deepEqual(moreLabels, ['About', 'Security & Data', 'Privacy', 'Terms', 'Sources & Methodology'], `${route}: More must stay focused on five trust links`);

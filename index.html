@@ -14,9 +14,11 @@
   <meta name="growwithhr-legacy-roadmap-labels" content="Talent Intelligence; Leadership Intelligence; Performance Intelligence; Learning Intelligence; Rewards Intelligence; Company Coach">
   <link rel="stylesheet" href="styles.css?v=20260915-product-led-v1">
   <link rel="stylesheet" href="css/35-homepage-product-led-release.css?v=20260915-product-led-v1">
-  <link rel="stylesheet" href="css/43-founder-decision-demo.css?v=20261206-founder-demo-v1">
+  <link rel="stylesheet" href="css/43-founder-decision-demo.css?v=20261207-product-palette">
+  <link rel="stylesheet" href="css/46-guided-hero.css?v=20261207-guided-hero-state">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="js/site-shell.js?v=20261206-founder-navigation" defer></script>
+  <script src="js/site-shell.js?v=20261207-public-help-navigation" defer></script>
+  <script src="js/guided-hero.js?v=20261207-guided-hero-state" defer></script>
   <script src="js/founder-decision-demo.js?v=20261206-founder-demo-v1" defer></script>
 </head>
 <body class="home-page" data-active-nav="platform">
@@ -24,22 +26,56 @@
   <section class="fd-hero" aria-labelledby="homeTitle">
     <div class="fd-shell fd-hero-grid">
       <div class="fd-hero-copy">
-        <p class="fd-eyebrow"><span></span> Decision support for growing Indian teams</p>
-        <h1 id="homeTitle">Before you approve <em>your next hire.</em></h1>
-        <p class="fd-lead">Find out whether you need more people or clearer ownership. Compare three ways to solve the bottleneck before adding headcount.</p>
+        <p class="fd-eyebrow"><span></span> Decision tools for growing teams</p>
+        <h1 id="homeTitle">Make your next <em>people decision.</em></h1>
+        <p class="fd-lead">Plan how your team should work as you grow. Explore global organization tools, India HR compliance, or try a founder decision with a sample company.</p>
         <div class="fd-actions">
-          <a class="fd-button" href="#founder-decision-demo">Try the founder demo <span aria-hidden="true">↓</span></a>
+          <a class="fd-button" href="organization-intelligence.html">Start Organization &amp; Growth <span aria-hidden="true">→</span></a>
+          <a class="fd-subtle" href="#founder-decision-demo">Try the founder demo <span aria-hidden="true">↓</span></a>
           <a class="fd-subtle" href="sample-reports.html">View sample reports</a>
         </div>
         <p class="fd-note">Free to try · No sign-in · No employee data needed</p>
       </div>
-      <aside class="fd-hero-card" data-testid="home-product-preview" aria-label="Illustrative founder decision brief">
-        <div class="fd-card-meta"><span>Sample decision brief</span><span class="fd-chip">Fictional example</span></div>
-        <p class="fd-hero-question">Hire a manager or unblock approvals?</p>
-        <div class="fd-hero-example"><span aria-hidden="true">01</span><div><strong>What’s holding up work?</strong><p>Routine approvals wait for the founder, even with a team lead in place.</p></div></div>
-        <div class="fd-hero-example"><span aria-hidden="true">02</span><div><strong>What would we try first?</strong><p>Give the lead authority over routine decisions for two weeks.</p></div></div>
-        <div class="fd-card-bottom">45 people <span></span> Bengaluru <span></span> B2B software</div>
-      </aside>
+      <div class="fd-hero-card guided-hero" data-testid="home-product-preview" aria-label="GrowWithHR guided starting points" data-guided-hero>
+        <div class="guided-hero-header">
+          <p class="fd-kicker">Choose your starting point</p>
+        </div>
+        <div class="guided-hero-tabs" aria-label="What would you like to explore?" hidden>
+          <button type="button" id="guided-global-tab" data-controls="guided-global">Global tools</button>
+          <button type="button" id="guided-india-tab" data-controls="guided-india">India compliance</button>
+          <button type="button" id="guided-founder-tab" data-controls="guided-founder">Founder demo</button>
+        </div>
+        <div class="guided-hero-panels">
+          <section class="guided-hero-panel" id="guided-global">
+            <p class="guided-hero-tag">Organization &amp; growth</p>
+            <h2>Where is growth putting pressure on your team?</h2>
+            <p>Start with your reporting lines, manager capacity and how decisions get made. Then explore the tools that fit your question.</p>
+            <ul class="guided-hero-points" aria-label="Decision tools">
+              <li>Strategy to roles</li><li>Design a team</li><li>Board readiness</li>
+            </ul>
+            <a class="fd-button" href="organization-intelligence.html">Open Organization &amp; Growth <span aria-hidden="true">→</span></a>
+            <a class="fd-subtle" href="founder-toolkit.html">Explore the global toolkit <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="guided-hero-panel" id="guided-india">
+            <p class="guided-hero-tag">India HR compliance</p>
+            <h2>What deserves a closer look before you scale?</h2>
+            <p>Review the obligations that may be relevant to your workforce and locations. See the source and what you still need to confirm.</p>
+            <ul class="guided-hero-points" aria-label="What to review">
+              <li>Workforce facts</li><li>Review triggers</li><li>Official sources</li>
+            </ul>
+            <a class="fd-button" href="compliance-intelligence.html">Start India compliance review <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="guided-hero-panel" id="guided-founder">
+            <p class="guided-hero-tag">Fictional example · 45 people</p>
+            <h2>Hire a manager or unblock approvals?</h2>
+            <p>Change the assumptions, compare hiring, promotion and delegation, and take away a one-page decision brief.</p>
+            <ul class="guided-hero-points" aria-label="Options to compare">
+              <li>Hire a manager</li><li>Promote a lead</li><li>Delegate approvals</li>
+            </ul>
+            <a class="fd-button" href="#founder-decision-demo">Compare hiring options <span aria-hidden="true">↓</span></a>
+          </section>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -123,6 +159,7 @@
               <textarea id="fd-brief-text" rows="6" readonly></textarea>
             </div>
             <p class="fd-note">Illustrative planning guidance, not a benchmark or an employment decision.</p>
+            <a class="fd-subtle" href="decision-review.html">Use this process on your own decision <span aria-hidden="true">→</span></a><br>
             <a class="fd-subtle" href="founding-beta.html?intent=founder-decision-review#betaRequest">Ask about a Founder Decision Review <span aria-hidden="true">→</span></a>
             <p class="fd-note">Pilot fees discussed first. No online checkout.</p>
           </section>
@@ -137,7 +174,7 @@
       <header class="fd-section-head"><p class="fd-eyebrow">Go deeper</p><h2 id="productsTitle">Two assessments when you need more context.</h2></header>
       <div class="fd-capabilities" data-testid="home-capabilities-stack">
         <article class="ph-product-card fd-capability"><p class="fd-kicker">Organization Structure &amp; Growth</p><h3>Where will growth strain the team?</h3><p>Check management capacity, reporting layers, decision ownership and founder dependence.</p><a class="fd-subtle" href="organization-intelligence.html">Analyze Organization &amp; Growth <span aria-hidden="true">→</span></a></article>
-        <article class="ph-product-card fd-capability"><p class="fd-kicker">HR Compliance Readiness</p><h3>What needs a compliance review?</h3><p>See the areas to check, which facts are missing, and the sources behind the findings.</p><a class="fd-subtle" href="compliance-intelligence.html">Review Compliance Readiness <span aria-hidden="true">→</span></a></article>
+        <article class="ph-product-card fd-capability"><p class="fd-kicker">HR Compliance Readiness · India only</p><h3>What needs a compliance review?</h3><p>For India operations, see the areas to check, which facts are missing, and the sources behind the findings.</p><a class="fd-subtle" href="compliance-intelligence.html">Review Compliance Readiness <span aria-hidden="true">→</span></a></article>
       </div>
     </div>
   </section>
@@ -150,7 +187,7 @@
       <article class="ph-step"><strong>03 · Review and act</strong><p>Choose what to check or do next.</p></article>
     </div>
     <div class="fd-evidence" data-testid="home-report-preview">
-      <div><h3>What you’ll see in a report</h3><p>No arbitrary scores. Findings such as <strong>Review may be required</strong> or <strong>Constraint identified</strong> come with the reasoning.</p><a class="fd-subtle" href="sample-reports.html">See recommendations in a sample report <span aria-hidden="true">→</span></a></div>
+      <div><h3>What you’ll see in a report</h3><p>No arbitrary scores. Findings such as <strong>Review may be required</strong> or <strong>Constraint identified</strong> come with the reasoning.</p><a class="fd-subtle" href="sample-reports.html">See recommendations in a sample report <span aria-hidden="true">→</span></a> · <a class="fd-subtle" href="founder-toolkit.html">Explore the Founder &amp; Leader Toolkit <span aria-hidden="true">→</span></a></div>
       <ul><li>Company information</li><li>Evaluation criteria</li><li>Public source context</li><li>Missing information stays visible</li></ul>
     </div>
   </div></section>

@@ -76,6 +76,7 @@ test.describe(
                 await page.goto("/analyze-company.html?engine=compliance");
                 await waitForAssessmentGuard(page);
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page.getByRole(
                     "button",
                     { name: "Start compliance review" }
@@ -138,6 +139,7 @@ test.describe(
                 await page.goto("/analyze-company.html?engine=compliance");
                 await waitForAssessmentGuard(page);
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page.getByRole(
                     "button",
                     { name: "Start compliance review" }

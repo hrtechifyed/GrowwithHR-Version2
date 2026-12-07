@@ -79,6 +79,7 @@ test.describe(
                     }
                 );
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page
                     .getByRole(
                         "button",
@@ -197,6 +198,7 @@ test.describe(
                     }
                 );
 
+                await page.locator("#indiaReviewScope").selectOption("india");
                 await page.getByRole("button", { name: "Start compliance review" }).click();
 
                 const industry = page.locator("#industry");

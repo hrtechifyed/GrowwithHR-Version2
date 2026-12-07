@@ -9,11 +9,12 @@
     "use strict";
 
     const THEME_VERSION = "20260915-application-audit";
-    const NAV_VERSION = "20261206-founder-navigation";
+    const NAV_VERSION = "20261207-roadmap-navigation";
 
     const ANALYZE_ITEMS = Object.freeze([
         { key: "organization", label: "Organization & Growth", href: "organization-intelligence.html" },
-        { key: "compliance", label: "HR Compliance Readiness", href: "compliance-intelligence.html" }
+        { key: "compliance", label: "HR Compliance Readiness", href: "compliance-intelligence.html", scope: "India only" },
+        { key: "toolkit", label: "Founder & Leader Toolkit", href: "founder-toolkit.html" }
     ]);
 
     const NAV_ITEMS = Object.freeze([
@@ -85,6 +86,11 @@
         if (currentFileName() === "index.html") return "home";
         const activeByFile = {
             "intelligence-hub.html": "analyze",
+            "founder-toolkit.html": "analyze",
+            "decision-review.html": "analyze",
+            "global-strategy.html": "analyze",
+            "global-work-design.html": "analyze",
+            "global-board-readiness.html": "analyze",
             "organization-intelligence.html": "analyze",
             "organization-structure-report.html": "analyze",
             "compliance-intelligence.html": "analyze",
@@ -129,7 +135,8 @@
     }
 
     function menuItemMarkup(item, prefix) {
-        return `<a href="${escapeHtml(withRoot(prefix, item.href))}" data-analysis-key="${escapeHtml(item.key || "")}">${escapeHtml(item.label)}</a>`;
+        const scopeId = item.scope ? `tool-scope-${item.key}` : "";
+        return `<a href="${escapeHtml(withRoot(prefix, item.href))}" data-analysis-key="${escapeHtml(item.key || "")}" ${scopeId ? `aria-describedby="${scopeId}"` : ""}>${escapeHtml(item.label)}${scopeId ? ` <small id="${scopeId}" aria-hidden="true" class="site-nav-scope">${escapeHtml(item.scope)}</small>` : ""}</a>`;
     }
 
     function moreItemMarkup(item, prefix) {
@@ -422,6 +429,33 @@
         }
     }
 
+    const SITE_HELP_VERSION = "20261207-public-help";
+    const SITE_HELP_PAGES = new Set([
+        "index.html", "founder-toolkit.html", "sample-reports.html",
+        "more-info.html", "official-resources.html"
+    ]);
+
+    function bootstrapPublicSiteHelp(prefix) {
+        if (!SITE_HELP_PAGES.has(currentFileName()) ||
+            document.body.hasAttribute("data-private-planning") ||
+            document.querySelector("script[data-growwithhr-site-help]")) return;
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = withRoot(prefix, `css/site-help.css?v=${SITE_HELP_VERSION}`);
+        const script = document.createElement("script");
+        script.dataset.growwithhrSiteHelp = "";
+        script.src = withRoot(prefix, `js/site-help.js?v=${SITE_HELP_VERSION}`);
+        let stylesReady = false;
+        let scriptReady = false;
+        const mount = () => {
+            if (stylesReady && scriptReady) window.GrowWithHRSiteHelp?.mount?.({ rootPrefix: prefix });
+        };
+        css.addEventListener("load", () => { stylesReady = true; mount(); }, { once: true });
+        script.addEventListener("load", () => { scriptReady = true; mount(); }, { once: true });
+        document.head.appendChild(css);
+        document.head.appendChild(script);
+    }
+
     function removeHomepageTriggerStrip() {
         document.querySelectorAll(".buyer-value-strip").forEach((item) => item.remove());
     }
@@ -444,7 +478,8 @@
         bootstrapHomepageIntelligenceGraph();
         bootstrapUiPolish();
         bootstrapCompanyIntelligence(prefix);
-        bootstrapProductMeasurement(prefix);
+        bootstrapPublicSiteHelp(prefix);
+        if (!document.body.hasAttribute("data-private-planning")) bootstrapProductMeasurement(prefix);
         window.addEventListener("resize", updatePageOffsets);
     }
 

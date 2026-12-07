@@ -1,0 +1,29 @@
+.gwh-policy {max-width:56rem;margin:0 auto;padding:clamp(1rem,3vw,2.5rem);display:grid;gap:1rem;color:#14273c}
+.gwh-policy h1,.gwh-policy h2,.gwh-policy p {margin:0 0 .55rem;overflow-wrap:anywhere}
+.gwh-policy h1 {font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.08}
+.gwh-policy h2 {font-size:1.18rem}
+.gwh-policy h2 small,.gwh-policy-kicker {font-size:.88rem;font-weight:750;color:#34547a}
+.gwh-policy-note {background:#eff6fb;border-left:.25rem solid #355b81;padding:.75rem;border-radius:.25rem}
+.gwh-policy form {display:grid;gap:.9rem}
+.gwh-policy-card {padding:1rem;border:1px solid #c8d5e1;border-radius:.85rem;background:#fff;min-width:0}
+.gwh-policy-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.gwh-policy label {display:block;min-width:0;margin:.5rem 0;font-weight:650}
+.gwh-policy :is(input:not([type=checkbox]),textarea,select) {display:block;width:100%;min-width:0;min-height:44px;font:inherit;color:#14273c;background:#fff;border:1px solid #64748b;border-radius:.45rem;padding:.55rem;margin-top:.2rem}
+.gwh-policy textarea {resize:vertical}
+.gwh-policy fieldset {min-width:0;margin-top:.9rem;border:1px solid #c8d5e1;border-radius:.5rem;padding:.75rem}
+.gwh-policy legend {font-weight:750}
+.gwh-policy fieldset label {display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:500}
+.gwh-policy fieldset input {width:1.18rem;height:1.18rem;flex-shrink:0}
+.gwh-policy a {color:#174371;text-decoration:underline;overflow-wrap:anywhere}
+.gwh-policy-actions {display:flex;flex-wrap:wrap;gap:.55rem}
+.gwh-policy button {min-height:44px;background:#163c64;color:#fff;border:1px solid #163c64;border-radius:.5rem;padding:.55rem .95rem;font:inherit;font-weight:700;cursor:pointer}
+.gwh-policy button[type=reset] {background:#fff;color:#163c64}
+.gwh-policy :focus-visible {outline:3px solid #914000;outline-offset:3px}
+.gwh-policy pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f9;padding:.8rem;border-radius:.5rem;margin:.55rem 0 1rem}
+.gwh-policy [hidden] {display:none!important}
+@media(max-width:580px) { .gwh-policy-grid {grid-template-columns:minmax(0,1fr)} }
+.gwh-policy > header {color:#fff5e7}
+.gwh-policy > header .gwh-policy-kicker {color:#ffdc86}
+.gwh-policy > header .gwh-policy-note {color:#14273c}
+.gwh-policy .gwh-policy-card :is(h2,legend,label,p) {color:#14273c}
+body.gwh-policy-page .gwh-policy :is(input:not([type=checkbox]),textarea,select) {color:#14273c;background:#fff;border-color:#64748b}

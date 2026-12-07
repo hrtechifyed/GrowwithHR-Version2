@@ -1,0 +1,45 @@
+name: GrowWithHR Roadmap Release
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growwithhr-roadmap-release-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-contracts:
+    name: Release and jurisdiction contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - run: npm install --no-audit --no-fund
+      - run: npm run test:release
+      - name: New toolkit unit tests
+        run: npm run test:toolkit
+  browser:
+    name: Browser release tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund @playwright/test
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Full Chromium acceptance
+        run: npx playwright test --project=chromium --retries=0 --reporter=github
+      - name: iPhone WebKit toolkit acceptance
+        run: npx playwright test -c playwright.toolkit.config.ts --retries=0 --reporter=github

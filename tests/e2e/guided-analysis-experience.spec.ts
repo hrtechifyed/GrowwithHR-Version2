@@ -42,7 +42,7 @@ test.describe("Guided analysis experiences", () => {
     await expect(page.getByRole("heading", { name: "Two assessments when you need more context." })).toBeVisible();
     await expect(page.getByText("Decision Scenario Studio")).toHaveCount(0);
     await page.getByRole("button", { name: /Analyze/i }).click();
-    await expect(page.locator("#siteAnalyzeMenu a")).toHaveCount(2);
+    await expect(page.locator("#siteAnalyzeMenu a")).toHaveCount(3);
     await expect(page.getByRole("link", { name: "Model a Decision", exact: true })).toHaveCount(0);
   });
 });

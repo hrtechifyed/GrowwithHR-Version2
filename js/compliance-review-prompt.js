@@ -13,8 +13,8 @@ export function render(host, workspace) {
     section.className = "gwh-review-optin";
     section.dataset.reportId = workspace.reportId;
     section.innerHTML = `
-        <h3>Would you like reminders based on your latest HR Compliance Readiness assessment?</h3>
-        <p>Get a reminder to review relevant compliance areas, confirm missing information and reassess when your business changes. These are <strong>review reminders, not statutory deadline alerts.</strong></p>
+        <h3>Would you like reminders based on your latest India HR Compliance Readiness assessment?</h3>
+        <p>Get a reminder to review relevant India compliance areas, confirm missing information and reassess when your business changes. These are <strong>review reminders, not statutory deadline alerts.</strong></p>
         <div class="gwh-review-choice">
           <button type="button" data-action="no">No, thanks</button>
           <button type="button" data-action="yes">Yes, set up reminders</button>

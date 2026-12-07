@@ -74,3 +74,13 @@ body.has-site-shell .site-nav-more__menu[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
     body.has-site-shell .site-nav-glass .site-nav-links { transition: none; }
 }
+
+.site-nav-scope {
+    display: inline-block;
+    margin-inline-start: .3rem;
+    padding: .1rem .4rem;
+    border: 1px solid currentColor;
+    border-radius: .35rem;
+    font-size: .72rem;
+    white-space: nowrap;
+}

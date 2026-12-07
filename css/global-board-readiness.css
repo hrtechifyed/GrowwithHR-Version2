@@ -1,0 +1,67 @@
+.global-board-page { background: #faf8f3; }
+.gbr-shell {
+  --gbr-ink: #251e17;
+  --gbr-muted: #584b40;
+  --gbr-surface: #fffdf9;
+  --gbr-border: #d8cbbc;
+  --gbr-accent: #793615;
+  --gbr-light: #fff2d9;
+  width: min(1080px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 64px) 0 72px;
+  color: var(--gbr-ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.gbr-shell .gbr-skip { position: absolute; inset-inline-start: 18px; top: 10px; z-index: 2000; background: #fff; color: #251e17; padding: 10px; transform: translateY(-200%); }
+.gbr-shell .gbr-skip:focus { transform: none; }
+.gbr-shell button:disabled { opacity: .6; cursor: not-allowed; }
+.gbr-shell [hidden] { display: none !important; }
+.gbr-shell h1, .gbr-shell h2, .gbr-shell h3 {
+  margin: .25em 0 .5em;
+  color: var(--gbr-ink);
+  font-weight: 740;
+  letter-spacing: -.024em;
+  line-height: 1.14;
+}
+.gbr-shell h1 { font-size: clamp(2.28rem, 6vw, 4rem); max-width: 19ch; }
+.gbr-shell h2 { font-size: clamp(1.45rem, 4vw, 2.22rem); scroll-margin-top: 110px; }
+.gbr-shell h3 { font-size: 1.3rem; }
+.gbr-shell p { margin: 0 0 .74rem; color: var(--gbr-muted); }
+.gbr-shell p:last-child { margin-bottom: 0; }
+.gbr-hero, .gbr-notice, .gbr-card { margin-bottom: clamp(18px, 4vw, 30px); border: 1px solid var(--gbr-border); border-radius: 16px; }
+.gbr-hero { padding: clamp(20px, 6vw, 70px); background: linear-gradient(125deg, #fff8e8, #f7e6c7); }
+.gbr-hero p:not(.gbr-kicker) { max-width: 63ch; font-size: 1.12rem; }
+.gbr-notice, .gbr-card { padding: clamp(15px, 4vw, 35px); background: var(--gbr-surface); }
+.gbr-notice { border-inline-start: 4px solid var(--gbr-accent); }
+.gbr-shell .gbr-kicker { margin-bottom: .4rem; color: var(--gbr-accent); font-size: .84rem; font-weight: 780; letter-spacing: .07em; text-transform: uppercase; }
+.gbr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 21px 0 9px; }
+.gbr-wide { grid-column: 1 / -1; }
+.gbr-topic { min-inline-size: 0; margin: 0; padding: 13px; border: 1px solid var(--gbr-border); background: #fffaf1; border-radius: 12px; }
+.gbr-topic legend { padding: 0 4px; color: var(--gbr-ink); font-weight: 720; }
+.gbr-shell label { display: block; margin: 0 0 3px; font-weight: 650; color: var(--gbr-ink); }
+.gbr-shell input:not([type="checkbox"]), .gbr-shell select, .gbr-shell textarea {
+  display: block; width: 100%; min-height: 44px; min-width: 0; box-sizing: border-box; margin-bottom: 8px;
+  padding: 8px 10px; background: #fff; color: var(--gbr-ink); border: 1px solid #887767; border-radius: 7px;
+  font: inherit;
+}
+.gbr-shell input::placeholder { color: #5b5146; }
+.gbr-shell textarea { resize: vertical; }
+.gbr-shell small, .gbr-shell .gbr-hint { color: var(--gbr-muted); font-size: .88rem; }
+.gbr-shell .gbr-check { display: flex; align-items: baseline; gap: 8px; cursor: pointer; min-height: 44px; }
+.gbr-shell .gbr-check input { flex: none; accent-color: var(--gbr-accent); }
+.gbr-shell a { color: var(--gbr-accent); text-underline-offset: .16em; }
+.gbr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 13px; }
+.gbr-button, .gbr-secondary { border-radius: 8px; min-height: 44px; padding: 8px 13px; border: 1px solid var(--gbr-accent); font: inherit; font-weight: 720; cursor: pointer; }
+.gbr-shell .gbr-button { display: inline-flex; align-items: center; background: var(--gbr-accent); color: #fff; text-decoration: none; box-sizing: border-box; }
+.gbr-secondary { background: transparent; color: var(--gbr-accent); }
+.gbr-shell :focus-visible { outline: 3px solid #2e6473; outline-offset: 3px; }
+.gbr-shell .gbr-error { color: #8c2424; font-weight: 660; }
+.gbr-shell .gbr-error:empty { margin: 0; }
+.gbr-result { padding: 16px; margin-top: 20px; background: var(--gbr-light); border: 1px solid var(--gbr-border); border-radius: 10px; }
+.gbr-result ul { margin: .85rem 0; padding-inline-start: 1.25rem; }
+.gbr-result li { margin-bottom: .55rem; }
+.gbr-result li p { margin: 0; }
+@media (max-width: 650px) {
+  .gbr-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}

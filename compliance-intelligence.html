@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>HR Compliance Readiness | GrowWithHR by HRTechify</title>
+    <title>HR Compliance Readiness for India | GrowWithHR by HRTechify</title>
   <link rel="canonical" href="https://hrtechifyed.github.io/GrowwithHR-Version2/compliance-intelligence.html">
     
     <meta
@@ -32,8 +32,10 @@
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="js/site-shell.js?v=20261206-founder-navigation" defer></script>
+  <script src="js/site-shell.js?v=20261207-roadmap-navigation" defer></script>
   <link rel="stylesheet" href="css/44-founder-page-layouts.css?v=20261206-founder-flow">
+  <link rel="stylesheet" href="css/india-review-scope.css?v=2">
+  <script src="js/india-review-scope.js?v=1" defer></script>
 </head>
 
 <body
@@ -61,10 +63,25 @@
 
     <header class="analysis-product-hero analysis-product-hero--compliance">
         <div class="analysis-product-hero__copy">
-            <div class="analysis-product-kicker">GrowWithHR · HR Compliance Readiness</div>
+            <div class="analysis-product-kicker">GrowWithHR · India only</div>
             <h1 id="entryTitle">See what needs attention <span>before it becomes a compliance problem.</span></h1>
-            <p>Answer a guided set of company questions. GrowWithHR shows which areas may need review, what information is missing, and the source and rule behind each finding.</p>
+            <p>Find what may need review, which facts are missing and why.</p>
             <div class="advisory-entry__action-deck">
+      <section class="india-review-scope" aria-labelledby="indiaReviewHeading">
+        <h2 id="indiaReviewHeading">India operations only</h2>
+        <label for="indiaReviewScope">Which operations are you reviewing?</label>
+        <select id="indiaReviewScope" autocomplete="off" aria-describedby="indiaReviewStatus">
+          <option value="">Choose scope</option>
+          <option value="india">India operations only</option>
+          <option value="mixed">India operations within a multi-country company</option>
+          <option value="outside">Operations outside India</option>
+          <option value="unknown">Not sure</option>
+        </select>
+        <p id="indiaReviewStatus" role="status">Choose an India scope to start or resume.</p>
+        <a href="founder-toolkit.html" id="indiaReviewGlobal" hidden>See tools for all leaders and founders</a>
+        <a href="policy-review.html">Prepare a policy for review</a>
+      </section>
+
 
                 <!-- First-time visitor state -->
                 <div
@@ -72,7 +89,7 @@
                     class="advisory-entry__actions">
 
                     <button
-                        id="startAssessment"
+                        id="startAssessment" disabled aria-describedby="indiaReviewStatus"
                         class="advisory-primary-button advisory-primary-button--large"
                         type="button"
                         data-testid="begin-executive-assessment">
@@ -120,7 +137,7 @@
                         class="advisory-entry__actions advisory-entry__actions--resume">
 
                         <button
-                            id="resumeAssessmentButton"
+                            id="resumeAssessmentButton" disabled aria-describedby="indiaReviewStatus"
                             class="advisory-primary-button advisory-primary-button--large"
                             type="button">
 
@@ -132,7 +149,7 @@
                         </button>
 
                         <button
-                            id="startAgainButton"
+                            id="startAgainButton" disabled aria-describedby="indiaReviewStatus"
                             class="advisory-secondary-button advisory-secondary-button--large"
                             type="button">
                             Start again

@@ -61,6 +61,7 @@ test.describe("Dedicated Compliance entry", () => {
     await expect(page.getByRole("button", { name: "Start compliance review" })).toBeVisible();
     await expect(page.getByRole("link", { name: "View sample report" })).toHaveAttribute("href", "sample-advisory-report.html");
 
+    await page.locator("#indiaReviewScope").selectOption("india");
     await page.getByRole("button", { name: "Start compliance review" }).click();
     await expect(page.locator("#landingScreen")).toBeHidden();
     await expect(page.locator("#conversationWorkspace")).toBeVisible();

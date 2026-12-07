@@ -1,12 +1,21 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('advisory assessment shared stage', () => {
-  test('begin shows one-line welcome and one question', async ({ page }) => {
+  test('starts one assessment question after confirming the India scope', async ({ page }) => {
     await page.goto('/analyze-company.html?e2e=1');
-    await page.getByTestId('begin-executive-assessment').click();
-    await expect(page.getByText("Welcome to HRTechify — let's begin your Executive Advisory assessment.")).toBeVisible();
-    await expect(page.getByTestId('assessment-question-card')).toBeVisible();
-    const titles = await page.locator('#questionTitle').count();
-    expect(titles).toBe(1);
+
+    const start = page.getByTestId('begin-executive-assessment');
+    await expect(start).toBeDisabled();
+    await page.locator('#indiaReviewScope').selectOption('india');
+    await expect(start).toBeEnabled();
+    await start.click();
+
+    await expect(page.locator('#landingScreen')).toBeHidden();
+    await expect(page.locator('#conversationWorkspace')).toBeVisible();
+    const question = page.locator('#storyForm');
+    await expect(question).toHaveCount(1);
+    await expect(question).toBeVisible();
+    await expect(page.locator('#companyName')).toBeVisible();
+    await expect(page.locator('#nextButton')).toBeVisible();
   });
 });

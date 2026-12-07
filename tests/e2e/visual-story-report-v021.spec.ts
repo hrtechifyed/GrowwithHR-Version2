@@ -65,6 +65,7 @@ test.describe("founder-demo visual story and report", () => {
     });
 
     test("turns the first story into concise cards with plain disclosure markers", async ({ page }) => {
+        await page.locator("#indiaReviewScope").selectOption("india");
         await page.getByTestId("begin-executive-assessment").click();
         await expect(page.locator("#stepTitle .advisory-visible-step-title")).toHaveText("Tell us the essentials.");
         await expect(page.locator("#stepDescription")).toHaveText("Three quick answers about the organisation.");
@@ -82,6 +83,7 @@ test.describe("founder-demo visual story and report", () => {
     });
 
     test("explains what the previous chapter clarified before the next chapter", async ({ page }) => {
+        await page.locator("#indiaReviewScope").selectOption("india");
         await page.getByTestId("begin-executive-assessment").click();
         await page.evaluate(() => {
             const app = (window as Window & { executiveAssessment?: { showMoment?: (moment: number) => void } }).executiveAssessment;
