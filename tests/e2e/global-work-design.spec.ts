@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 
 const path = "/global-work-design.html";
 test.beforeEach(async ({ page }) => {

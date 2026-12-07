@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 
 const storageKey = "growwithhr.global-strategy.baseline.v1";
 const url = "./global-strategy.html";

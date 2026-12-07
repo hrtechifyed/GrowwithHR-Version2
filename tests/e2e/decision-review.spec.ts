@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 import { readFile } from "node:fs/promises";
 
 const key = "growwithhr.decision-review.v1";

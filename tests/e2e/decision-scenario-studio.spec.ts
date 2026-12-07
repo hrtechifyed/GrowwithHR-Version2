@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 
 test('Decision Scenario Studio generates editable scenarios and compares them', async ({ page }) => {
   await page.goto('/decision-scenario-studio.html');

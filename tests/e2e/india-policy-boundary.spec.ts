@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 import fs from "node:fs/promises";
 
 for (const route of ["/compliance-intelligence.html", "/analyze-company.html?engine=compliance"]) {

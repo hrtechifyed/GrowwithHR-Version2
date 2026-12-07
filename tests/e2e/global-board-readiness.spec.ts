@@ -1,4 +1,7 @@
 import { devices, expect, test, type Page } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 import { readFile } from "node:fs/promises";
 
 test.use({ locale: "en-US" });

@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { blockThirdPartyAssets } from "./first-party-only";
+
+test.beforeEach(async ({ page, baseURL }) => blockThirdPartyAssets(page, baseURL));
 
 test("desktop navigation identifies India-specific compliance without crowding the top level", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });

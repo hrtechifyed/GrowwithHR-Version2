@@ -3,7 +3,8 @@ import base from "./playwright.config";
 
 export default defineConfig({
     ...base,
-    testMatch: /(?:founder-toolkit|decision-review|decision-scenario-studio|global-strategy|global-work-design|global-board-readiness|india-policy-boundary)\.spec\.ts$/,
+    testMatch: ["founder-toolkit", "decision-review", "decision-scenario-studio", "global-strategy",
+        "global-work-design", "global-board-readiness", "india-policy-boundary"].map(name => `**/${name}.spec.ts`),
     retries: 0,
     projects: [
         { name: "mobile-webkit", use: { ...devices["iPhone 13"], browserName: "webkit" } }
