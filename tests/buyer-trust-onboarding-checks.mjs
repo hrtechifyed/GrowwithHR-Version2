@@ -4,7 +4,10 @@ import fs from "node:fs";
 const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const home = read("index.html");
-assert.match(home, /Make your next <em>people decision/i);
+assert.match(home, /Hire a manager, promote a lead, <em>or delegate\?<\/em>/);
+assert.match(home, /Compare all three before adding headcount\./);
+assert.match(home, /rel="canonical" href="https:\/\/hrtechifyed\.github\.io\/GrowwithHR-Version2\/"/);
+assert.deepEqual([...home.slice(home.indexOf('<section class="fd-hero"'), home.indexOf('<section id="founder-decision-demo"')).matchAll(/class="fd-button" href="([^"]+)">([^<]+)/g)].map(([, href, label]) => [href, label.trim()]), [["#founder-decision-demo", "Try the founder demo"]]);
 assert.match(home, /id="guided-global"[\s\S]*?href="founder-toolkit\.html"/);
 assert.match(home, /id="guided-india"[\s\S]*?href="compliance-intelligence\.html"/);
 assert.match(home, /id="guided-founder"[\s\S]*?href="#founder-decision-demo"/);
