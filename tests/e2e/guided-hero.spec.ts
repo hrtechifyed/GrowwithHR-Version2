@@ -22,7 +22,8 @@ for (const width of [320, 390, 1280]) {
     await expect(art).toHaveAttribute("aria-hidden", "true");
     const globalDrawing = await art.innerHTML();
 
-    await expect(page.getByRole("link", { name: "Start Organization & Growth" })).toHaveAttribute("href", "organization-intelligence.html");
+    await expect(page.getByRole("link", { name: "Try the founder demo" })).toHaveAttribute("href", "#founder-decision-demo");
+    await expect(page.getByRole("tabpanel", { name: "Global tools" }).getByRole("link", { name: "Open Organization & Growth" })).toHaveAttribute("href", "organization-intelligence.html");
     await expect(page.getByRole("tabpanel", { name: "Global tools" }).getByRole("link", { name: "Explore the global toolkit" })).toHaveAttribute("href", "founder-toolkit.html");
 
     await globalTab.focus();
@@ -108,4 +109,31 @@ test("a direct demo link uses the shared product palette and highlights Founder 
   expect(colors.demoBg).toBe(colors.expected);
   expect(colors.homeBg).toBe(colors.demoBg);
   expect(colors.contrast).toBeGreaterThanOrEqual(4.5);
+});
+
+
+test("a static visit can compare options with the backend and APIs blocked", async ({ page }) => {
+  const apiCalls: string[] = [];
+  await page.route("**/*", route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.hostname === "growwithhr.onrender.com" || ["fetch", "xhr", "eventsource"].includes(request.resourceType()) || request.method() !== "GET") {
+      apiCalls.push(request.url());
+      return route.abort("blockedbyclient");
+    }
+    return route.fallback();
+  });
+  await page.goto("/index.html");
+  const hero = page.getByRole("region", { name: "Hire a manager, promote a lead, or delegate?" });
+  await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(hero.getByText("Compare all three before adding headcount.")).toBeVisible();
+  await expect(hero.locator(".fd-button:visible")).toHaveCount(1);
+  await hero.getByRole("link", { name: "Try the founder demo", exact: true }).click();
+  await expect(page).toHaveURL(/#founder-decision-demo$/);
+  const demo = page.locator("#founder-decision-demo");
+  await expect(demo.getByRole("heading", { name: "Delegate approvals first" })).toBeVisible();
+  await demo.getByLabel("Main bottleneck").selectOption({ label: "The team lacks coaching and manager capacity" });
+  await demo.getByRole("button", { name: "Compare options" }).click();
+  await expect(demo.getByRole("status")).toContainText("Pilot a broader remit for the lead");
+  expect(apiCalls).toEqual([]);
 });
