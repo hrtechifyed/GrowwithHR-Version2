@@ -42,7 +42,7 @@ body.home-page .founder-home .guided-hero-tabs button:hover:not([aria-selected="
 }
 body.home-page .founder-home .guided-hero-panel { padding-top: 15px; }
 body.home-page .founder-home .guided-hero-panel:not([role="tabpanel"]) + .guided-hero-panel { border-top: 1px solid var(--fd-line); }
-/* Vector illustrations illustrate the selected path without loading images or running animation. */
+/* Vector illustrations illustrate the selected path without loading images. */
 body.home-page .founder-home .guided-hero-art {
   display: block;
   width: 100%;
@@ -159,3 +159,45 @@ body.home-page .founder-home .guided-preview-recommendation span {
   font-weight: 740;
 }
 body.home-page .founder-home .guided-hero-panel .guided-preview-recommendation p { font-size: .82rem; }
+
+/* Animate the example, not the page layout or tab selection. Never loop. */
+@media (prefers-reduced-motion: no-preference) {
+  body.home-page .founder-home .guided-hero-tabs button {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  body.home-page .founder-home .guided-hero-panel[role="tabpanel"] .guided-hero-art > * {
+    transform-origin: center;
+    animation: gw-diagram-in 440ms ease-out both;
+  }
+
+  body.home-page .founder-home [data-preview-revealed] .guided-preview-options li {
+    animation: gw-option-in 420ms cubic-bezier(.18,.74,.32,1) both;
+  }
+  body.home-page .founder-home [data-preview-revealed] .guided-preview-options li:nth-child(2) { animation-delay: 100ms; }
+  body.home-page .founder-home [data-preview-revealed] .guided-preview-options li:nth-child(3) { animation-delay: 200ms; }
+
+  body.home-page .founder-home [data-preview-revealed] .guided-preview-pick svg {
+    transform-origin: center;
+    animation: gw-pick-check 490ms 360ms ease-out both;
+  }
+  body.home-page .founder-home [data-preview-revealed] .guided-preview-recommendation {
+    animation: gw-result-highlight 680ms 270ms ease-out both;
+  }
+}
+
+@keyframes gw-diagram-in {
+  from { opacity: .4; transform: translateY(6px) scale(.96); }
+}
+@keyframes gw-option-in {
+  from { opacity: .76; transform: translateY(8px); }
+}
+@keyframes gw-pick-check {
+  0% { transform: scale(.86); }
+  55% { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+@keyframes gw-result-highlight {
+  0%, 100% { box-shadow: inset 0 0 0 1px transparent; }
+  38% { box-shadow: inset 0 0 0 1px var(--fd-accent), inset 12px 0 26px rgba(255, 193, 7, .12); }
+}

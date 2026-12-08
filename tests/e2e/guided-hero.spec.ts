@@ -163,3 +163,34 @@ test("a static visit can compare options with the backend and APIs blocked", asy
   await expect(demo.getByRole("status")).toContainText("Pilot a broader remit for the lead");
   expect(apiCalls).toEqual([]);
 });
+
+for (const mode of ["no-preference", "reduce"] as const) {
+    test(`decision motion respects ${mode} and keeps selection manual`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 540 });
+        await page.emulateMedia({ reducedMotion: mode });
+        await page.goto("/index.html");
+        const tabs = page.getByRole("tablist", { name: "What would you like to explore?" });
+        const founder = tabs.getByRole("tab", { name: "Founder demo" });
+        const comparison = page.getByRole("tabpanel", { name: "Founder demo" });
+        const sample = comparison.getByRole("list", { name: "Illustrative monthly costs" });
+        await expect(founder).toHaveAttribute("aria-selected", "true");
+        await expect(comparison).not.toHaveAttribute("data-preview-revealed", "true");
+        await sample.scrollIntoViewIfNeeded();
+        await expect(comparison).toHaveAttribute("data-preview-revealed", "true");
+        const card = sample.getByRole("listitem").last();
+        const result = comparison.locator(".guided-preview-recommendation");
+        await expect(card).toHaveCSS("animation-name", mode === "reduce" ? "none" : "gw-option-in");
+        await expect(result).toHaveCSS("animation-name", mode === "reduce" ? "none" : "gw-result-highlight");
+        await expect(result).toContainText("Delegate approvals first");
+        if (mode === "no-preference") {
+            const motion = await result.evaluate(element => element.getAnimations().map(a => a.effect?.getComputedTiming().endTime));
+            expect(motion).toHaveLength(1);
+            expect(motion[0]).toBeCloseTo(950, 1);
+        }
+        await expect(founder).toHaveAttribute("aria-selected", "true");
+        await tabs.getByRole("tab", { name: "Global tools" }).click();
+        const lines = page.getByRole("tabpanel", { name: "Global tools" }).locator("svg > *");
+        await expect(lines.first()).toHaveCSS("animation-name", mode === "reduce" ? "none" : "gw-diagram-in");
+        await expect(tabs.locator('[aria-selected="true"]')).toHaveCount(1);
+    });
+}

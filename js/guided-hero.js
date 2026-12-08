@@ -50,4 +50,16 @@
         else if (window.location.hash === "#home" || !window.location.hash) select(0, false);
     });
     group.hidden = false;
+
+    // Don't spend the entrance offscreen on narrow phones. The sample stays
+    // readable when scripting or IntersectionObserver is unavailable.
+    const compare = hero.querySelector(".guided-preview-options");
+    if (compare && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25)) return;
+            compare.closest(".guided-hero-panel").dataset.previewRevealed = "true";
+            observer.disconnect();
+        }, { threshold: .25 });
+        observer.observe(compare);
+    }
 })();
