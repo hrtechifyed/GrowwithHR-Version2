@@ -246,7 +246,6 @@
         const morePanel = header.querySelector("#siteMoreMenu");
         if (!nav || !toggle || !links || !analyze || !analyzeToggle || !more || !moreToggle || !analyzePanel || !morePanel) return;
 
-        let previouslyFocused = null;
         const setDropdown = (container, button, panel, open) => {
             container.classList.toggle("is-open", open);
             button.setAttribute("aria-expanded", String(open));
@@ -263,10 +262,9 @@
             lockBodyScroll(false);
             setBackgroundInert(false, header);
             closeDropdowns();
-            if (restoreFocus && wasOpen && previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+            if (restoreFocus && wasOpen) toggle.focus();
         };
         const openMobileNav = () => {
-            previouslyFocused = document.activeElement;
             nav.classList.add("is-open");
             toggle.setAttribute("aria-expanded", "true");
             toggle.setAttribute("aria-label", "Close navigation menu");
