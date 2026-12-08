@@ -66,7 +66,6 @@ body.home-page .founder-home .guided-hero-art :is(.art-accent, .art-line) {
   stroke-linejoin: round;
 }
 body.home-page .founder-home .guided-hero-art .art-line { opacity: .64; }
-body.home-page .founder-home .guided-hero-art .art-dot { fill: currentColor; }
 body.home-page .founder-home .guided-hero-panel h2 { font-size: clamp(1.32rem, 2.2vw, 1.8rem); margin: 8px 0; text-wrap: balance; }
 body.home-page .founder-home .guided-hero-panel p:not(.guided-hero-tag) { font-size: .93rem; max-width: 50ch; }
 body.home-page .founder-home .guided-hero-tag {
@@ -103,3 +102,60 @@ body.home-page .founder-home .guided-hero-tabs button:focus-visible {
     color: HighlightText;
   }
 }
+
+
+body.home-page .founder-home .guided-hero-panel .guided-preview-caption {
+  margin-top: 14px;
+  font-size: .77rem;
+  font-weight: 700;
+}
+body.home-page .founder-home .guided-preview-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 8px);
+  margin: 5px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+body.home-page .founder-home .guided-preview-options li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+  padding: clamp(6px, 1.4vw, 11px);
+  border: 1px solid var(--fd-line);
+  border-radius: 9px;
+  background: var(--fd-bg);
+  font-size: clamp(.71rem, 1.35vw, .88rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+body.home-page .founder-home .guided-preview-options svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: var(--fd-accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.home-page .founder-home .guided-preview-options .guided-preview-pick {
+  border-color: var(--fd-accent);
+  background: var(--fd-wash);
+}
+body.home-page .founder-home .guided-preview-options strong,
+body.home-page .founder-home .guided-preview-recommendation strong { color: var(--fd-ink); }
+body.home-page .founder-home .guided-preview-recommendation {
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--fd-accent);
+  border-radius: 6px;
+  background: var(--fd-wash);
+}
+body.home-page .founder-home .guided-preview-recommendation :is(span, strong) { display: block; }
+body.home-page .founder-home .guided-preview-recommendation span {
+  color: var(--fd-accent);
+  font-size: .74rem;
+  font-weight: 740;
+}
+body.home-page .founder-home .guided-hero-panel .guided-preview-recommendation p { font-size: .82rem; }
