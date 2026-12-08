@@ -184,7 +184,8 @@ for (const mode of ["no-preference", "reduce"] as const) {
         await expect(result).toContainText("Delegate approvals first");
         if (mode === "no-preference") {
             const motion = await result.evaluate(element => element.getAnimations().map(a => a.effect?.getComputedTiming().endTime));
-            expect(motion).toEqual([950]);
+            expect(motion).toHaveLength(1);
+            expect(motion[0]).toBeCloseTo(950, 1);
         }
         await expect(founder).toHaveAttribute("aria-selected", "true");
         await tabs.getByRole("tab", { name: "Global tools" }).click();
