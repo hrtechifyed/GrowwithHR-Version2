@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css?v=20261207-stable-navigation">
   <link rel="stylesheet" href="css/35-homepage-product-led-release.css?v=20261207-brand-graphics">
   <link rel="stylesheet" href="css/43-founder-decision-demo.css?v=20261207-brand-graphics">
-  <link rel="stylesheet" href="css/46-guided-hero.css?v=20261207-stable-navigation">
+  <link rel="stylesheet" href="css/46-guided-hero.css?v=20261208-decision-preview">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="js/site-shell.js?v=20261208-mobile-menu-tap" defer></script>
   <script src="js/guided-hero.js?v=20261207-stable-navigation" defer></script>
@@ -42,12 +42,38 @@
           <p class="fd-kicker">Choose your starting point</p>
         </div>
         <div class="guided-hero-tabs" aria-label="What would you like to explore?" hidden>
+          <button type="button" id="guided-founder-tab" data-controls="guided-founder">Founder demo</button>
           <button type="button" id="guided-global-tab" data-controls="guided-global">Global tools</button>
           <button type="button" id="guided-india-tab" data-controls="guided-india">India compliance</button>
-          <button type="button" id="guided-founder-tab" data-controls="guided-founder">Founder demo</button>
         </div>
         <div class="guided-hero-panels">
-          <section class="guided-hero-panel" id="guided-global">
+          <section class="guided-hero-panel" id="guided-founder">
+            <p class="guided-hero-tag">Fictional example · 45 people</p>
+            <h2>What if approvals are the bottleneck?</h2>
+            <p>The founder is holding up routine decisions. Here’s how the options compare.</p>
+            <p class="guided-preview-caption">Extra payroll per month</p>
+            <ul class="guided-preview-options" aria-label="Illustrative monthly costs" role="list">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M19 7v6m-3-3h6"/></svg>
+                <span>Hire a manager</span><strong>₹1,25,000</strong>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20h14M12 17V4m-5 5 5-5 5 5"/></svg>
+                <span>Promote a lead</span><strong>₹25,000</strong>
+              </li>
+              <li class="guided-preview-pick">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                <span>Delegate approvals</span><strong>₹0</strong>
+              </li>
+            </ul>
+            <div class="guided-preview-recommendation">
+              <span>Suggested next move</span>
+              <strong>Delegate approvals first</strong>
+              <p>Give the lead two weeks to handle routine approvals.</p>
+            </div>
+            <a class="fd-subtle" href="#founder-decision-demo">Compare hiring options <span aria-hidden="true">↓</span></a>
+          </section>
+          <section class="guided-hero-panel" id="guided-global" hidden>
             <p class="guided-hero-tag">Organization &amp; growth</p>
             <h2>Where is growth putting pressure on your team?</h2>
             <p>Start with your reporting lines, manager capacity and how decisions get made. Then explore the tools that fit your question.</p>
@@ -82,28 +108,11 @@
             </ul>
             <a class="fd-subtle" href="compliance-intelligence.html">Start India compliance review <span aria-hidden="true">→</span></a>
           </section>
-          <section class="guided-hero-panel" id="guided-founder" hidden>
-            <p class="guided-hero-tag">Fictional example · 45 people</p>
-            <h2>Hire a manager or unblock approvals?</h2>
-            <p>Change the assumptions, compare hiring, promotion and delegation, and take away a one-page decision brief.</p>
-            <svg class="guided-hero-art" viewBox="0 0 320 94" aria-hidden="true" focusable="false">
-                <path class="art-line" d="M160 27v12m-76 12V39h152v12m-76-12v12"/>
-                <rect class="art-card" x="136" y="7" width="48" height="21" rx="8"/>
-                <circle class="art-dot" cx="151" cy="17.5" r="1.5"/><circle class="art-dot" cx="160" cy="17.5" r="1.5"/><circle class="art-dot" cx="169" cy="17.5" r="1.5"/>
-                <rect class="art-card" x="55" y="51" width="58" height="34" rx="8"/>
-                <rect class="art-card" x="131" y="51" width="58" height="34" rx="8"/>
-                <rect class="art-card" x="207" y="51" width="58" height="34" rx="8"/>
-                <path class="art-accent" d="M78 68h12m-6-6v12m70-5 6-6 6 6m-6-6v12m68-5h16m-6-6 6 6-6 6"/>
-            </svg>
-            <ul class="guided-hero-points" aria-label="Options to compare">
-              <li>Hire a manager</li><li>Promote a lead</li><li>Delegate approvals</li>
-            </ul>
-            <a class="fd-subtle" href="#founder-decision-demo">Compare hiring options <span aria-hidden="true">↓</span></a>
-          </section>
         </div>
         <noscript>
           <a class="fd-subtle" href="compliance-intelligence.html">Start India compliance review</a>
-          <a class="fd-subtle" href="#founder-decision-demo">Compare hiring options</a>
+          <a class="fd-subtle" href="organization-intelligence.html">Open Organization &amp; Growth</a>
+          <a class="fd-subtle" href="founder-toolkit.html">Explore the global toolkit</a>
         </noscript>
       </div>
     </div>
