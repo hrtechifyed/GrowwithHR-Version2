@@ -100,3 +100,21 @@ test("switching from the open phone menu to desktop releases page scrolling", as
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(nav.getByRole("link", { name: "Founder Demo" })).toBeHidden();
 });
+
+test("an open phone submenu does not move the destination before activation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/index.html");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  await nav.getByRole("button", { name: "Open navigation menu" }).click();
+  const analyze = nav.getByRole("button", { name: "Analyze", exact: true });
+  await analyze.click();
+  await expect(analyze).toHaveAttribute("aria-expanded", "true");
+  const sample = nav.getByRole("link", { name: "Sample Reports", exact: true });
+  await sample.focus();
+  await expect(analyze).toHaveAttribute("aria-expanded", "true");
+  await sample.click();
+  await expect(page).toHaveURL(/sample-reports\.html$/);
+  await expect(page.getByRole("heading", { name: /See the full report format/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute("aria-expanded", "false");
+});

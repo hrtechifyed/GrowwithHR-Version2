@@ -294,7 +294,13 @@
         });
         for (const [container, close] of [[analyze, closeAnalyze], [more, closeMore]]) {
             container.addEventListener("focusout", (event) => {
-                if (event.relatedTarget && !container.contains(event.relatedTarget)) close();
+                const next = event.relatedTarget;
+                if (!next || container.contains(next)) return;
+                // Phone submenus are inline. Closing on focusout would move
+                // the pressed link before its click can reach that link.
+                // The link, other disclosure, Escape and outside click already close it.
+                if (header.contains(next) && window.matchMedia("(max-width: 900px)").matches) return;
+                close();
             });
         }
         document.addEventListener("keydown", (event) => {
