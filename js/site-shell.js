@@ -9,7 +9,7 @@
     "use strict";
 
     const THEME_VERSION = "20261207-brand-graphics";
-    const NAV_VERSION = "20261207-brand-graphics";
+    const NAV_VERSION = "20261208-mobile-header";
 
     const ANALYZE_ITEMS = Object.freeze([
         { key: "organization", label: "Organization & Growth", href: "organization-intelligence.html" },
@@ -165,7 +165,7 @@
                 </a>
                 <nav class="site-nav-glass" aria-label="Primary navigation">
                     <span class="site-product-name">GrowWithHR</span>
-                    <button class="site-nav-toggle" type="button" aria-label="Open navigation" aria-controls="siteNavLinks" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+                    <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="siteNavLinks" aria-expanded="false"><svg class="site-nav-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="site-nav-toggle__bars" d="M4 6h16M4 12h16M4 18h16"/><path class="site-nav-toggle__close" d="m6 6 12 12M18 6 6 18"/></svg><strong class="site-nav-toggle__label">Menu</strong></button>
                     <div class="site-nav-links" id="siteNavLinks">
                         ${navLinkMarkup(NAV_ITEMS[0], prefix, activeKey)}
                         <div class="site-nav-analyze${activeKey === "analyze" ? " is-active" : ""}">
@@ -246,7 +246,6 @@
         const morePanel = header.querySelector("#siteMoreMenu");
         if (!nav || !toggle || !links || !analyze || !analyzeToggle || !more || !moreToggle || !analyzePanel || !morePanel) return;
 
-        let previouslyFocused = null;
         const setDropdown = (container, button, panel, open) => {
             container.classList.toggle("is-open", open);
             button.setAttribute("aria-expanded", String(open));
@@ -259,17 +258,16 @@
             const wasOpen = nav.classList.contains("is-open");
             nav.classList.remove("is-open");
             toggle.setAttribute("aria-expanded", "false");
-            toggle.setAttribute("aria-label", "Open navigation");
+            toggle.setAttribute("aria-label", "Open navigation menu");
             lockBodyScroll(false);
             setBackgroundInert(false, header);
             closeDropdowns();
-            if (restoreFocus && wasOpen && previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+            if (restoreFocus && wasOpen) toggle.focus();
         };
         const openMobileNav = () => {
-            previouslyFocused = document.activeElement;
             nav.classList.add("is-open");
             toggle.setAttribute("aria-expanded", "true");
-            toggle.setAttribute("aria-label", "Close navigation");
+            toggle.setAttribute("aria-label", "Close navigation menu");
             lockBodyScroll(true);
             setBackgroundInert(true, header);
             window.requestAnimationFrame(() => links.querySelector("a, button")?.focus());

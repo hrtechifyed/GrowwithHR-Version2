@@ -20,8 +20,83 @@ for (const routes of [
       await expect.poll(() => brand.evaluate(img => (img as HTMLImageElement).naturalWidth), { message: route }).toBeGreaterThan(0);
       await expect(page.locator("body"), route).toHaveCSS("background-color", "rgb(23, 18, 15)");
       const surface = page.locator(".site-nav-glass");
-      await expect(surface, route).toHaveCSS("background-color", "rgb(33, 24, 18)");
+      const mobile = await page.evaluate(() => matchMedia("(max-width: 900px)").matches);
+      await expect(surface, route).toHaveCSS("background-color", mobile ? "rgba(0, 0, 0, 0)" : "rgb(33, 24, 18)");
       await expect(page.locator("[data-site-shell-footer]"), route).toHaveCount(1);
     }
   });
 }
+
+for (const width of [320, 390, 768, 900, 901, 1024, 1280, 1440]) {
+  test(`the branded navigation fits and works at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 820 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/index.html");
+    const header = page.locator(".site-header-shell");
+    const nav = header.getByRole("navigation", { name: "Primary navigation" });
+    const menu = nav.locator(".site-nav-toggle");
+    const logo = header.getByRole("link", { name: "GrowWithHR home" });
+    const brand = nav.getByText("GrowWithHR", { exact: true });
+    const demo = nav.getByRole("link", { name: "Founder Demo" });
+    await expect(logo).toBeVisible();
+    await expect(brand).toBeVisible();
+    const logoBox = (await logo.boundingBox())!;
+    const brandBox = (await brand.boundingBox())!;
+    expect(logoBox.x + logoBox.width).toBeLessThanOrEqual(brandBox.x);
+    if (width <= 900) {
+      await expect(menu).toHaveText("Menu");
+      await expect(menu).toHaveAccessibleName(/Open navigation menu/i);
+      await expect(nav).toHaveCSS("border-top-width", "0px");
+      await expect(nav).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      const button = (await menu.boundingBox())!;
+      expect(button.height).toBeGreaterThanOrEqual(44);
+      expect(brandBox.x + brandBox.width).toBeLessThanOrEqual(button.x);
+      expect((await header.boundingBox())!.height).toBeLessThanOrEqual(60);
+      await expect(demo).toBeHidden();
+      await menu.click();
+      await expect(menu).toHaveAttribute("aria-expanded", "true");
+      await expect(demo).toBeFocused();
+      const panel = nav.locator("#siteNavLinks");
+      await expect(panel).toHaveCSS("background-color", "rgb(33, 24, 18)");
+      const box = (await panel.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeFocused();
+      await expect(demo).toBeHidden();
+    } else {
+      await expect(menu).toBeHidden();
+      await expect(nav).toHaveCSS("background-color", "rgb(33, 24, 18)");
+      const sample = nav.getByRole("link", { name: "Sample Reports" });
+      const more = nav.getByRole("button", { name: "More" });
+      await expect(demo).toBeVisible();
+      await expect(sample).toBeVisible();
+      await expect(more).toBeVisible();
+      const moreBox = (await more.boundingBox())!;
+      expect(moreBox.x + moreBox.width).toBeLessThanOrEqual(width);
+    }
+    const analyze = nav.getByRole("button", { name: "Analyze" });
+    if (width <= 900) await menu.click();
+    await analyze.click();
+    await expect(nav.getByRole("link", { name: "HR Compliance Readiness" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Sample Reports" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  });
+}
+
+test("switching from the open phone menu to desktop releases page scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto("/index.html");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  const menu = nav.locator(".site-nav-toggle");
+  await menu.click();
+  await expect(page.locator("html")).toHaveClass(/site-nav-open/);
+  await page.setViewportSize({ width: 1024, height: 820 });
+  await expect(menu).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/site-nav-open/);
+  await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+  await expect(nav.getByRole("link", { name: "Founder Demo" })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 820 });
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(nav.getByRole("link", { name: "Founder Demo" })).toBeHidden();
+});

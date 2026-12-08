@@ -49,6 +49,56 @@ body.has-site-shell .site-nav-more__menu[hidden] { display: none !important; }
 }
 
 @media (max-width: 900px) {
+    body.has-site-shell .site-header-shell {
+        --site-shell-logo-size: 44px;
+        padding-block: 6px;
+    }
+
+    body.has-site-shell .site-header-shell__inner { gap: 8px; }
+
+    body.has-site-shell .site-nav-glass {
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent !important;
+    }
+
+    body.has-site-shell .site-nav-glass .site-product-name {
+        display: block;
+        padding: 0 !important;
+        margin-inline-end: auto;
+        font-size: 0.95rem !important;
+    }
+
+    body.has-site-shell .site-nav-toggle:has(.site-nav-toggle__label) {
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        min-height: 44px;
+        height: auto;
+        padding: 0 11px;
+        border-radius: 10px;
+        border-color: var(--site-shell-border);
+        color: var(--text-primary);
+        background: var(--bg-secondary);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    body.has-site-shell .site-nav-toggle__icon {
+        width: 16px;
+        height: 16px;
+        flex: none;
+    }
+
+    .site-nav-toggle__close,
+    .site-nav-toggle[aria-expanded="true"] .site-nav-toggle__bars { display: none; }
+    .site-nav-toggle[aria-expanded="true"] .site-nav-toggle__close { display: block; }
+
     body.has-site-shell .site-nav-glass .site-nav-links {
         top: calc(100% + 6px);
         width: min(320px, calc(100vw - 24px));
