@@ -13,8 +13,34 @@ for (const width of [320, 390, 1280]) {
     const globalTab = tabs.getByRole("tab", { name: "Global tools" });
     const indiaTab = tabs.getByRole("tab", { name: "India compliance" });
     const founderTab = tabs.getByRole("tab", { name: "Founder demo" });
+    await expect(tabs.getByRole("tab").first()).toHaveText("Founder demo");
+    await expect(founderTab).toHaveAttribute("aria-selected", "true");
+    await expect(founderTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
+    const preview = page.getByRole("tabpanel", { name: "Founder demo" });
+    const demo = page.locator("#founder-decision-demo");
+    const options = preview.getByRole("list", { name: "Illustrative monthly costs" }).getByRole("listitem");
+    await expect(options).toHaveCount(3);
+    const sampleCosts = [
+      ["Hire a manager", "₹1,25,000", "hire"],
+      ["Promote a lead", "₹25,000", "promote"],
+      ["Delegate approvals", "₹0", "delegate"]
+    ];
+    for (const [i, [label, cost, key]] of sampleCosts.entries()) {
+      await expect(options.nth(i)).toContainText(label);
+      await expect(options.nth(i).locator("strong")).toHaveText(cost);
+      await expect(demo.locator(`[data-option="${key}"] [data-cost]`)).toHaveText(`${cost}/mo`);
+    }
+    await expect(preview.locator(".guided-preview-pick")).toContainText("Delegate approvals");
+    await expect(preview.locator(".guided-preview-recommendation")).toContainText(await demo.locator("[data-recommendation]").innerText());
+    if (width < 768) {
+      const primary = page.getByRole("link", { name: "Try the founder demo" });
+      const primaryBox = (await primary.boundingBox())!;
+      expect((await preview.boundingBox())!.y).toBeGreaterThanOrEqual(primaryBox.y + primaryBox.height);
+    }
+    await founderTab.focus();
+    await founderTab.press("ArrowRight");
+    await expect(globalTab).toBeFocused();
     await expect(globalTab).toHaveAttribute("aria-selected", "true");
-    await expect(globalTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
     await expect(indiaTab).toHaveAttribute("tabindex", "-1");
     const art = page.locator(".guided-hero-panel:visible .guided-hero-art");
     await expect(art).toHaveCount(1);
@@ -39,9 +65,9 @@ for (const width of [320, 390, 1280]) {
     expect(indiaDrawing).not.toBe(globalDrawing);
 
     await indiaTab.press("End");
+    await expect(indiaTab).toBeFocused();
+    await indiaTab.press("Home");
     await expect(founderTab).toBeFocused();
-    await founderTab.press("Home");
-    await expect(globalTab).toBeFocused();
     await founderTab.click();
     await expect(founderTab).toHaveCSS("background-color", "rgb(255, 216, 77)");
     await expect(tabs.locator('[aria-selected="true"]')).toHaveCount(1);
@@ -51,13 +77,11 @@ for (const width of [320, 390, 1280]) {
     await founderTab.click();
     const panel = page.getByRole("tabpanel", { name: "Founder demo" });
     await expect(panel).toBeVisible();
-    await expect(art).toBeVisible();
-    expect(await art.innerHTML()).not.toBe(indiaDrawing);
-    expect(await art.innerHTML()).not.toBe(globalDrawing);
+    await expect(art).toHaveCount(0);
+    await expect(preview.locator(".guided-preview-recommendation")).toBeVisible();
     await panel.getByRole("link", { name: "Compare hiring options" }).click();
     await expect(page).toHaveURL(/#founder-decision-demo$/);
     await expect(page.locator('[data-nav-key="demo"]')).toHaveAttribute("aria-current", "location");
-    const demo = page.locator("#founder-decision-demo");
     await expect(demo.getByRole("heading", { name: "Delegate approvals first" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   });
@@ -68,6 +92,8 @@ test.describe("guided homepage without JavaScript", () => {
   test("keeps all starting links visible with no inactive controls", async ({ page }) => {
     await page.goto("/index.html");
     await expect(page.getByRole("tablist")).toHaveCount(0);
+    await expect(page.locator("#guided-founder .guided-preview-recommendation")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore the global toolkit", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Open Organization & Growth" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Start India compliance review" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Compare hiring options" })).toBeVisible();
