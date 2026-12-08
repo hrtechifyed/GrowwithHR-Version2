@@ -36,7 +36,7 @@ for (const width of [390, 1280]) {
     await page.getByRole("link", { name: "GrowWithHR home" }).click();
     await expect(page).toHaveURL(/\/#home$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    await expect(hero.getByRole("tab", { name: "Global tools" })).toHaveAttribute("aria-selected", "true");
+    await expect(hero.getByRole("tab", { name: "Founder demo" })).toHaveAttribute("aria-selected", "true");
     await hero.getByRole("tab", { name: "India compliance" }).click();
     await expect(hero.getByRole("tab", { name: "India compliance" })).toHaveAttribute("aria-selected", "true");
     expect(await page.evaluate(() => (window as any).__stylesheetChanges)).toEqual([]);
@@ -62,10 +62,11 @@ test("a slow homepage script never exposes all three layouts before tabs activat
 
   try {
     await page.goto("/", { waitUntil: "commit" });
-    await expect(page.locator("#guided-global")).toBeVisible();
+    await expect(page.locator("#guided-founder")).toBeVisible();
+    await expect(page.locator("#guided-founder")).toContainText("Delegate approvals first");
     await expect(page.locator(".guided-hero-panel:visible")).toHaveCount(1);
     await expect(page.locator("#guided-india")).toBeHidden();
-    await expect(page.locator("#guided-founder")).toBeHidden();
+    await expect(page.locator("#guided-global")).toBeHidden();
   } finally {
     releaseScript();
   }
