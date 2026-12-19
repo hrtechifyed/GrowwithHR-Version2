@@ -19,7 +19,8 @@
 
     const NAV_ITEMS = Object.freeze([
         { key: "demo", label: "Founder Demo", href: "index.html#founder-decision-demo" },
-        { key: "sample", label: "Sample Reports", href: "sample-reports.html" }
+        { key: "sample", label: "Sample Reports", href: "sample-reports.html" },
+        { key: "story", label: "Behind the Build", href: "case-study.html" }
     ]);
 
     const MORE_ITEMS = Object.freeze([
@@ -104,6 +105,7 @@
             "founding-beta.html": "more",
             "workforce-capability-methodology.html": "more",
             "sample-reports.html": "sample",
+            "case-study.html": "story",
             "sample-advisory-report.html": "sample",
             "executive-advisory-report.html": "more",
             "more-info.html": "more",
