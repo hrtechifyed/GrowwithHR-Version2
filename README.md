@@ -4,6 +4,11 @@ GrowWithHR is an HR decision-support prototype from HRTechify. It converts struc
 
 > **Core authority principle:** rules decide. Governed sources substantiate. AI explains. For HR Compliance Readiness, the deterministic rule decides the product status/source scope first; RAG and the provider cannot create facts, choose applicable law, change the fixed result or certify compliance.
 
+## Collaboration and feedback
+
+Interested in co-developing explainable HR decision support? Start with the [public case study](https://github.com/hrtechifyed/hrtechifyed/blob/main/CASE-STUDY-GROWWITHHR.md). Useful contributions include fictional scenario testing, report usability feedback, accessibility and validation of rules and evidence boundaries. Open a focused issue or [contact the founder](https://www.linkedin.com/in/anuragsinha1009/). Please do not share confidential employee data. This is a research prototype, not legal advice or certification.
+
+
 ## Current customer product — 1 October 2026
 
 The public GrowWithHR experience is deliberately concentrated on two decision products and one recurring layer rather than a long list of future HR modules:
