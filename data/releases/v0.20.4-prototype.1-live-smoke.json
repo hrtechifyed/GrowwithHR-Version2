@@ -1,7 +1,7 @@
 {
   "releaseVersion": "0.20.4-prototype.1",
-  "checkedAt": "2026-12-19T15:39:18Z",
-  "sourceCommitSha": "70c3cd02faedaf10d9bd8d1be045009436b9d040",
+  "checkedAt": "2026-12-19T15:41:02Z",
+  "sourceCommitSha": "d00fa54c7410f89121a512ee6e8405ec648cf34a",
   "status": "passed",
   "checks": {
     "githubPagesHomepage": {
