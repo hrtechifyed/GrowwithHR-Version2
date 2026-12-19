@@ -1,0 +1,25 @@
+name: Zero-cost quality gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Frontend production checks
+        run: npm run test:frontend
+      - name: Assessment journeys
+        run: npm run test:journeys
+      - name: Baseline contract
+        run: npm run test:baseline
+      - name: Compliance data validation
+        run: npm run validate:compliance
