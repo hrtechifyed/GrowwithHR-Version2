@@ -1,0 +1,14 @@
+name: Product quality smoke checks
+on:
+  push:
+  pull_request:
+jobs:
+  static-product-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate product UX and evidence anchors
+        run: node tests/product-smoke.cjs
