@@ -1,0 +1,18 @@
+/* Conversion-focused visual hierarchy with calm, accessible motion. */
+body.home-page .founder-home .fd-hero{position:relative}
+body.home-page .founder-home .fd-hero h1{max-width:760px;line-height:1.08}
+body.home-page .founder-home .fd-simple-steps .ph-step{position:relative;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+body.home-page .founder-home .fd-simple-steps .ph-step:hover{transform:translateY(-4px);border-color:var(--fd-highlight);box-shadow:0 12px 30px #0003}
+body.home-page .founder-home .fd-simple-steps .ph-step:before{content:'';display:block;width:36px;height:3px;background:var(--fd-highlight);border-radius:4px;margin-bottom:17px}
+body.home-page .grow-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+body.home-page .grow-reveal.is-visible{opacity:1;transform:none}
+body.home-page .grow-first-pitch{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;border:1px solid var(--fd-line);border-radius:18px;background:linear-gradient(110deg,rgba(255,193,7,.11),rgba(29,91,88,.13));margin:20px auto}
+body.home-page .grow-first-pitch strong{font-size:clamp(18px,2.1vw,23px);display:block}
+body.home-page .grow-first-pitch p{margin:5px 0 0}
+body.home-page .grow-first-pitch a{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;padding:11px 19px;text-decoration:none;background:var(--fd-highlight);color:#18212b;font-weight:850}
+body.home-page .grow-plain-words{border:1px solid var(--fd-line);border-radius:13px;padding:12px 16px;margin:18px 0;background:var(--fd-wash)}
+body.home-page .grow-plain-words summary{cursor:pointer;font-weight:750}
+body.home-page .grow-plain-words[open]{animation:grow-unfold .3s ease}
+@keyframes grow-unfold{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:750px){body.home-page .grow-first-pitch{flex-direction:column;align-items:stretch}body.home-page .grow-first-pitch a{width:100%}}
+@media(prefers-reduced-motion:reduce){body.home-page .grow-reveal{opacity:1;transform:none;transition:none}body.home-page .fd-simple-steps .ph-step{transition:none!important;transform:none!important}body.home-page .grow-plain-words[open]{animation:none}}
