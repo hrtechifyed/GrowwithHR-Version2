@@ -18,6 +18,7 @@
     ]);
 
     const NAV_ITEMS = Object.freeze([
+        { key: "tour", label: "Start Here", href: "guided-tour.html" },
         { key: "demo", label: "Founder Demo", href: "index.html#founder-decision-demo" },
         { key: "sample", label: "Sample Reports", href: "sample-reports.html" },
         { key: "story", label: "Behind the Build", href: "case-study.html" }
@@ -106,6 +107,7 @@
             "workforce-capability-methodology.html": "more",
             "sample-reports.html": "sample",
             "case-study.html": "story",
+            "guided-tour.html": "tour",
             "sample-advisory-report.html": "sample",
             "executive-advisory-report.html": "more",
             "more-info.html": "more",
