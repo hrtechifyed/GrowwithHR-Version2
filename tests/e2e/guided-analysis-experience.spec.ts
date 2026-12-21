@@ -11,12 +11,17 @@ test.describe("Guided analysis experiences", () => {
 
     const sections = page.locator(".org-question-section");
     await expect(sections.nth(0)).toHaveAttribute("open", "");
+    await expect(sections.nth(1)).not.toHaveAttribute("open", "");
+    await expect(page.locator("#orgWizardTitle")).toContainText("Step 1 of 4");
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await expect(sections.nth(1)).toHaveAttribute("open", "");
+    await expect(sections.nth(0)).not.toHaveAttribute("open", "");
     await expect(sections.nth(2)).not.toHaveAttribute("open", "");
     await expect(sections.nth(3)).not.toHaveAttribute("open", "");
 
     await page.getByRole("button", { name: /Management capacity/i }).click();
     await expect(sections.nth(2)).toHaveAttribute("open", "");
+    await expect(page.locator("#orgWizardTitle")).toContainText("Step 3 of 4");
 
     const requiredIds = await page.locator("#organizationForm [required]").evaluateAll(elements =>
       elements.map(element => element.id).filter(Boolean)
