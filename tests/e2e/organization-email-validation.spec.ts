@@ -12,9 +12,10 @@ test("Organization rejects a .con domain before making a report request", async 
   await page.locator("#companyName").fill("Juniper QA");
   await page.locator("#industry").fill("Software");
   await page.locator("#employees").fill("38");
-  await page.locator("#locations").fill("2");
   const input = page.locator("#email");
   await input.fill("founder@example.CON");
+  await page.getByRole("button", { name: /Organization structure/i }).click();
+  await page.locator("#locations").fill("2");
   await page.getByRole("button", { name: /Ownership & operating model/i }).click();
   const submit = page.getByRole("button", { name: /Generate Organization Structure Report/ });
   await submit.click();
