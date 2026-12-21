@@ -71,6 +71,8 @@ test.describe("Confirmed reset on refresh", () => {
     await acceptNextBeforeUnload(page);
     await page.reload();
     await expect(page.locator("#companyName")).toHaveValue("Recovered Company");
+    // The guided wizard starts at Company context after reload; reveal saved ownership.
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await expect(ownership).toHaveValue("founder");
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem("growwithhr.workspace"))).toBeNull();
   });
