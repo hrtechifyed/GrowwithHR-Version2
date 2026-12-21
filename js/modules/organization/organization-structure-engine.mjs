@@ -37,7 +37,7 @@ function text(value, fallback = "") {
 function optionalNumber(value) {
     if (value === null || value === undefined || value === "") return null;
     const number = Number(value);
-    return Number.isFinite(number) && number >= 0 ? number : null;
+    return Number.isInteger(number) && number >= 0 ? number : null;
 }
 
 function positiveNumber(value) {
@@ -110,6 +110,14 @@ function normalizeOrganizationInput(input = {}) {
         geography.operatingLocationCount ?? organization.locations ?? shared.locations ?? input.locations
     );
 
+    const managerCount = optionalNumber(
+        organization.peopleManagerCount ?? organization.managerCount ?? input.managerCount
+    );
+    // People managers are a subset of current employees, not an independent estimate.
+    const peopleManagerCount = employees !== null && managerCount !== null && managerCount > employees
+        ? null
+        : managerCount;
+
     return {
         companyName: text(shared.companyName ?? input.companyName),
         email: text(shared.email ?? input.email),
@@ -117,9 +125,7 @@ function normalizeOrganizationInput(input = {}) {
         growthStage: text(shared.growthStage ?? input.growthStage),
         employees,
         expectedEmployees12Months,
-        peopleManagerCount: optionalNumber(
-            organization.peopleManagerCount ?? organization.managerCount ?? input.managerCount
-        ),
+        peopleManagerCount,
         reportingLevels: optionalNumber(organization.reportingLevels ?? input.reportingLevels),
         founderDirectReports: optionalNumber(organization.founderDirectReports ?? input.founderDirectReports),
         operatingLocationCount,
@@ -167,9 +173,12 @@ function normalizeOrganizationInput(input = {}) {
     };
 }
 
-function keywordCategories(value, categoryPatterns) {
+function keywordCategories(value, categoryPatterns, explicitlyAbsent) {
     const source = text(value).toLowerCase();
     if (!source || /^(none|no|n\/a|not applicable|nothing planned)[.! ]*$/.test(source)) return [];
+    // Do not treat a clearly negated statement as a positive signal. Mixed clauses,
+    // exceptions and ambiguous text remain subject to the prototype keyword analysis.
+    if (explicitlyAbsent?.test(source) && !/\b(but|except|however|unless|although)\b|[;!\n]|\.(?=\s+\S)/.test(source)) return [];
     const categories = Object.entries(categoryPatterns)
         .filter(([, patterns]) => patterns.some(pattern => pattern.test(source)))
         .map(([category]) => category);
@@ -183,7 +192,7 @@ function founderDecisionCategories(facts) {
         financial: [/spend/, /budget/, /investment/, /purchase/, /capex/, /financial/],
         operating: [/product/, /vendor/, /operation/, /delivery/, /roadmap/, /process/],
         strategic: [/strategy/, /market/, /partnership/, /acquisition/, /merger/, /business line/]
-    });
+    }, /^no (?:founder|ceo|founder\/ceo) approval (?:is )?(?:required|needed)(?: for [^.\n]+)?[. ]*$/);
 }
 
 function expansionSignals(facts) {
@@ -192,7 +201,7 @@ function expansionSignals(facts) {
         workforce: [/hir(e|ing)/, /headcount/, /employee/, /workforce/, /team growth/],
         offering: [/product/, /service/, /business line/, /new line/, /market/],
         transaction: [/acquisition/, /acquire/, /merger/, /joint venture/]
-    });
+    }, /^no (?:new )?(?:location|locations|office|offices|expansion|hiring|headcount growth|business line|business lines|acquisition|acquisitions|merger|mergers)(?: is| are)? planned[. ]*$/);
 }
 
 function managementContext(facts) {
@@ -263,7 +272,6 @@ function managementContext(facts) {
 
 function contextualSpanStatus(ratio, context) {
     if (ratio === null) return STATUS.NEEDS_INFORMATION;
-    if (ratio <= 8) return STATUS.STABLE;
     if (ratio > 16) return STATUS.ACTION;
     if (context.knownFactors < 3) return STATUS.NEEDS_INFORMATION;
 
@@ -414,8 +422,8 @@ function managementCapacity(facts, metrics) {
         return finding({
             id: "ORG-CAPACITY-001", area: "management-capacity", status: STATUS.NEEDS_INFORMATION,
             title: "Management capacity needs more information", factsUsed: ["workforce.totalEmployees"],
-            whyItMatters: "The number of people managers is needed to understand how much coordination and people-management capacity exists.",
-            action: "Confirm how many people managers currently have direct team responsibility.",
+            whyItMatters: "A valid number of people managers is needed to understand coordination and people-management capacity. The count must be a whole number between zero and current employee headcount.",
+            action: "Confirm how many current employees have direct people-management responsibility.",
             growthTrigger: "Reassess before the next significant hiring wave.",
             confidence: CONFIDENCE.LOW, missingFacts: ["organization.peopleManagerCount"]
         });
@@ -605,11 +613,17 @@ function functionalOwnership(facts, metrics) {
     if (counts.founder) issueParts.push(String(counts.founder) + " owned directly by the founder/CEO");
     if (metrics.functionOwnershipUnmappedCount) issueParts.push(String(metrics.functionOwnershipUnmappedCount) + " not yet mapped");
 
+    if (status === STATUS.STABLE && metrics.functionOwnershipUnmappedCount > 0) {
+        status = STATUS.NEEDS_INFORMATION;
+    }
+
     const title = status === STATUS.ACTION
         ? "Functional ownership is a structural bottleneck"
         : status === STATUS.WATCH
             ? "Functional ownership has concentration or overlap to review"
-            : "Functional accountability is broadly explicit";
+            : status === STATUS.NEEDS_INFORMATION
+                ? "Functional accountability is only partially mapped"
+                : "Functional accountability is broadly explicit";
 
     return finding({
         id: "ORG-OWNERSHIP-001", area: "functional-ownership", status, title,
@@ -619,9 +633,12 @@ function functionalOwnership(facts, metrics) {
             : "All " + String(metrics.functionOwnershipMappedCount) + " mapped functions have a clear accountable owner recorded.",
         action: status === STATUS.STABLE
             ? "Keep function accountability current as responsibilities, teams and interfaces change."
-            : "Clarify one accountable outcome owner for the functions with overlap, ambiguity or avoidable founder concentration; then define the handoffs and decisions that remain shared.",
+            : status === STATUS.NEEDS_INFORMATION
+                ? "Map the remaining functions before drawing a conclusion about overall accountability."
+                : "Clarify one accountable outcome owner for the functions with overlap, ambiguity or avoidable founder concentration; then define the handoffs and decisions that remain shared.",
         growthTrigger: "Reassess when new functions, leaders, locations or business lines are introduced.",
-        confidence: metrics.functionOwnershipUnmappedCount ? CONFIDENCE.MEDIUM : CONFIDENCE.HIGH,
+        confidence: status === STATUS.NEEDS_INFORMATION ? CONFIDENCE.LOW : metrics.functionOwnershipUnmappedCount ? CONFIDENCE.MEDIUM : CONFIDENCE.HIGH,
+        missingFacts: metrics.functionOwnershipUnmappedCount ? ["organization.functionOwnership"] : [],
         context: {
             ownershipMap: ownership,
             counts,
@@ -765,7 +782,7 @@ function growthReadiness(facts, metrics) {
 
     const growth = metrics.expectedHeadcountGrowthPercent;
     const projectedSpan = metrics.projectedEmployeeToManagerRatioIfManagerCountUnchanged;
-    const projectedSpanStatus = projectedSpan === null ? STATUS.STABLE : contextualSpanStatus(projectedSpan, {
+    const projectedSpanStatus = projectedSpan === null ? STATUS.NEEDS_INFORMATION : contextualSpanStatus(projectedSpan, {
         band: metrics.managementContextBand,
         knownFactors: metrics.managementContextKnownFactors
     });
@@ -777,10 +794,14 @@ function growthReadiness(facts, metrics) {
         status = STATUS.ACTION;
         title = "The current structure needs a growth-readiness plan";
         action = "Sequence management capacity, role ownership, decision-right and governance changes before most of the planned growth lands.";
-    } else if (growth > 30 || projectedSpanStatus === STATUS.WATCH || projectedSpanStatus === STATUS.NEEDS_INFORMATION) {
+    } else if (growth > 30 || projectedSpanStatus === STATUS.WATCH) {
         status = STATUS.WATCH;
         title = "Planned growth creates a near-term structural watchpoint";
         action = "Set explicit triggers for when new ownership, manager capacity, or governance changes will be introduced.";
+    } else if (projectedSpanStatus === STATUS.NEEDS_INFORMATION) {
+        status = STATUS.NEEDS_INFORMATION;
+        title = "Growth-readiness capacity assessment needs more information";
+        action = "Confirm management ownership and operating context before judging whether the current structure can support the planned workforce.";
     }
 
     if (metrics.expansionSignals.length >= 2) {
@@ -801,7 +822,8 @@ function growthReadiness(facts, metrics) {
         whyItMatters: `The current input assumes headcount changes from ${facts.employees} to ${facts.expectedEmployees12Months} in 12 months (${growth >= 0 ? "+" : ""}${growth}%).${metrics.expansionSignals.length ? ` The expansion plan also contains ${metrics.expansionSignals.join(", ")} signal${metrics.expansionSignals.length === 1 ? "" : "s"}.` : ""} This is a scenario assumption, not a prediction.`,
         action,
         growthTrigger: "Reassess whenever the 12-month hiring plan, expansion plan or management structure changes materially.",
-        confidence: projectedSpanStatus === STATUS.NEEDS_INFORMATION ? CONFIDENCE.MEDIUM : CONFIDENCE.HIGH,
+        confidence: status === STATUS.NEEDS_INFORMATION ? CONFIDENCE.LOW : projectedSpanStatus === STATUS.NEEDS_INFORMATION ? CONFIDENCE.MEDIUM : CONFIDENCE.HIGH,
+        missingFacts: facts.peopleManagerCount === null ? ["organization.peopleManagerCount"] : [],
         context: { expansionSignals: metrics.expansionSignals, projectedSpanStatus }
     });
 }
@@ -898,7 +920,10 @@ function executiveSummary(findings, summary) {
         return `Your structure has ${summary[STATUS.ACTION]} area${summary[STATUS.ACTION] === 1 ? "" : "s"} requiring action and ${summary[STATUS.WATCH]} watchpoint${summary[STATUS.WATCH] === 1 ? "" : "s"}. The clearest current constraint is ${primary.title.toLowerCase()}.`;
     }
     if (summary[STATUS.WATCH] > 0) {
-        return `Your current structure is broadly workable, with ${summary[STATUS.WATCH]} scaling watchpoint${summary[STATUS.WATCH] === 1 ? "" : "s"}. The main area to monitor is ${primary.title.toLowerCase()}.`;
+        const missing = summary[STATUS.NEEDS_INFORMATION];
+        return missing > 0
+            ? `The supplied facts show ${summary[STATUS.WATCH]} scaling watchpoint${summary[STATUS.WATCH] === 1 ? "" : "s"}, but ${missing} area${missing === 1 ? " needs" : "s need"} more information before the overall structure can be classified. The main area to monitor is ${primary.title.toLowerCase()}.`
+            : `The supplied facts show ${summary[STATUS.WATCH]} scaling watchpoint${summary[STATUS.WATCH] === 1 ? "" : "s"} and no immediate action trigger. The main area to monitor is ${primary.title.toLowerCase()}.`;
     }
     if (summary[STATUS.NEEDS_INFORMATION] > 0) {
         return `No immediate action trigger is visible from the confirmed facts, but ${summary[STATUS.NEEDS_INFORMATION]} area${summary[STATUS.NEEDS_INFORMATION] === 1 ? " needs" : "s need"} more information before GrowWithHR can classify the structure fully.`;
@@ -1095,7 +1120,7 @@ function analyzeOrganizationStructure(input = {}) {
 
     return {
         module: "organization",
-        version: "1.3.0-ownership-bottlenecks",
+        version: "1.3.1-evidence-guardrails",
         generatedAt: new Date().toISOString(),
         authority: "deterministic-structural-prototype",
         methodology: FRAMEWORK,

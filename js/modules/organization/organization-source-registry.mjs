@@ -153,28 +153,28 @@ const SOURCES = Object.freeze({
 
 const RULE_SOURCE_MAP = Object.freeze({
     "ORG-CAPACITY-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["OPENSTAX-SPAN-CONTEXT", "OPENSTAX-ORG-DESIGN", "GOVUK-SPANS-LAYERS", "GOVS003-WORKFORCE"],
         ruleBasis: "GrowWithHR interprets management span together with work complexity, standardization, manager role, team independence, coaching intensity and operating-location context. Any numeric guardrails used by GrowWithHR are prototype triggers, not published external benchmarks.",
         lastReviewed: "2026-10-01",
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-FOUNDER-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["GOVS003-GOVERNANCE", "GOVS003-ACCOUNTABILITY", "GOVS003-DECISIONS", "OPENSTAX-ORG-DESIGN"],
         ruleBasis: "GrowWithHR combines founder/CEO direct-report concentration with the important decisions the company says still require founder approval. The direct-report guardrails remain GrowWithHR prototype triggers, not source-prescribed limits.",
         lastReviewed: "2026-10-01",
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-REPORTING-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["GOVUK-SPANS-LAYERS", "GOVS003-ORG-DESIGN", "GOVS003-GOVERNANCE", "OPENSTAX-ORG-DESIGN"],
         ruleBasis: "GrowWithHR compares reporting layers with current headcount and other structural signals to flag potentially under-defined or overly layered structures. Numeric layer/headcount guardrails are GrowWithHR prototype triggers.",
         lastReviewed: "2026-10-01",
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-OWNERSHIP-001": Object.freeze({
-        version: "1.2",
+        version: "1.3",
         sourceIds: ["GOVS003-ACCOUNTABILITY", "GOVS003-ORG-DESIGN", "GOVS003-PRINCIPLES", "OPENSTAX-ORG-DESIGN"],
         ruleBasis: "GrowWithHR checks whether important functions are visible and whether each supplied function has clear, shared, founder-held, unclear or unmapped accountability. It uses those user-supplied ownership states as structural signals and does not assess the capability or performance of individual leaders.",
         lastReviewed: "2026-10-01",
@@ -188,7 +188,7 @@ const RULE_SOURCE_MAP = Object.freeze({
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-DECISIONS-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["GOVS003-GOVERNANCE", "GOVS003-DECISIONS", "GOVS003-ACCOUNTABILITY", "OPENSTAX-SPAN-CONTEXT"],
         ruleBasis: "GrowWithHR interprets the company's reported decision ownership together with the important decisions still requiring founder approval. It uses those facts as a centralization and escalation signal rather than prescribing one decision-rights framework.",
         lastReviewed: "2026-10-01",
@@ -209,21 +209,21 @@ const RULE_SOURCE_MAP = Object.freeze({
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-GROWTH-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["GOVS003-WORKFORCE", "GOVS003-ANALYSIS", "GOVS003-ORG-DESIGN", "CIPD-ORG-DESIGN"],
         ruleBasis: "GrowWithHR compares today's structure with the user's 12-month headcount and expansion assumptions to create a deterministic planning scenario. Growth and span guardrails are GrowWithHR prototype triggers, not source benchmarks.",
         lastReviewed: "2026-10-01",
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-LOCATION-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["OPENSTAX-SPAN-CONTEXT", "GOVS003-WORKFORCE", "GOVS003-ORG-DESIGN", "GOVS003-GOVERNANCE"],
         ruleBasis: "GrowWithHR uses current and planned operating-location complexity as a coordination and local-versus-central ownership signal. Any location-count guardrail is a GrowWithHR prototype trigger.",
         lastReviewed: "2026-10-01",
         reviewOwner: "GrowWithHR organisation-design methodology"
     }),
     "ORG-SCENARIO-HEADCOUNT-001": Object.freeze({
-        version: "1.1",
+        version: "1.2",
         sourceIds: ["GOVS003-WORKFORCE", "GOVS003-ANALYSIS", "OPENSTAX-SPAN-CONTEXT"],
         ruleBasis: "GrowWithHR models a simple 'headcount changes, manager count unchanged' scenario from user-supplied assumptions and applies the same disclosed contextual management-capacity logic. It is not a forecast.",
         lastReviewed: "2026-10-01",
