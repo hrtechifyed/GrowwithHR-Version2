@@ -41,8 +41,16 @@
   }
   if (typeof module !== "undefined") module.exports = { state, mount };
   if (typeof document !== "undefined") {
-    let storage;
-    try { storage = window.sessionStorage; } catch {}
-    mount(document, storage);
+    // This script is deferred in <head>: mount only after the scope selector is parsed.
+    const initialize = () => {
+      let storage;
+      try { storage = window.sessionStorage; } catch {}
+      mount(document, storage);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initialize, { once: true });
+    } else {
+      initialize();
+    }
   }
 })();

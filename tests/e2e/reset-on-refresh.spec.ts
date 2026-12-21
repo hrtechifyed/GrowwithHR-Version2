@@ -13,6 +13,7 @@ test.describe("Confirmed reset on refresh", () => {
 
     await page.locator("#companyName").fill("Refresh Reset Co");
     await page.locator("#industry").fill("SaaS");
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await page.locator("#departments").fill("Engineering, Finance, People");
 
     for (const [name, value] of Object.entries({
@@ -20,7 +21,8 @@ test.describe("Confirmed reset on refresh", () => {
     })) {
       await page.getByRole("combobox", { name: `Ownership for ${name}` }).selectOption(value);
     }
-    // A quick refresh must not lose the most recent edit even before debounce.
+    // Return to Company context to edit a visible field before the debounce.
+    await page.getByRole("button", { name: /Company context/i }).click();
     await page.locator("#companyName").fill("Refresh Stable Co");
     await page.evaluate(() => sessionStorage.setItem("growwithhr.organization.report", "{}"));
 
@@ -28,6 +30,7 @@ test.describe("Confirmed reset on refresh", () => {
     await page.reload({ waitUntil: "networkidle" });
 
     await expect(page.locator("#companyName")).toHaveValue("Refresh Stable Co");
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await expect(page.locator("#departments")).toHaveValue("Engineering, Finance, People");
     for (const [name, value] of Object.entries({
       Engineering: "clear-owner", Finance: "shared", People: "unclear"
@@ -60,6 +63,7 @@ test.describe("Confirmed reset on refresh", () => {
 
     await page.goto("/organization-intelligence.html");
     await expect(page.locator("#companyName")).toHaveValue("Recovered Company");
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     const ownership = page.getByRole("combobox", { name: "Ownership for Engineering" });
     await ownership.selectOption("founder");
     await expect(page.locator("#organizationAutosaveStatus")).toContainText("Saved automatically");
@@ -67,6 +71,8 @@ test.describe("Confirmed reset on refresh", () => {
     await acceptNextBeforeUnload(page);
     await page.reload();
     await expect(page.locator("#companyName")).toHaveValue("Recovered Company");
+    // The guided wizard starts at Company context after reload; reveal saved ownership.
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await expect(ownership).toHaveValue("founder");
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem("growwithhr.workspace"))).toBeNull();
   });
