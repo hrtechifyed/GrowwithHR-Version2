@@ -21,7 +21,8 @@ test.describe("Confirmed reset on refresh", () => {
     })) {
       await page.getByRole("combobox", { name: `Ownership for ${name}` }).selectOption(value);
     }
-    // A quick refresh must not lose the most recent edit even before debounce.
+    // Return to Company context to edit a visible field before the debounce.
+    await page.getByRole("button", { name: /Company context/i }).click();
     await page.locator("#companyName").fill("Refresh Stable Co");
     await page.evaluate(() => sessionStorage.setItem("growwithhr.organization.report", "{}"));
 
