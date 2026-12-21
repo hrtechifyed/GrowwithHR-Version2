@@ -1,7 +1,7 @@
 /* Guided organization assessment: progressive disclosure without changing engine data. */
 .org-structure-page .org-assessment-layout{align-items:start}
-.org-structure-page .org-question-section{display:none!important}
-.org-structure-page .org-question-section.org-wizard-active{display:block!important;border:1px solid rgba(255,200,100,.32);border-radius:18px;background:rgba(255,255,255,.025);padding:18px;margin-bottom:16px}
+.org-structure-page .org-form-card[data-wizard-ready='true'] .org-question-section{display:none!important}
+.org-structure-page .org-form-card[data-wizard-ready='true'] .org-question-section.org-wizard-active{display:block!important;border:1px solid rgba(255,200,100,.32);border-radius:18px;background:rgba(255,255,255,.025);padding:18px;margin-bottom:16px}
 .org-structure-page .org-question-section.org-wizard-active>summary{list-style:none;cursor:default;pointer-events:none}
 .org-structure-page .org-question-section.org-wizard-active>summary::-webkit-details-marker{display:none}
 .org-structure-page .org-question-section.org-wizard-active .org-question-section__chevron{display:none}
@@ -17,8 +17,8 @@
 .org-wizard-back{background:transparent;color:white;border:1px solid #82919c}
 .org-wizard-next{background:#f5ca75;color:#15202b;border:0}
 .org-wizard-hint{color:#c9d3df;font-size:13px;line-height:1.5}
-.org-structure-page .org-form-card .org-actions{display:none}
-.org-structure-page .org-form-card.org-wizard-final .org-actions{display:flex}
+.org-structure-page .org-form-card[data-wizard-ready='true'] .org-actions{display:none}
+.org-structure-page .org-form-card[data-wizard-ready='true'].org-wizard-final .org-actions{display:flex}
 .org-structure-page .org-form-card .org-subtle{max-width:760px}
 .org-structure-page .org-field small{font-size:12px}
 .org-structure-page .org-assessment-rail{position:sticky;top:105px}
