@@ -18,6 +18,7 @@ test.describe("Organization & Growth industry and form comfort", () => {
   test("functions create an optional ownership map without asking for employee names", async ({ page }) => {
     await page.goto("/organization-intelligence.html", { waitUntil: "networkidle" });
 
+    await page.getByRole("button", { name: /Organization structure/i }).click();
     await page.locator("#departments").fill("Sales, Product, Finance");
     const rows = page.locator("#functionOwnershipRows .org-ownership-row");
     await expect(rows).toHaveCount(3);
